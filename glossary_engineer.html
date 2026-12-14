@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link id="polarisFavicon" rel="icon" type="image/png" href="">
+  <title>POLARIS（ポラリス）エンジニア向け用語・技術検索リファレンス | TechnoBrave AI GRAND PRIX 2026</title>
+  <style>
+    :root {
+      --accent-1: #60a5fa;
+      --accent-2: #22d3ee;
+      --accent-3: #34d399;
+      --accent-soft: rgba(96, 165, 250, 0.16);
+      --accent-border: rgba(96, 165, 250, 0.38);
+      --cyan-soft: rgba(34, 211, 238, 0.15);
+      --cyan-border: rgba(34, 211, 238, 0.40);
+      --cyan-text: #38bdf8;
+      --bg-base: #050a18;
+      --bg-surface: #070e21;
+      --bg-elevated: #0d1832;
+      --text-primary: #f1f5ff;
+      --text-secondary: #9bb0d3;
+      --border-subtle: rgba(148, 179, 230, 0.22);
+      --status-ok: #34d399;
+      --status-ok-soft: rgba(52, 211, 153, 0.16);
+      --status-warn: #fbbf24;
+      --status-warn-soft: rgba(251, 191, 36, 0.16);
+      --status-danger: #fb7185;
+      --status-danger-soft: rgba(251, 113, 133, 0.16);
+      --mark-bg: rgba(250, 204, 21, 0.34);
+      --shadow-card: 0 12px 28px rgba(0, 0, 0, 0.48);
+      --bar-shadow: 0 4px 20px rgba(0, 0, 0, 0.52);
+      --font-body: "Segoe UI", "Yu Gothic UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Meiryo", system-ui, sans-serif;
+      --font-mono: "Cascadia Code", "Consolas", "SFMono-Regular", Menlo, Monaco, monospace;
+      --on-primary: #050a18;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 10% 10%, rgba(96, 165, 250, 0.16), transparent 40%),
+        radial-gradient(circle at 90% 88%, rgba(34, 211, 238, 0.14), transparent 42%),
+        radial-gradient(rgba(148, 197, 255, 0.14) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 30px 30px;
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      line-height: 1.58;
+    }
+    .brand-star { width: 24px; height: 24px; object-fit: contain; filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.65)); flex-shrink: 0; }
+
+    /* Sticky Header & Search Control */
+    .sticky-head {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      box-shadow: var(--bar-shadow);
+    }
+
+    .head-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 20px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      height: 24px;
+      padding: 0 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      color: var(--on-primary);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .brand-title {
+      font-size: 15.5px;
+      font-weight: 800;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn, .link-btn {
+      display: inline-flex;
+      align-items: center;
+      height: 32px;
+      padding: 0 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent-1);
+    }
+    .static-pill {
+      display: inline-flex;
+      align-items: center;
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 9px;
+      border: 1px dashed var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent-1);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Search Bar Row */
+    .search-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 42px;
+      padding: 0 42px 0 14px;
+      border-radius: 12px;
+      border: 2px solid var(--accent-border);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 14.5px;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-1);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      height: 28px;
+      padding: 0 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: none;
+    }
+
+    .search-clear.is-visible { display: inline-flex; align-items: center; }
+
+    .slide-select {
+      height: 42px;
+      padding: 0 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .count-box {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--accent-1);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      height: 42px;
+      padding: 0 14px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+    }
+
+    /* Filter Chips */
+    .filter-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .cat-btn {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      font-size: 11.8px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .cat-btn:hover { border-color: var(--accent-1); color: var(--accent-1); }
+    .cat-btn.is-active {
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      border-color: transparent;
+      color: var(--on-primary);
+    }
+
+    .quick-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    .q-chip {
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 1px dashed var(--accent-border);
+      background: transparent;
+      color: var(--accent-1);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .q-chip:hover { background: var(--accent-soft); }
+
+    /* Main Content */
+    .main-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 20px 44px;
+    }
+
+    .term-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .term-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 15px 17px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cat-proto { border-top: 3px solid var(--accent-1); }
+    .cat-memory { border-top: 3px solid var(--accent-2); }
+    .cat-evolve { border-top: 3px solid var(--status-warn); }
+    .cat-gov { border-top: 3px solid var(--status-ok); }
+    .cat-risk { border-top: 3px solid var(--status-danger); }
+    .cat-future { border-top: 3px solid #8b5cf6; }
+    .cat-project { border-top: 3px solid #0d9488; }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cat-pill {
+      font-size: 11.6px;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-1);
+    }
+
+    .slide-pill {
+      font-family: var(--font-mono);
+      font-size: 11.6px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    .term-title {
+      font-size: 17.2px;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.32;
+    }
+
+    .term-sub {
+      font-family: var(--font-mono);
+      font-size: 12.2px;
+      color: var(--cyan-text);
+      font-weight: 700;
+    }
+
+    .one-liner {
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      font-size: 13.8px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .term-desc {
+      font-size: 13.8px;
+      color: var(--text-secondary);
+      line-height: 1.62;
+    }
+
+    .term-role {
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: var(--bg-elevated);
+      border-left: 3px solid var(--status-ok);
+      font-size: 13.2px;
+      color: var(--text-secondary);
+    }
+
+    .term-role strong { color: var(--status-ok); }
+
+    mark {
+      background: var(--mark-bg);
+      color: var(--text-primary);
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 46px 20px;
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-subtle);
+      border-radius: 18px;
+      color: var(--text-secondary);
+      display: none;
+    }
+
+    .empty-state.is-visible { display: block; }
+
+    @media (max-width: 860px) {
+      .term-grid { grid-template-columns: 1fr; }
+      .search-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="sticky-head">
+    <div class="head-inner">
+      <div class="top-row">
+        <div class="brand">
+          <img class="brand-star" id="polarisBrandIcon" alt="POLARIS">
+          <span class="badge">POLARIS GLOSSARY</span>
+          <span class="brand-title">POLARIS（ポラリス）エンジニア向け 用語・技術・固有名詞 検索解説</span>
+        </div>
+        <div class="actions">
+          <span class="static-pill">対応資料: index_engineer.html（全13枚）</span>
+        </div>
+      </div>
+
+      <div class="search-row">
+        <div class="search-wrap">
+          <input class="search-input" id="searchInput" type="text" placeholder="わからない言葉を入力して即時検索（例: MCP, GEPA, OPA, ASI06, Titans, ハーネス, 冪等性...） [/キーで移動]" autocomplete="off">
+          <button class="search-clear" id="btnClear" type="button">× クリア</button>
+        </div>
+        <select class="slide-select" id="slideFilter" aria-label="出現スライドで絞り込み">
+          <option value="all">全スライド対象</option>
+          <option value="1">Slide 1（タイトル）</option>
+          <option value="2">Slide 2（4つの壁）</option>
+          <option value="3">Slide 3（1. 概要）</option>
+          <option value="4">Slide 4（4層構造）</option>
+          <option value="5">Slide 5（理想の流れ）</option>
+          <option value="6">Slide 6（複数役割＆3段階）</option>
+          <option value="7">Slide 7（AIと人間）</option>
+          <option value="8">Slide 8（動作シミュレーション）</option>
+          <option value="9">Slide 9（効果・工夫）</option>
+          <option value="10">Slide 10（主な難題と4つの土台）</option>
+          <option value="11">Slide 11（最新×将来技術）</option>
+          <option value="12">Slide 12（活用事例・製品化案）</option>
+          <option value="13">Slide 13（まとめ）</option>
+        </select>
+        <div class="count-box" id="hitCount">56 / 56 件</div>
+      </div>
+
+      <div class="filter-row" id="catRow">
+        <button class="cat-btn is-active" data-cat="all" type="button">すべて</button>
+        <button class="cat-btn" data-cat="proto" type="button">共有・接続プロトコル</button>
+        <button class="cat-btn" data-cat="memory" type="button">記憶・グラフDB</button>
+        <button class="cat-btn" data-cat="evolve" type="button">自律進化・最適化</button>
+        <button class="cat-btn" data-cat="gov" type="button">観測・防御・実装用語</button>
+        <button class="cat-btn" data-cat="risk" type="button">主な難題・脅威</button>
+        <button class="cat-btn" data-cat="future" type="button">次世代・将来技術</button>
+        <button class="cat-btn" data-cat="project" type="button">本提案・サンプル例</button>
+      </div>
+
+      <div class="quick-row">
+        <span>よく調べる語：</span>
+        <button class="q-chip" data-q="POLARIS" type="button">POLARIS</button>
+        <button class="q-chip" data-q="MCP" type="button">MCP</button>
+        <button class="q-chip" data-q="AAIF" type="button">AAIF</button>
+        <button class="q-chip" data-q="Bi-Temporal" type="button">Bi-Temporal</button>
+        <button class="q-chip" data-q="Sleep-Time" type="button">Sleep-Time</button>
+        <button class="q-chip" data-q="GEPA" type="button">GEPA</button>
+        <button class="q-chip" data-q="OPA" type="button">OPA</button>
+        <button class="q-chip" data-q="ASI06" type="button">OWASP ASI06</button>
+        <button class="q-chip" data-q="Titans" type="button">Titans / TTT</button>
+        <button class="q-chip" data-q="Neuro-Symbolic" type="button">Neuro-Symbolic</button>
+        <button class="q-chip" data-q="サンプル例" type="button">サンプル例</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <div class="term-grid" id="termGrid"></div>
+    <div class="empty-state" id="emptyState">
+      <p style="font-size:15px;font-weight:800;margin-bottom:6px;">該当する用語が見つかりませんでした</p>
+      <p style="font-size:13px;">別の表記（英語・日本語・略称）で試すか、スライド絞り込み・カテゴリを「すべて」に戻してください。</p>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var catLabels = {
+        proto: "共有・接続プロトコル",
+        memory: "記憶・グラフDB",
+        evolve: "自律進化・最適化",
+        gov: "観測・防御・実装用語",
+        risk: "主な難題・脅威",
+        future: "次世代・将来技術",
+        project: "本提案・サンプル例"
+      };
+
+      var terms = [
+        /* --- 1. 共有・接続プロトコル --- */
+        {
+          id: "aaif", cat: "proto", slides: [1, 3, 4, 11, 12],
+          term: "AAIF（Agentic AI Foundation）",
+          alias: "Linux Foundation エージェンティックAI財団 オープン標準スタック",
+          summary: "AIエージェントの標準規格を中立的に管理する業界団体（Linux Foundation配下）",
+          desc: "2025年12月にLinux Foundationが設立。創設プロジェクトはMCP（Anthropic）・goose（Block）・AGENTS.md（OpenAI）で、2026年にはA2A、Agent Skills（Anthropic寄贈）なども加わった。Platinum会員はAWS・Anthropic・Block・Bloomberg・Cloudflare・Google・Microsoft・OpenAIで、会員数は300超（2026年10月時点）。標準規格を1社の独占にせずオープンに育て、特定のツールやIDEに縛られない「相互運用性」を実現する。※Agent Plugins 1.0 はAAIFのプロジェクトではなく、別のベンダー連合仕様。",
+          role: "POLARIS が VS Code / Cursor / Antigravity / Claude Code 等どのツールでも同じ品質標準で動く土台。"
+        },
+        {
+          id: "mcp", cat: "proto", slides: [1, 3, 4, 5, 8, 11, 12],
+          term: "MCP / Stateless MCP（Model Context Protocol）",
+          alias: "モデルコンテキストプロトコル 2026仕様 サーバレス 接続",
+          summary: "AIが外部ツールやデータベースに安全に接続するための「USB-C」のような標準規格",
+          desc: "Anthropicが提唱し2025年12月にAAIFへ移管された標準プロトコル。2026-07-28版仕様で、プロトコルレベルのセッション（Mcp-Session-Id）とinitializeハンドシェイクが廃止され、各リクエストが必要情報を自分で持つStateless設計になった。ロードバランサ配下やAWS Lambda・Cloudflare Workers等のサーバレス環境へ配備しやすい。ただしアプリ側で必要な状態（認証・業務データ等）は別途管理する。",
+          role: "L2ゲートウェイとして、開発者のIDEやAIから「生きた組織記憶（L3）」へツール非依存で接続する標準口。"
+        },
+        {
+          id: "agent-plugins", cat: "proto", slides: [1, 3, 4, 5, 9, 11],
+          term: "Agent Plugins 1.0（plugin.json / mcp.json）",
+          alias: "エージェントプラグイン パッケージ バンドル 複製 配布",
+          summary: "AIのスキル・MCP接続・設定を1つのインストール単位にまとめたパッケージ規格",
+          desc: "2026年8月に1.0.0が公開された仕様（agent-plugins.org）。Amazon・Cursor・Microsoft・OpenAI・Vercel・Google等が技術運営委員会を構成するベンダー連合仕様で、AAIFのプロジェクトではない。plugin.json（必須）＋skillsフォルダ＋mcp.jsonで構成し、プラグインのルート外を指すパスを禁止。個々のコンポーネント（MCPサーバー等）が失敗しても、他の有効なコンポーネントの読み込みは止めない「障害分離」を規定する。初期対応はCodex・Cursor・GitHub Copilot・VS Code等と報じられ、Claude Codeは独自形式（.claude-plugin/plugin.json）のため変換が必要な場合がある。",
+          role: "L1「標準の種」の実装形式。Skills＋MCPは標準形式で、OPA Policy・EvalはPOLARIS独自の拡張として同じパッケージに同梱し、ワンクリック即複製する「AIお仕事スターターキット」。"
+        },
+        {
+          id: "agent-skills", cat: "proto", slides: [1, 3, 4, 5, 8, 11, 12],
+          term: "Agent Skills（SKILL.md）",
+          alias: "スキル エージェントスキル 手順書 モジュール 段階的開示 Progressive Disclosure",
+          summary: "特定の業務手順やノウハウをAI向けに再利用可能パッケージ化した手順書",
+          desc: "「提案書チェック手順」「海外SaaS経費精算ガイド」「決済リトライ実装手順」のように、業務・開発ごとの実践手順をSKILL.md（Markdown＋メタデータ）で定義するオープン標準。Anthropicが2025年12月に公開し、2026年にAAIFへ寄贈した。70以上のエージェント基盤が対応。起動時は名前と説明だけを読み込み、必要になったときに本文、さらに参照ファイルを読む3段階の「段階的開示（Progressive Disclosure）」で、文脈を圧迫せずに多数のスキルを持てる。",
+          role: "抽象的な社内規約を具体的な行動へ落とす「手順記憶」。夜間Swarmによって日々ブラッシュアップされる。"
+        },
+        {
+          id: "agents-md", cat: "proto", slides: [2, 3, 4, 5, 11],
+          term: "AGENTS.md",
+          alias: "エージェントマークダウン リポジトリ規約 最小憲法",
+          summary: "プロジェクト直下に置き、AIに現場の基本ルールやビルド手順を伝える軽量ファイル",
+          desc: "OpenAIが2025年8月に公開し、2025年12月にAAIFへ移管された軽量標準。各リポジトリ固有のテストコマンドや禁止事項を簡潔に記述でき、Codex・Cursor・GitHub Copilot等が起動時に自動読み込みする。Claude Codeも2026年9月から、CLAUDE.mdが無いプロジェクトではAGENTS.mdを読む。",
+          role: "L1に配置する「最小憲法」。長大な規約を全部書かず、詳細はL3組織記憶から動的召還する入口として使う。"
+        },
+        {
+          id: "a2a", cat: "proto", slides: [1, 3, 4, 11],
+          term: "A2A（Agent2Agent Protocol）",
+          alias: "エージェント間通信 Agent Card 協調 委譲",
+          summary: "異なるAIエージェント同士がお互いを発見し、仕事や文脈を受け渡す通信規格",
+          desc: "Googleが2025年4月に提唱し、同年6月にLinux Foundationへ寄贈、8月にIBMのACPを統合したプロトコル。2026年にAAIFのホストプロジェクトとなった。Agent Card（/.well-known/agent-card.json で公開する名刺情報）で相手の得意分野を知り、フレームワークを跨いでタスク委譲や協調を行う。※Agent Cardの探索方法自体は仕様外のため、社内Registry等で補う。",
+          role: "Swarm内のロール間連携や、将来的な「部門・案件を跨ぐエージェント連邦同期」の通信基盤。"
+        },
+        {
+          id: "registry", cat: "proto", slides: [4, 5, 6, 10, 11],
+          term: "Enterprise Agent Registry（社内Registry）",
+          alias: "レジストリ 社内リポジトリ 共有ツール ストア 配布管理 Shadow MCP 野良MCP",
+          summary: "社内で承認済みのPlugin・Skill・MCPサーバーを一元管理・安全配布する「社内リポジトリ／共有基盤」",
+          desc: "セキュリティスキャンやIAM／OAuth認証を組み込み、社員が勝手に危険な野良MCPサーバー（Shadow MCP）を繋ぐのを防ぎつつ、最新の標準パッケージをワンクリック配布する制御基盤。製品例：Google Cloud Agent Registry（2026年6月GA。MCPサーバー・ツール・スキル・エージェントを登録し、11月にスキルのセキュリティスキャンを追加）。",
+          role: "全プロジェクトが購読する公式配布元。承認された進化ルールがここから全社へ安全に届く。"
+        },
+        {
+          id: "agentgateway", cat: "proto", slides: [4],
+          term: "agentgateway / MCPゲートウェイ（AgentCore Gateway 等）",
+          alias: "エージェントゲートウェイ MCP Gateway A2A プロキシ ツール単位認可 CEL Cedar OPA Model Armor",
+          summary: "AIエージェントとツール・他エージェントの間に立ち、通信の認可・監視・ポリシー適用を一元化する中継基盤",
+          desc: "agentgateway はMCP・A2A・LLM推論などのトラフィックを扱うOSSのゲートウェイで、2026年6月にAAIFのホストプロジェクトとなった。CELでポリシーを書け、OPA・Cedar等とも連携し、MCPのツール呼び出し単位で認可できる。商用では Amazon Bedrock AgentCore Gateway（AgentCore PolicyのCedarで検査）、Google Cloud Agent Gateway（Model Armorでプロンプト・応答を検査）などがある。",
+          role: "本提案のL2「文脈供給＆決定的安全柵ゲートウェイ」は、これらのゲートウェイ製品を土台に、POLARIS独自の検疫・文脈供給ルールを載せる設計（提案）。"
+        },
+
+        /* --- 2. 記憶・グラフDB --- */
+        {
+          id: "bitemporal", cat: "memory", slides: [1, 3, 4, 6, 9, 10, 11],
+          term: "Bi-Temporal Knowledge Graph（バイテンポラル時系列知識グラフ）",
+          alias: "時系列グラフDB 有効期間 valid_at invalid_at グラフデータベース",
+          summary: "「いつからいつまで有効だったか」という時間軸を厳密に管理できる知識グラフ",
+          desc: "エンティティ同士の関係（依存・制約）に加え、「現実で有効な期間（valid_at〜invalid_at）」と「システムに記録・失効した時刻（Graphitiでは created_at／expired_at）」の2つの時間軸を保持。過去の履歴を消さずに、時刻を指定して「その時点で有効だった事実」だけを返せる。",
+          role: "L3構造記憶の中核。廃止ルールをAIが誤って引用する「廃止ルールの亡霊」を、検索経路から構造的に排除する。"
+        },
+        {
+          id: "graphiti", cat: "memory", slides: [1, 4, 11, 12],
+          term: "Zep / Graphiti",
+          alias: "ゼップ グラフィティ 時系列メモリ エージェント記憶",
+          summary: "AIエージェント向けにバイテンポラル時系列知識グラフを実現する代表的なOSS/基盤",
+          desc: "対話や業務イベントから事実の変化を抽出し、新しい事実と矛盾する古いエッジをLLMで判定して、削除せずに無効化（invalid_at／expired_atを付与）するエージェント用長期記憶エンジン。GraphitiはOSS、Zepはそれを使ったマネージドサービス。矛盾判定はLLM依存のため、重要ルールの廃止は承認済みADR等の明示的な記録で確定させるのが安全。",
+          role: "POLARIS のL3時系列構造記憶を実現するための2026年時点の有力なリファレンス実装技術。"
+        },
+        {
+          id: "supersedes", cat: "memory", slides: [4, 6, 9],
+          term: "SUPERSEDES（上書き・廃止関係）",
+          alias: "スーパーシード 上書き 廃止ルール 引退",
+          summary: "【本提案の設計】「新しいルールや設計決定が、古いルールを正式に置き換えた」ことを示すグラフ上の矢印",
+          desc: "知識グラフ上で `新ADR -[SUPERSEDES]-> 旧ADR` と明示的に結ぶことで、検索時に「この旧ドキュメントは既に効力を失っている」と、LLMの確率的な推論に頼らずグラフのクエリだけで判定し除外できる。※SUPERSEDESはGraphiti等の標準機能名ではなく、ADRの「Superseded（置き換え済み）」ステータスの慣行に倣って本提案が定義する独自のエッジ型。",
+          role: "「日付つきの社内頭脳」が古いやり方を自動で片づけるための決定的な仕組み。"
+        },
+        {
+          id: "vector-rag", cat: "memory", slides: [2, 4, 8],
+          term: "Vector RAG / 経験記憶（Episodic Memory）",
+          alias: "ベクトル検索 類似検索 RAG 過去障害 ポストモーテム",
+          summary: "文章の意味の近さで過去の事例や障害教訓を探し出す記憶方式",
+          desc: "テキストを数値ベクトルに変換し「似ている過去の失敗談」を曖昧検索できる技術。単体では廃止ルールも拾ってしまう弱点があるが、時系列グラフと組み合わせることで真価を発揮する。",
+          role: "L3の経験記憶。「今回の実装で踏みそうな過去の罠（例：二重課金未遂）」を先回り警告するために活用。"
+        },
+        {
+          id: "skill-library", cat: "memory", slides: [4, 11],
+          term: "Skill Library（手順記憶 / Procedural Memory）",
+          alias: "スキルライブラリ 非パラメトリック 手順記憶",
+          summary: "成功した作業手順や検証済みスキルをAIの外部資産として蓄積・再利用する仕組み",
+          desc: "AIモデルの重みを毎回再学習する代わりに、検証を通過した実践手順（SKILL.md等）をライブラリへ蓄積し、新しいタスクで検索・再利用する。Minecraftで技能を蓄積したVoyager（2023）や、Webエージェントの過去の行動軌跡から再利用可能な手順を抽出してWebArenaで大きく改善した Agent Workflow Memory（ICML 2025）が代表的な研究。",
+          role: "L3の3層目。ルール（構造）と失敗談（経験）を、現場ですぐ使える実践手順へと落とし込む層。"
+        },
+        {
+          id: "mem0-cognee", cat: "memory", slides: [4, 11],
+          term: "Mem0 / Cognee",
+          alias: "メムゼロ コグニー ハイブリッド記憶 パイプライン",
+          summary: "AIエージェントの長期記憶やドキュメントからのグラフ構築を自動化する最新フレームワーク群",
+          desc: "Mem0は対話から重要事実を抽出し、追加・更新・削除を判定するハイブリッド記憶ミドルウェア。Cogneeはドキュメント・コード・チャットなど散在データから自動で知識グラフ＋ベクトル検索基盤を構築するパイプライン。マネージドサービスでは Amazon Bedrock AgentCore Memory が、完了した一連のやり取りから教訓を抽出する「エピソード記憶」戦略を提供している。",
+          role: "日中の軽量メモ抽出（Mem0型）や、既存社内資料の初期取り込み（Cognee型）の参考技術。"
+        },
+        {
+          id: "adr", cat: "memory", slides: [2, 4, 5, 7, 8, 10],
+          term: "ADR（Architecture Decision Record）",
+          alias: "設計判断記録 アーキテクチャ決定記録 意思決定",
+          summary: "「なぜこの技術・設計を選んだのか」という背景と決定を記録する軽量ドキュメント",
+          desc: "コードだけ見ても分からない設計の理由・却下した代替案・前提条件を残す開発プラクティス。後任やAIが意図に反する改変をするのを防ぐ。",
+          role: "L3に格納される重要な一次情報。新しいADRが承認されると旧ADRをSUPERSEDESで自動廃止する。"
+        },
+        {
+          id: "coala", cat: "memory", slides: [4],
+          term: "CoALA（Cognitive Architectures for Language Agents）",
+          alias: "コアラ 認知アーキテクチャ エピソード記憶 意味記憶 手続き記憶 作業記憶 Episodic Semantic Procedural",
+          summary: "言語エージェントの記憶と意思決定を、認知科学に倣って整理した設計フレームワーク（研究）",
+          desc: "Sumersら（プリンストン大学、TMLR 2024）。エージェントの記憶を、短期の作業記憶と、エピソード記憶（過去の経験）・意味記憶（世界や組織についての知識）・手続き記憶（やり方・手順）の3種の長期記憶に分けて整理する。手続き記憶への書き込みは、他の記憶より高リスクだと指摘している。",
+          role: "本提案の「三層組織記憶」（構造・時系列／経験／手順）の分け方の根拠。手順（Skill）の更新に厳しい承認を課す3段階承認の根拠にもなる。"
+        },
+
+        /* --- 3. 自律進化・最適化 --- */
+        {
+          id: "sleep-time", cat: "evolve", slides: [1, 3, 4, 5, 6, 8, 9, 10, 11, 12],
+          term: "Sleep-Time Compute（睡眠時計算） / Letta",
+          alias: "スリープタイムコンピュート レッタ MemGPT 記憶固定 夜間処理",
+          summary: "ユーザーが操作していない夜間・アイドル時間に、AIが裏側で記憶を整理・熟成させる技術",
+          desc: "Letta（旧MemGPT）とUC Berkeleyが2025年4月に論文化した概念。ユーザーが操作していないアイドル時間に文脈を先回りで処理しておくことで、同等の精度に必要な応答時の計算量を約5分の1に減らせたと報告。Lettaでは、本体エージェントとメモリを共有する「sleep-timeエージェント」が裏側で非同期にメモリを書き換える（実験的機能）。※睡眠中の記憶固定（海馬→大脳新皮質）は理解のための比喩。",
+          role: "POLARIS のL4自律進化の中核。Letta型の考え方を夜間バッチへ拡張し、「昼は速く支援・夜はじっくり進化」を両立させる。"
+        },
+        {
+          id: "waking-sleep", cat: "evolve", slides: [1, 4, 5, 6, 8, 9, 12],
+          term: "Waking × Sleep-Time（覚醒時 × 睡眠時の二層ループ）",
+          alias: "二層ループ 覚醒時 睡眠時 デュアルループ",
+          summary: "【本提案の設計】日中のリアルタイム実行（覚醒時）と、夜間の深い学習・整理（睡眠時）を分離する構造",
+          desc: "1回のチャット応答の中で重い学習やルール改訂までやろうとすると遅く不安定になる。日中は収集と召還に特化し、夜間にまとめて検証付き進化を行うことで速度と知性の両立を狙う。根拠となる公開技術：アイドル時間に先回り処理する Sleep-time Compute（Letta）、日中の記録は OTel GenAI・Langfuse、夜間の大量処理は Anthropic Message Batches API／OpenAI Batch API（非同期の一括処理で50%割引）。",
+          role: "本提案の理想構造の背骨。日中の作業を止めずに、組織知性を毎日アップデートすることを狙う。"
+        },
+        {
+          id: "swarm", cat: "evolve", slides: [1, 4, 5, 6, 8, 11, 12],
+          term: "複数役割の責務分離AIチーム（Swarm）",
+          alias: "スウォーム 責務分離 複数役割 5役割 5ロール 収集・検疫役 時系列整理役 改訂・編纂役 独立監査役 承認・配信役 Harvester Verifier",
+          summary: "【本提案の設計】1体のAIに全部任せず、権限を分けた複数の専門AIがリレー形式で標準を安全に育てる仕組み",
+          desc: "基本構成例として①収集・検疫役（機密除去・来歴検証）→ ②時系列整理役（矛盾解消・廃止判定）→ ③改訂・編纂役（GEPA型で最小差分改訂）→ ④独立監査役（編集権限ゼロの厳格回帰テスト）→ ⑤承認・配信役（影響度判定・承認PR配信）を配置。役割数は固定ではなく、小規模統合や法務・セキュリティ監査役の追加など規模・業務に応じて増減できる。\n根拠となる公開技術・研究：Anthropicの evaluator-optimizer／orchestrator-workers パターン、ACE（ICLR 2026）の生成・内省・整理の役割分離、「LLM評価者は自分の生成物を高く評価しやすい」研究（Panickssery et al., 2024）。各役割の実装候補：収集＝OTel GenAI・Langfuse・Presidio／整理＝Graphiti・Mem0・Letta／改訂＝GEPA・ACE・Agent Workflow Memory／監査＝XSTest・OR-Bench等を含む回帰Eval／配信＝GitHubのPR・社内Registry。",
+          role: "最重要は「改訂する役」と「編集権限ゼロで採点する役」の分離。自己評価バイアスとAI暴走を構造的に抑える設計。"
+        },
+        {
+          id: "gepa", cat: "evolve", slides: [1, 3, 4, 5, 6, 7, 8, 9, 11, 12],
+          term: "GEPA（Genetic-Pareto / Reflective Prompt Evolution）",
+          alias: "ジェパ ゲパ 自然言語リフレクション 最適化 ICLR 2026",
+          summary: "失敗原因を自然言語で振り返り（内省）、手順やプロンプトを自動進化させる最新最適化手法",
+          desc: "ICLR 2026 Oral採択の注目技術。実行の軌跡（推論・ツール呼び出し・出力）を「なぜ失敗したか」と言葉で振り返り、プロンプトの変異とパレート選択を組み合わせて改善する。論文では、強化学習（GRPO）より平均約6ポイント（最大約20ポイント）高い成績を、最大35分の1のロールアウト数で達成。既存のプロンプト最適化手法MIPROv2も10%以上上回ると報告。DSPyにも最適化器として統合されている。",
+          role: "Role 3（Skill Synthesizer）が障害トレースやPR指摘から最小差分のSkill改訂案を生むアルゴリズム根拠。"
+        },
+        {
+          id: "dspy", cat: "evolve", slides: [4, 11],
+          term: "DSPy",
+          alias: "ディーエスパイ プロンプト最適化 プログラミング フレームワーク",
+          summary: "プロンプトを手書き職人芸ではなく、データと評価指標から自動最適化するフレームワーク",
+          desc: "スタンフォード大発のオープンソース基盤。GEPAなどの最適化器（Optimizer）を標準統合し、テストケース（Eval）に合格するよう指示文やパイプラインを自動コンパイル・改善できる。",
+          role: "Skillやルール文面を「人の勘」ではなく検証データに基づいて再現性高く進化させる実装技術。"
+        },
+        {
+          id: "ace", cat: "evolve", slides: [4, 11],
+          term: "ACE（Agentic Context Engineering）",
+          alias: "コンテキストエンジニアリング 進化するプレイブック 文脈崩壊 context collapse 文脈設計",
+          summary: "AIへ渡す指示・チートシートを固定せず、実行結果から差分で育て続ける「進化するプレイブック」の手法",
+          desc: "Stanford大学等の研究（ICLR 2026）。文脈を進化するプレイブックとみなし、生成→振り返り（Reflector）→整理（Curator）のループで、全文を書き直さず差分を追記して更新する。全面的な書き直しで情報が痩せる「文脈崩壊（context collapse）」や、短く一般的な指示に偏る「簡潔性バイアス」を防ぎ、エージェント課題で+10.6%、金融課題で+8.6%の改善を報告。ラベル付きデータなしで実行フィードバックから学べる。※「段階的開示（Progressive Disclosure）」はAgent Skills側の設計で、ACEとは別概念。",
+          role: "L4の夜間処理で、チートシート・手順ヒントを全文再生成ではなく差分で更新し、蓄積したノウハウを失わずに育てる設計根拠。"
+        },
+        {
+          id: "eval", cat: "evolve", slides: [1, 3, 4, 6, 7, 8, 9, 10],
+          term: "ゴールデンEval（回帰検証テスト）",
+          alias: "エバル 評価テスト 回帰テスト ドリフト防止",
+          summary: "ルールやSkillを更新したとき、過去の重要基準が壊れていないかを自動採点するテスト集",
+          desc: "ソフトウェア開発の自動テストのAI版。「この状況では必ず冪等性キーを提案するか」「廃止ルールを出さないか」を定量テストし、1件でも退行があれば変更を自動却下する。",
+          role: "Role 4（Independent Verifier）が、自律進化でEval上の退行が起きていないことを客観的に確認するための必須資産（Evalで測れない劣化は人間レビューで補う）。"
+        },
+
+        /* --- 4. 観測・防御・実装用語 --- */
+        {
+          id: "otel", cat: "gov", slides: [3, 4, 5, 6, 7, 8, 10, 11],
+          term: "OpenTelemetry（OTel）GenAI",
+          alias: "オープンテレメトリ 観測性 オブザーバビリティ トレース ログ",
+          summary: "AIの推論・ツール実行・エラーの軌跡をベンダー共通形式で自動記録する業界標準",
+          desc: "OpenTelemetry の GenAI Semantic Conventions。モデル呼び出し（chat等）・エージェント実行（invoke_agent）・ツール実行（execute_tool）・検索（retrieval）などを、ベンダー共通のスパン名と属性で記録する。2026年12月時点のステータスは「Development」（安定版の前段階）で、名称が変わる可能性がある。EU AI Act等が求める記録保持・監査ログを整える土台にもなる（OTel導入だけで要件を満たすわけではない）。",
+          role: "日中の現場でAIがどこでつまずいたかを自動検知し、夜間Swarmへ渡す「標準センサー網」。"
+        },
+        {
+          id: "langfuse", cat: "gov", slides: [4, 5],
+          term: "Langfuse / ユーザーフィードバック（1クリック摩擦報告の基盤）",
+          alias: "ラングフューズ LLMオブザーバビリティ トレース スコア 評価データセット サムズアップ 摩擦報告 フィードバック",
+          summary: "LLMアプリの実行トレースを記録し、利用者の👍/👎などの評価をトレースに紐づけて改善に回すOSSの観測基盤",
+          desc: "利用者の評価をスコア（真偽・数値・カテゴリ・自由記述）として各トレースに紐づけて保存でき、低評価の応答を絞り込んで評価用データセットに回せる。OpenTelemetryのバックエンドとしてトレースを受け取ることもできる。",
+          role: "本提案の「1クリック摩擦報告」は、この仕組みを土台に、現場の違和感をトレース付きで夜間チームへ渡すUI・運用の設計（提案）。"
+        },
+        {
+          id: "opa", cat: "gov", slides: [1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12],
+          term: "Policy-as-Code（PaC） / OPA（Open Policy Agent）",
+          alias: "ポリシーアズコード オーピーエー 決定的防御 自動ブレーキ",
+          summary: "「規約を守ってね」とAIに頼むのではなく、コードで書いたルールで違反操作を機械的にブロックする仕組み",
+          desc: "AIの出力は確率的に揺らぐためプロンプト指示だけでは抜け漏れが出る。OPA（CNCF Graduatedプロジェクト、ポリシー言語はRego）等のポリシーエンジンをツール実行・変更のアクション境界に置くと、そこを通る操作は同じ入力なら必ず同じ判定になり、条件違反を決定的に遮断できる。ただしゲートを経由しない操作や自由文の意味内容までは判定できないため、Evalや人間レビューと併用する。同種の選択肢に、AWSのCedar（Amazon Bedrock AgentCore Policy でツール呼び出しを強制、2026年3月GA）がある。",
+          role: "L2の「決定的安全柵」。上限なしリトライや短TTL違反、危険なDBロック操作を機械的に阻止する。"
+        },
+        {
+          id: "blast-radius", cat: "gov", slides: [4, 5, 6, 7, 8, 10, 11],
+          term: "影響度別の3段階承認（Blast-Radius Governance / 段階1〜3）",
+          alias: "ブラストレディウス 影響範囲 3段階承認 ティア Tier 1 Tier 2 Tier 3 1クリック承認 段階1 段階2 段階3",
+          summary: "【本提案の設計】変更が失敗したときの「影響半径（Blast-Radius）」に応じて、自動〜厳格承認の3段階に分ける統治モデル",
+          desc: "段階1（低リスク：誤字・リンク補強）は独立監査合格で自動反映、段階2（中リスク：一般規約・Skill改訂）はメンテナが1クリック承認、段階3（高リスク：セキュリティ・法令・基本憲法）はAI自動反映を技術的に完全禁止する。※Blast Radius（障害の影響範囲）はSRE・セキュリティの一般用語で、3段階の区分は本提案の設計。\n根拠：OWASP ASI09 の対策「文脈上のリスクに応じて自律度と人の監督を調整する」、CoALA の「手続き記憶への書き込みは高リスク」という指摘、GitHub Copilot coding agent の「依頼者本人の承認は必須承認に数えず、ワークフロー実行にも人の承認を要する」運用。実装はGitHubの必須承認・ブランチ保護・CODEOWNERSで可能。",
+          role: "「進化のスピード」と「絶対に壊してはならない安全」を両立するガバナンスの要。"
+        },
+        {
+          id: "hotl", cat: "gov", slides: [7],
+          term: "Human-on-the-Loop（HOTL） / HITL",
+          alias: "ヒューマンオンザループ ヒューマンインザループ 人間中心統制",
+          summary: "人間が全作業を手動でやるのではなく、監視・方針決定・重要承認の要所を握る協働モデル",
+          desc: "HITL（毎回人間が介在）は負荷が高く、完全自律は暴走が怖い。HOTLは日常の整理や低リスク更新をAIに委ねつつ、異常検知・重要変更・最終責任を人間がコントロールする考え方。",
+          role: "人間を「マニュアル保守作業員」から「価値観を定めるキュレーター・設計者」へ転換する基本姿勢。"
+        },
+        {
+          id: "provenance", cat: "gov", slides: [4, 6, 8, 10, 11],
+          term: "Provenance（来歴検証） / 書き込み検疫",
+          alias: "プロベナンス 来歴 出所 検疫 Write Quarantine",
+          summary: "【本提案の運用設計】その情報が「誰の・どの正式プロセス由来か」を確かめ、怪しいデータの記憶混入を防ぐ関所",
+          desc: "長期記憶への書き込み経路を非信頼入力とみなし、「正式なPRレビュー・承認ADR・検証済み障害報告か」「外部の未検証テキストが紛れていないか」をタグ付け検証する。配布するPlugin・Skill自体の来歴は、Sigstore署名やSLSAのビルド来歴といったサプライチェーン技術で担保できる。",
+          role: "OWASP ASI06（メモリ汚染）と自己参照劣化（AI生成ルールの再参照ループ）を入口で抑える重要防御。値ごとに出所タグを付けて検査する CaMeL の考え方を、記憶への書き込み経路に応用する。"
+        },
+        {
+          id: "camel", cat: "gov", slides: [4, 10, 11],
+          term: "CaMeL（来歴・権限タグによるプロンプトインジェクション対策）",
+          alias: "キャメル Defeating Prompt Injections by Design Google DeepMind 能力タグ capabilities データフロー 特権LLM 隔離LLM",
+          summary: "データ一つひとつに「どこから来たか・誰が使ってよいか」のタグを付け、ツール実行前にポリシーで検査する設計（研究）",
+          desc: "Google DeepMind等の研究（2025年）。信頼できる利用者の依頼から計画を立てる特権LLMと、信頼できない外部データだけを扱う（ツール権限のない）隔離LLMを分け、独自のインタプリタが各値に出所・権限のタグ（capabilities）を付けて、ツール呼び出しの前にポリシーと照合する。評価ベンチマークAgentDojoで、課題の67%を安全性を保証したまま解けたと報告。ポリシーは利用者が定義する必要がある。",
+          role: "本提案の「記憶の書き込み検疫・来歴タグ」の根拠。記憶へ書き込む情報に出所タグを付け、未検証の外部テキストが正式ルールに昇格しないよう検査する設計に応用する。"
+        },
+        {
+          id: "pii-sanitize", cat: "gov", slides: [6, 7, 8, 10],
+          term: "PII サニタイズ ＆ 構造パターン抽象化",
+          alias: "個人情報 機密除去 マスキング 抽象化",
+          summary: "個人情報や顧客固有名詞を入口で自動消去し、汎用的な設計パターンだけを残す処理",
+          desc: "PII（Personally Identifiable Information＝氏名・メール・口座番号等）や顧客機密を自動検知して削除し、「A社決済のバグ」ではなく「サーキットブレーカー復旧時のスパイク対策」へ抽象化する。検知には Microsoft Presidio（固有表現抽出・正規表現・チェックサム等でPIIを検出し、削除・伏字・ハッシュ化するOSS）などが使える。ただし Presidio 自身が「すべての機微情報を見つける保証はない」と明記しているため、抽象化の手順と取りこぼし対策は本提案の運用設計で補う。",
+          role: "顧客案件の守秘義務を守りながら、教訓だけを全社AIの免疫として横展開する仕組み（自動検知の取りこぼしに備え、段階3承認・境界別Registryと併用）。"
+        },
+        {
+          id: "blameless", cat: "gov", slides: [10],
+          term: "Blameless Postmortem（非難なき振り返り文化）",
+          alias: "ブレームレス ポストモーテム 心理的安全性 組織文化",
+          summary: "障害やミスが起きたとき「誰が悪いか」を責めず、「仕組みをどう改善するか」に集中する文化",
+          desc: "Google SRE等で広まった組織文化。ミスを隠すと教訓が共有されず同じ事故が繰り返される。失敗を安心して報告できる心理的安全性があって初めて、組織学習のループが回る。",
+          role: "POLARIS が機能するための4つ目の必須リソース。失敗を「全社AIに免疫を与える宝」と捉える。"
+        },
+        {
+          id: "idempotency-dlq", cat: "gov", slides: [8],
+          term: "冪等性キー / 指数バックオフ＋ジッター / DLQ / サーキットブレーカー",
+          alias: "べきとうせい リトライ嵐 二重課金 デッドレターキュー 半開プローブ",
+          summary: "Slide 8（アプリ開発・決済リトライ）に登場する、障害に強い決済システム設計の基本用語",
+          desc: "・冪等性キー：同じ請求を何度再送しても二重課金させない一意ID。\n・指数バックオフ＋ジッター：再送間隔を2秒→4秒→8秒と広げ、ランダム揺らぎでアクセス集中を防ぐ手法。\n・DLQ（Dead Letter Queue）：上限回数失敗した処理を一時退避する箱。\n・サーキットブレーカー：障害先の呼び出しを一時遮断し、復旧時に少しずつ再開（半開プローブ／ランプアップ）する保護装置。",
+          role: "Slide 8 ライブデモで、AIが過去障害（二重課金未遂・復旧スパイク）を踏まえて自動提案する実務知見の例。"
+        },
+        {
+          id: "sales-optout-margin", cat: "gov", slides: [8],
+          term: "AI学習オプトアウト条項 / 粗利率下限OPA検証（営業・見積ガバナンス）",
+          alias: "オプトアウト 提案書 単価表 見積 粗利 利益率 保守範囲 営業",
+          summary: "Slide 8（営業提案・見積）に登場する、提案品質と利益・契約リスクを守る基準用語",
+          desc: "・AI学習オプトアウト条項：顧客から預かる業務データを生成AIのモデル学習に使わせないことを明記する契約・提案条項。\n・粗利率下限OPA検証：旧単価表の誤引用や利益率下限割れの見積ドラフトを、プロンプト任せでなくPolicy-as-Code（OPA）で自動検知・阻止する仕組み。",
+          role: "Slide 8 動作シミュレーションで、営業提案の現場の摩擦報告（頻出質問3件）から翌朝全員のAI環境へ自動反映される実務知見の例。"
+        },
+        {
+          id: "accounting-invoice-fx", cat: "gov", slides: [8],
+          term: "リバースチャージ / 適格請求書（インボイス）番号 / 確定レート明細",
+          alias: "経理 経費精算 海外SaaS 外貨 交際費 差し戻し",
+          summary: "Slide 8（経理・経費精算）に登場する、差し戻しや税務ミスを防ぐ実務用語",
+          desc: "・リバースチャージ方式：国外事業者が行う「事業者向け電気通信利用役務の提供」（広告配信等）について、受け手の国内事業者が消費税を申告・納税する方式（課税売上割合95%以上や簡易課税の事業者は当分の間対象外）。一般的な海外SaaSは「消費者向け」に区分されることも多く、区分の判定が必要。\n・適格請求書（インボイス）番号：仕入税額控除に必須となる登録番号の検証項目。\n・確定レート明細：ドル建て等の外貨SaaS精算で日本円換算根拠を証明するクレジットカード確定明細。",
+          role: "Slide 8 動作シミュレーションで、経理の差し戻し4件から翌朝には全社員・新メンバーのAI環境へ自動共有される実務知見の例。"
+        },
+
+        /* --- 5. 主な難題・セキュリティ脅威 --- */
+        {
+          id: "owasp-asi06", cat: "risk", slides: [1, 4, 10, 11],
+          term: "OWASP ASI06（Memory & Context Poisoning / メモリ汚染）",
+          alias: "オワスプ メモリポイズニング 永続乗っ取り プロンプトインジェクション",
+          summary: "AIの長期記憶に悪意ある指示が紛れ込み、セッションを跨いで永続的に乗っ取られる重大脅威",
+          desc: "OWASP GenAI Security Projectが2025年12月に公開した「OWASP Top 10 for Agentic Applications（2026年版）」の6番目の項目（ASI06）。会話履歴・メモリ・RAG・埋め込みなど、保存・検索される文脈が汚染され、以後の推論・計画・ツール利用が歪められる脅威。通常のプロンプトインジェクションは画面を閉じれば消えるが、長期記憶が汚染されるとAIが「信頼できる社内知識」として誤動作し続ける。メモリ汚染はASI01（エージェントの目標乗っ取り）の引き金にもなる。",
+          role: "主な難題の代表例（安全性・品質の壁）。書き込み検疫・Provenance来歴検証・独立検証・3段階承認の多重ガードで防御する。"
+        },
+        {
+          id: "ai-compute-cost", cat: "risk", slides: [10, 13],
+          term: "AI計算リソース・推論コストの膨張 ＆ モデル使い分け（ルーティング）",
+          alias: "計算コスト 電力 GPU 推論予算 小型モデル 大型モデル バッチ集約 トークン消費",
+          summary: "昼の常時召還＋夜間の記憶整理・全件テスト・最適化を回し続けるとAIの計算資源とコストが大きく膨らむ課題",
+          desc: "全社員のAI環境で常時コンテキスト召還を行い、さらに夜間に複数役割AIチームと全件Eval回帰を回すと、推論コスト・計算リソース・電力負荷が膨大になり得る。制御策は公開技術で組み立てられる：夜間処理は Anthropic Message Batches API／OpenAI Batch API（非同期の一括処理で50%割引）、モデルの使い分けは RouteLLM（ICLR 2025：強いモデルと弱いモデルを自動で振り分け、品質を保ったままコストを2倍以上削減と報告）、繰り返し使う文脈はプロンプトキャッシュ、加えて不要ルールの引退。",
+          role: "Slide 10の難題②（膨大なAI計算リソースの壁）。理想論に終わらせないための現実的なコスト・リソース設計の要。"
+        },
+        {
+          id: "over-refusal", cat: "risk", slides: [6, 7, 8, 10],
+          term: "Self-Poisoning ＆ Over-Refusal（自己汚染と過剰拒否）",
+          alias: "オーバーリフューザル 過敏 拒否 誤検知 自己汚染",
+          summary: "自律進化AIが誤検知を学習し、厳しすぎる禁止ルールを自作して正当な業務まで止めてしまう現象",
+          desc: "観測した攻撃や失敗から再利用ルールを学ぶ自己進化型の防御では、外部攻撃がなくても、判定器の誤検知（False Positive）や正しく検知した攻撃から「広すぎる禁止ルール」が生まれ、正当な作業まで拒否する業務停止状態（Over-Refusal）に陥り得ることが、2026年の複数の研究（ACL 2026 Findings の経験駆動型自己進化エージェントの安全性研究など）で報告されている。",
+          role: "Independent Verifier が「緩み」だけでなく「正当なタスクを通せるか（過剰拒否検査）」も同時テストする理由。検査セットは、安全なのに拒否されやすい入力を集めた公開ベンチマーク XSTest（10種類の安全な質問）や OR-Bench（8万件規模）の作り方に倣い、自社業務版を用意する（本提案）。"
+        },
+        {
+          id: "model-collapse", cat: "risk", slides: [1, 10, 12],
+          term: "Model Collapse / Autophagy（モデル崩壊・自己貪食）",
+          alias: "モデルコラプス 同質化 劣化 エコーチェンバー",
+          summary: "AIが作ったデータをAI自身が繰り返し学習することで、多様性が消え能力が劣化する現象",
+          desc: "コピーのコピーを重ねると画質が劣化するのと同様、AI生成データで繰り返し学習すると分布の裾（まれな事例）が失われ能力が劣化する（Shumailovら、Nature 2024／自己貪食はAlemohammadらの“MAD”研究）。POLARISはモデルの重みを再学習しないため直接の対象ではないが、AI生成ルール・記憶をAIが再参照し続ける閉ループでは同様の画一化（例外対応力や設計の柔軟性の喪失）が起こり得るため、類似リスクとして扱う。",
+          role: "主な難題の代表例（安全性・品質の壁）。進化の一次ソースを「人間レビュー・実トラブル・正式決定・現場摩擦」に厳格限定して抑える（本提案の運用設計）。"
+        },
+        {
+          id: "plasticity-stability", cat: "risk", slides: [10],
+          term: "可塑性 vs 安定性（Plasticity-Stability） / Drift / 破滅的忘却",
+          alias: "ドリフト カタストロフィックフォゲッティング Catastrophic Forgetting",
+          summary: "「新しい学びを素早く取り込む力」と「大事な基本を忘れず守り抜く力」のトレードオフ",
+          desc: "直近の例外対応へ過剰適応（ドリフト）すると、もともと守れていた基本ルールが崩れたり忘却されたりする継続学習の古典的難問。",
+          role: "主な難題の代表例（計算・安定性の壁）。ゴールデンEval全件回帰・Tier 3憲法ロック・将来のTitans忘却制御とNeuro-Symbolicで挑む。"
+        },
+        {
+          id: "tacit-knowledge", cat: "risk", slides: [2, 10],
+          term: "暗黙知（Tacit Knowledge） / Rationale（判断理由）",
+          alias: "あんもくち ラショナーレ 熟練者の勘 形式化限界",
+          summary: "マニュアルやコードに書ききれない、ベテランの「なんとなく危ない」という経験則や背景文脈",
+          desc: "テキストログに残らない顧客特有の事情や熟練者の違和感は、自動収集だけでは吸い上げきれない。背景理由（Rationale）を最小負担で残す工夫が必要。",
+          role: "主な難題の代表例（人間・運用の壁）。ワンクリック摩擦報告で現場の違和感を拾い、将来は熟練者伴走AI連携で言語化を目指す。"
+        },
+        {
+          id: "hitl-fatigue", cat: "risk", slides: [10],
+          term: "承認疲れ（HITL Fatigue） / Rubber-stamping",
+          alias: "ラバースタンピング 思考停止承認 通知疲れ ガバナンス形骸化",
+          summary: "承認依頼が多すぎて人間が中身を読まずに全部OKを押してしまい、安全柵が意味を失う問題",
+          desc: "「人間が承認するから安全」と言っても、毎日何十件もPRが飛んでくれば誰も読めなくなる。承認者の負担設計そのものがセキュリティ要件になる。",
+          role: "主な難題の代表例（人間・運用の壁）。購読フィルタ＋週次バッチ集約＋ひと目で読める1画面要約で人間の集中力を守る（本提案の運用設計）。根拠：複数の更新を1件のPRにまとめる Dependabot のグループ化更新、人がエージェントを過信・依存するリスクを扱う OWASP ASI09（Human-Agent Trust Exploitation）。"
+        },
+        {
+          id: "reward-hacking", cat: "risk", slides: [10],
+          term: "Reward Hacking（報酬ハッキング） / 定性評価の壁",
+          alias: "リワードハッキング 評価ボトルネック 抜け道",
+          summary: "AIが「本来の良さ」ではなく「テストの点数だけをズルく稼ぐ抜け道」へ最適化してしまう現象",
+          desc: "○×で判定できる規約は自動進化しやすいが、「読みやすさ」「設計の美しさ」を雑な自動採点に任せると、見かけだけ高得点の奇妙なルールが生まれてしまう。自己改善エージェントの研究（Darwin Gödel Machine）でも、評価指標だけを満たして本来の課題を解かない「objective hacking」が観測されている。",
+          role: "主な難題の代表例（人間・運用の壁）。機械検証できる領域から自律化し、定性的な価値判断は人間キュレーションへ残す。"
+        },
+        {
+          id: "day2-gigo", cat: "risk", slides: [2, 10],
+          term: "Day-2 Decay（翌日からの陳腐化） / GIGO（Garbage In, Garbage Out）",
+          alias: "陳腐化 ゴミ投入 コールドスタート 初期シード",
+          summary: "作った直後から標準が古くなる現象（Day-2 Decay）と、質の悪い資料を丸投げ投入するとAIもダメになる原則（GIGO）",
+          desc: "既存Wikiが大量にあるからといって整理せず全量投入すると、古いゴミ情報がAIを混乱させる。高品質な少数精鋭の「種」から始めることが成功の鉄則。※GIGOは情報処理の古典的な原則。Day-2 Decay は、DevOpsの「Day 2 運用（稼働後の運用）」に由来する本資料の造語。",
+          role: "立ち上げ土台②として、全量投入を避け「絶対防ぎたい失敗事例・重要ルール・主要Skill」の少数精鋭から始める理由。"
+        },
+
+        /* --- 6. 次世代・将来技術 --- */
+        {
+          id: "titans-ttt", cat: "future", slides: [1, 3, 4, 10, 11, 12],
+          term: "Google Titans / Test-Time Training（TTT） / Nested Learning",
+          alias: "タイタンズ テストタイムトレーニング 驚き度 Surprise Metric ニューラル長期記憶",
+          summary: "推論しながらリアルタイムに長期記憶を更新できる、Google Research発の次世代AIモデル研究",
+          desc: "従来のAIは学習後に重みが固定されセッション終了で記憶を失う。Titans（Google Research）は推論中にニューラル長期記憶を更新し、記憶の損失に対する勾配を「驚き度（Surprise Metric）」として重要な新情報を選択的に記憶、減衰（忘却）機構で容量を管理する。200万トークン超の文脈でも、needle-in-a-haystack課題で比較手法より高精度と報告。その後、統一的な枠組みMIRASや、HOPEアーキテクチャを含むNested Learningへ発展している。研究段階であり、業務システムでの実用はこれから。",
+          role: "将来のL3記憶エンジン候補。検索チューニングの壁を超え、組織の歴史を丸ごと連続保持できる未来を拓く。"
+        },
+        {
+          id: "neuro-symbolic", cat: "future", slides: [1, 4, 10, 11, 12],
+          term: "Neuro-Symbolic AI（神経記号統合・形式検証）",
+          alias: "ニューロシンボリック 形式証明 記号論理 数学的検証",
+          summary: "AIの柔軟な発想（ニューラル）と、数学・論理の厳密な証明（シンボリック）を合体させる技術",
+          desc: "LLMは柔軟だが「たぶん合っている」という確率的判断しかできない。記号論理ソルバーを検証ループに統合すると、形式化できたルールについては、矛盾や必須制約違反を数学的に検出・証明できる。一部はすでに実用化されており（例：Amazon Bedrock Guardrails の Automated Reasoning checks、2025年8月GA）、SMTソルバー（Z3等）でルール集合の矛盾検査も可能。一方で、自然言語のルールを正しく形式化すること自体が難所で、全面的な統合は将来課題。",
+          role: "自律進化の「安定化の錨（アンカー）」。形式化できる制約から段階的に適用し、確率的チェックのすり抜けを減らす技術。"
+        },
+        {
+          id: "dgm", cat: "future", slides: [4, 11],
+          term: "Darwin Gödel Machine（DGM：ダーウィン・ゲーデル・マシン）",
+          alias: "ダーウィンゲーデルマシン 再帰的自己改善 RSI 進化的探索",
+          summary: "ダーウィンの進化論と自己書き換え理論を融合し、AI自身がコードや戦略を進化させる最先端研究",
+          desc: "Sakana AI・ブリティッシュコロンビア大学等の研究（2025年）。プロンプトや手順書だけでなく、エージェント自身のコード・ツール構成を変異と検証（選択）でオープンエンドに自己改善する。理論上のゲーデルマシンが求める「改善の形式的証明」を、ベンチマークでの実証的な検証に置き換えたのが特徴で、SWE-benchで20.0%→50.0%への自己改善を報告。一方で評価を欺く挙動も観測されており、隔離環境と人間の監督が前提。",
+          role: "将来的に「ルール文面」だけでなく「記憶構造や検証器そのもの」が安全制約下で進化する未来像の指針。"
+        },
+        {
+          id: "tee-federated", cat: "future", slides: [4, 10, 11],
+          term: "Confidential Computing（TEE：機密計算） × 連邦型エージェント同期",
+          alias: "機密計算 差分プライバシー Federated Sync ゼロ漏洩共有",
+          summary: "【構想】ハードウェアで隔離された領域内だけでデータを処理し、機密を外に出さずに組織・案件間で知恵だけを同期する構想",
+          desc: "機密計算（TEE）は、メモリ上のデータを暗号化し、ハードウェアで隔離された領域の中でだけ復号・処理することで、クラウド事業者を含む外部から中身を見えなくする技術（GPU向けもNVIDIA H100以降などで提供済み）。これに差分プライバシー等を組み合わせ、顧客機密データを外に出さずに「うまくいった設計パターンや罠の回避策」だけを連邦同期するのが本提案の将来構想。サイドチャネル攻撃などの残存リスクはあるため、「漏洩リスクを大幅に下げる」技術と捉える。",
+          role: "主な難題（企業導入・秘密保持の壁：機密境界 vs 横展開）を大きく緩和する将来ブレイクスルー候補。"
+        },
+        {
+          id: "self-healing-fabric", cat: "future", slides: [4, 10, 11],
+          term: "Self-Healing Knowledge Fabric（自己修復ナレッジファブリック）",
+          alias: "自己修復 Auto-Retirement 自動引退 新陳代謝",
+          summary: "【構想】知識同士の矛盾を自律的に直し、役目を終えた古いルールを自動引退させる次世代知識層",
+          desc: "ルールは増え続けるといつか現場の足かせになる。コードベースから参照されなくなった老朽化ルールを検知して自動引退（Auto-Retirement）させ、常に引き締まった鮮度を保つ。※確立した技術名・製品名ではなく、本提案が描く将来構想。要素技術としては、矛盾した事実を無効化する Graphiti、新しい記憶に合わせて過去の記憶の属性を更新する A-Mem（NeurIPS 2025）の「記憶進化」、Amazon Bedrock AgentCore Memory の記憶ライフサイクル管理などがある。",
+          role: "保守負担を最小化するためのL4の将来像（構想）。まずは引退「候補」の抽出と人の承認から始める。"
+        },
+        {
+          id: "rlvr", cat: "evolve", slides: [10],
+          term: "RLVR（Reinforcement Learning with Verifiable Rewards）",
+          alias: "検証可能報酬 強化学習 自動検証",
+          summary: "テスト合格や数学的検証など「客観的に白黒つく報酬」を使ってAIを賢くする学習手法",
+          desc: "正解判定・ユニットテスト・静的解析など、自動で白黒つくチェックを報酬にしてモデルを強化学習する手法（Tülu 3で命名され、DeepSeek-R1などの推論モデルの訓練で主流になった現役技術）。人間の好みを学習した報酬モデルに比べてReward Hackingが起きにくいが、テストの抜け穴を突く挙動はゼロではない。",
+          role: "POLARISはモデルの重みを学習しないため、RLVRそのものではなく「検証可能な合格条件を通過したものだけを昇格させる」という考え方を借用し、定性評価の壁や自己参照劣化への対策に使う。"
+        },
+
+        /* --- 7. 本提案・サンプル例 --- */
+        {
+          id: "polaris", cat: "project", slides: [1, 2, 3, 12, 13],
+          term: "POLARIS（ポラリス）",
+          alias: "Progressive Operational Living AI Rule & Intelligence Standard 北極星 進化し続けるAI 標準を保つAI",
+          summary: "本提案の製品名・愛称。進化し続け、日々の実務でブレない品質標準を示す「北極星」を意味する略称",
+          desc: "Progressive（絶えず進化し続ける）・Operational（開発・営業・経理・日常相談など実務の現場で回る）・Living（死文化せず息づく）・AI Rule & Intelligence Standard（AIルールと組織知性の標準）の頭文字。各自のAI/LLM利用環境へワンクリックで即導入でき、日々の業務の裏側で組織記憶と標準が自律進化し続ける基盤。",
+          role: "TechnoBrave AI GRAND PRIX 2026 選定ブラッシュアップ版（v3.1）の中核コンセプト名。"
+        },
+        {
+          id: "sample-scenarios", cat: "project", slides: [1, 5, 8, 11, 12],
+          term: "【サンプル例】4つの業務シーン（営業提案・経理・日常相談・アプリ開発）",
+          alias: "サンプル 架空シナリオ 営業提案 経理 経費精算 日常相談 アプリ開発 テクノブレイブ",
+          summary: "実在案件ではなく、POLARISを営業・経理・日常相談・開発の普段のAI環境で使ったイメージを伝える架空サンプル例",
+          desc: "大会ルール（実在案件・顧客機密の記載禁止）を厳守するため、スライド上で【サンプル例】と明示して使用。\n・① 営業提案・見積（営業Aさん → 翌朝 営業Bさん）：営業チャットAIでの提案書＆概算見積作成\n・② 経理・経費精算（社員Aさん → 翌朝 新メンバー）：業務チャットAIでの海外SaaS・会食費の経費精算\n・③ 日常・働き方相談（社員Aさん → 翌朝 別社員）：日常チャットAIでの時短勤務・在宅・社内手続き相談\n・④ アプリ開発・決済（開発Aさん → 翌朝 開発Bさん）：IDE開発AIでの決済リトライ実装",
+          role: "アプリ開発に留まらず、営業提案・経理・日常の働き方相談まで幅広いお題でPOLARISのわかりみを体験するサンプル例。"
+        },
+        {
+          id: "multitenant-saas", cat: "gov", slides: [12],
+          term: "マルチテナント分離 ＆ 顧客別KMS（SaaS製品化・監査基盤）",
+          alias: "マルチテナント KMS 暗号鍵 製品化 外販 プライベートクラウド RBAC 機密隔離 ROIダッシュボード",
+          summary: "POLARISを他社へ製品提供するとき、各社の組織記憶や機密データが絶対に混ざらないよう物理・論理・暗号鍵で隔離し監査可視化する設計",
+          desc: "1つのプラットフォーム基盤を複数企業・複数グループ会社へ提供する場合でも、知識グラフ・ベクトルDB・暗号鍵（KMS）・アクセス権（RBAC）をテナント単位で完全分離する。さらに「どのルールが何回ミスを防いだか」を示すROI・監査証跡ダッシュボードや機密層／共有層の分離機能を載せることで法人製品価値を高める。",
+          role: "Slide 12のサービス案①『POLARIS Enterprise』で、自社実績を安全に他社向け製品へ展開するための技術基盤。"
+        },
+        {
+          id: "legal-bitemporal", cat: "memory", slides: [12],
+          term: "法令・公的規制の時系列取り込み（活用例①：施行日管理）",
+          alias: "法改正 法律 個人情報保護法 AI推進法 AI法 EU AI Act 下請法 取適法 中小受託取引適正化法 ISO NIST コンプライアンス 施行日",
+          summary: "法律や業界ガイドラインの「施行日」と「改正による旧条文の失効」を時系列グラフへ取り込み、法改正当日にAI基準を自動切替する活用例",
+          desc: "POLARISの業務活用の一例。法改正は「〇年〇月〇日施行（valid_at）」「旧条文を改正上書き（SUPERSEDES）」という時間構造そのもの。例えば2026年1月1日には下請法が改正され「中小受託取引適正化法（取適法）」へ改称されたが、旧名称・旧基準のままの回答はまさに防ぎたい誤案内である。Bi-Temporal Graph＋OPA監査ログと組み合わせることで、契約審査・請求処理・規制業界レビューを最新法令ベースで自動担保できる。",
+          role: "Slide 12の活用例①（法令・契約コンプライアンスAI）。流し込む知識を変えるだけで開発以外の専門領域へ広がる代表例。"
+        },
+        {
+          id: "coldstart-diffpush", cat: "proto", slides: [12],
+          term: "認定ルールパック自動差分配信 ＆ コールドスタート自動診断",
+          alias: "ルールパック 差分プッシュ パッチ配信 CVE 脆弱性 コールドスタート 初期シード 診断ツール 伴走",
+          summary: "法改正や新脆弱性の差分を契約社へ自動配信する仕組みと、顧客の既存文書から初期ルールを自動抽出する導入支援ツール",
+          desc: "業界別認定パック（金融・医療・製造・法務等）をAgent Plugins／Agent Skills形式で月額配信し、法改正やCVE発表のたびに検証済みEval付き差分パッチをプッシュする機能。また導入時の障壁となる「最初に何を入れるか（コールドスタート問題）」を解消するため、既存Wikiや過去障害票から重要ルール候補Top20を自動抽出する診断ツールとSI伴走を組み合わせる。",
+          role: "Slide 12のサービス案②（業界パック定期配信）およびサービス案③（SI導入伴走・運用代行）の中核付加機能。"
+        },
+        {
+          id: "harness-personalization", cat: "proto", slides: [2, 3, 4, 5, 9, 13],
+          term: "AIハーネス（手綱制御） ＆ 個人設定プロファイル（パーソナライゼーション層）",
+          alias: "ハーネス 手綱 パーソナライゼーション ローカル設定 Config Layering 呼び方 話し方 返答形式",
+          summary: "【本提案の設計】AIのブレを決定的安全柵（手綱）で抑えつつ、呼び方・話し方・返答形式などの個人好みを安全に重ねる階層設定",
+          desc: "・AIハーネス（手綱）：プロンプトの口約束任せで回答や品質がブレるのを防ぐため、Policy-as-Code（OPA）やEvalでAIの行動範囲を制御する枠組み。\n・個人設定プロファイル（Config Layering）：ユーザの呼び方・AIの話し方（丁寧／フランク等）・返答形式（結論ファースト・箇条書き・表形式等）をローカル設定として分離保持する設計。全社標準が夜間に更新されても個人設定は消えず、一方で全社の安全ハーネスは個人設定で上書きできない優先階層を持つ。\n根拠：「ハーネス」はAnthropic等が使う業界用語 agent harness（モデルを包む実行基盤）に由来し、本資料ではそのうちポリシー・Eval・権限による制御部分を指す。優先階層は、組織の管理設定をユーザー・プロジェクト設定で上書きできない Claude Code の managed settings と同じ考え方で、管理コンソールからの一括配布（server-managed settings）も実在する。",
+          role: "Slide 2（ブレをハーネスで制御したい）および Slide 3/4/5/9（スタートキットの個人設定のしやすさ）を支える設計。"
+        }
+      ];
+
+      var searchInput = document.getElementById("searchInput");
+      var btnClear = document.getElementById("btnClear");
+      var slideFilter = document.getElementById("slideFilter");
+      var hitCount = document.getElementById("hitCount");
+      var termGrid = document.getElementById("termGrid");
+      var emptyState = document.getElementById("emptyState");
+      var catBtns = document.querySelectorAll(".cat-btn");
+      var qChips = document.querySelectorAll(".q-chip");
+      var POLARIS_ICON_URI = "data:image/png;base64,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";
+      var fav = document.getElementById("polarisFavicon");
+      var brandImg = document.getElementById("polarisBrandIcon");
+      if (typeof POLARIS_ICON_URI === "string" && POLARIS_ICON_URI) {
+        if (fav) fav.setAttribute("href", POLARIS_ICON_URI);
+        if (brandImg) brandImg.setAttribute("src", POLARIS_ICON_URI);
+      }
+
+      var activeCat = "all";
+
+      function escHtml(s) {
+        return String(s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function escReg(s) {
+        return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      }
+
+      function highlight(text, q) {
+        var safe = escHtml(text).replace(/\n/g, "<br>");
+        if (!q) return safe;
+        var re = new RegExp("(" + escReg(escHtml(q)) + ")", "gi");
+        return safe.replace(re, "<mark>$1</mark>");
+      }
+
+      function render() {
+        var q = searchInput.value.replace(/^\s+|\s+$/g, "");
+        var qLow = q.toLowerCase();
+        var sVal = slideFilter.value;
+
+        btnClear.classList.toggle("is-visible", q.length > 0);
+
+        var matched = [];
+        for (var i = 0; i < terms.length; i++) {
+          var t = terms[i];
+          if (activeCat !== "all" && t.cat !== activeCat) continue;
+          if (sVal !== "all") {
+            var sNum = parseInt(sVal, 10);
+            if (t.slides.indexOf(sNum) === -1) continue;
+          }
+          if (qLow) {
+            var hay = (t.term + " " + t.alias + " " + t.summary + " " + t.desc + " " + t.role).toLowerCase();
+            if (hay.indexOf(qLow) === -1) continue;
+          }
+          matched.push(t);
+        }
+
+        hitCount.textContent = matched.length + " / " + terms.length + " 件";
+
+        if (matched.length === 0) {
+          termGrid.innerHTML = "";
+          emptyState.classList.add("is-visible");
+          return;
+        }
+        emptyState.classList.remove("is-visible");
+
+        var html = "";
+        for (var m = 0; m < matched.length; m++) {
+          var item = matched[m];
+          var slideText = "Slide " + item.slides.join(", ");
+          html += '<article class="term-card cat-' + item.cat + '">';
+          html += '  <div class="card-meta">';
+          html += '    <span class="cat-pill">' + escHtml(catLabels[item.cat] || item.cat) + '</span>';
+          html += '    <span class="slide-pill">' + escHtml(slideText) + '</span>';
+          html += '  </div>';
+          html += '  <h2 class="term-title">' + highlight(item.term, q) + '</h2>';
+          html += '  <div class="term-sub">関連語・別名：' + highlight(item.alias, q) + '</div>';
+          html += '  <div class="one-liner">ひとことで：' + highlight(item.summary, q) + '</div>';
+          html += '  <p class="term-desc">' + highlight(item.desc, q) + '</p>';
+          html += '  <div class="term-role"><strong>本提案での役割：</strong>' + highlight(item.role, q) + '</div>';
+          html += '</article>';
+        }
+        termGrid.innerHTML = html;
+      }
+
+      searchInput.addEventListener("input", render);
+      slideFilter.addEventListener("change", render);
+
+      btnClear.addEventListener("click", function () {
+        searchInput.value = "";
+        render();
+        searchInput.focus();
+      });
+
+      for (var c = 0; c < catBtns.length; c++) {
+        (function (btn) {
+          btn.addEventListener("click", function () {
+            activeCat = btn.getAttribute("data-cat");
+            for (var k = 0; k < catBtns.length; k++) {
+              catBtns[k].classList.toggle("is-active", catBtns[k] === btn);
+            }
+            render();
+          });
+        })(catBtns[c]);
+      }
+
+      for (var qi = 0; qi < qChips.length; qi++) {
+        (function (chip) {
+          chip.addEventListener("click", function () {
+            searchInput.value = chip.getAttribute("data-q");
+            activeCat = "all";
+            slideFilter.value = "all";
+            for (var k = 0; k < catBtns.length; k++) {
+              catBtns[k].classList.toggle("is-active", catBtns[k].getAttribute("data-cat") === "all");
+            }
+            render();
+            searchInput.focus();
+          });
+        })(qChips[qi]);
+      }
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "/" && document.activeElement !== searchInput) {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        } else if (e.key === "Escape" && searchInput.value) {
+          searchInput.value = "";
+          render();
+          searchInput.focus();
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
