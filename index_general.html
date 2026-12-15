@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" class="view-scroll">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -618,6 +618,123 @@
     @media (prefers-reduced-motion: reduce) {
       .mz-route.is-on, .mz-beam.is-on, .mz-star-glow.is-on, .mz-star-glow.is-burst, .mz-hit.is-on, .mz-body.is-stop, .mz-log > div { animation: none !important; }
     }
+
+    /* ===== 縦スクロール表示：14枚を1ページにつなげて上から読む（スライド形式は廃止） ===== */
+    .sv-top-btn { display: none; }
+    html.view-scroll { height: auto; overflow: visible; }
+    html.view-scroll body { height: auto; overflow-x: hidden; overflow-y: auto; }
+    .view-scroll .ag-shell { position: relative; isolation: isolate; display: block; width: auto; height: auto; min-height: 100vh; overflow: visible; }
+    .view-scroll .ag-shell::before {
+      content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background-image: linear-gradient(180deg, rgba(5, 10, 24, 0.84) 0%, rgba(5, 10, 24, 0.78) 55%, rgba(5, 10, 24, 0.64) 100%), var(--art-slide-bg);
+      background-size: cover; background-position: center bottom; background-repeat: no-repeat;
+    }
+    .view-scroll .ag-topbar { position: sticky; top: 0; }
+    .view-scroll .ag-progress-track { position: sticky; top: 46px; z-index: 30; }
+    .view-scroll .ag-progress-bar { transition: none; }
+    .view-scroll .ag-stage { display: flex; flex-direction: column; align-items: center; overflow: visible; background: none; padding: 6px 22px 120px; }
+    .view-scroll .ag-slide { display: flex; position: relative; animation: none; padding: 56px 0 60px; }
+    .view-scroll .ag-slide + .ag-slide { border-top: 1px solid var(--border-subtle); }
+    .view-scroll .ag-slide + .ag-slide::before {
+      content: ""; position: absolute; top: -4px; left: 50%; width: 132px; height: 7px; margin-left: -66px; border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-1), var(--accent-2), var(--accent-3)); box-shadow: 0 0 18px rgba(34, 211, 238, 0.45);
+    }
+    .view-scroll .s-head { padding-bottom: 12px; }
+    .view-scroll .s-kicker { font-size: 13.4px; }
+    .view-scroll .s-title { font-size: clamp(24px, 2.7vw, 34px); }
+    .view-scroll .ag-slide.sv-pending { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .view-scroll .ag-slide.sv-pending.sv-in { opacity: 1; transform: none; }
+    /* 右側の縦ナビ（スライド位置・移動） */
+    .view-scroll .ag-bottombar { position: fixed; top: 50%; right: max(14px, calc((100% - 1200px) / 2 - 80px)); left: auto; bottom: auto; transform: translateY(-50%); height: auto; padding: 0; background: none; border: 0; z-index: 40; pointer-events: none; }
+    .view-scroll .ag-dock {
+      pointer-events: auto; flex-direction: column; align-items: center; gap: 7px; padding: 10px 7px; border-radius: 26px;
+      background: rgba(13, 24, 50, 0.94); border-color: var(--cyan-border, rgba(34, 211, 238, 0.45)); backdrop-filter: blur(8px); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
+    }
+    .view-scroll .ag-dock-sep { width: 22px; height: 1px; }
+    .view-scroll .ag-dots { display: flex; flex-direction: column; gap: 6px; padding: 2px 0; }
+    .view-scroll .ag-dot { position: relative; width: 9px; height: 9px; }
+    .view-scroll .ag-dot.is-active { width: 9px; height: 22px; background: linear-gradient(180deg, var(--accent-1), var(--accent-2)); }
+    .view-scroll .ag-counter { display: flex; flex-direction: column; align-items: center; min-width: 0; line-height: 1.15; }
+    .view-scroll .ag-counter b { font-size: 14px; color: var(--text-primary); }
+    .view-scroll .ag-counter i { font-style: normal; font-size: 10px; }
+    .ag-dock .ag-rail-btn { position: relative; width: 36px; height: 36px; padding: 0; justify-content: center; border-radius: 999px; }
+    .ag-rail-btn svg { width: 17px; height: 17px; flex-shrink: 0; }
+    .view-scroll .ag-dot::after, .view-scroll .ag-rail-btn::after {
+      content: attr(data-label); position: absolute; right: calc(100% + 14px); top: 50%; transform: translateY(-50%);
+      padding: 4px 11px; border-radius: 999px; white-space: nowrap; pointer-events: none;
+      background: rgba(5, 10, 24, 0.96); border: 1px solid var(--accent-border); color: var(--text-primary);
+      font-family: var(--font-body); font-size: 11.8px; font-weight: 800; opacity: 0; transition: opacity 0.15s ease;
+    }
+    .view-scroll .ag-dot:hover::after, .view-scroll .ag-dot:focus-visible::after,
+    .view-scroll .ag-rail-btn:hover::after, .view-scroll .ag-rail-btn:focus-visible::after { opacity: 1; }
+    .view-scroll .ag-rail-btn:disabled::after { display: none; }
+    @media (max-width: 1400px) { .view-scroll .ag-stage { padding-right: 96px; } }
+    @media (max-height: 640px) { .view-scroll .ag-dots { display: none; } }
+    @media (max-width: 720px) {
+      .view-scroll .ag-stage { padding-left: 14px; padding-right: 14px; }
+      .view-scroll .ag-bottombar { top: auto; bottom: 10px; left: 0; right: 0; transform: none; display: flex; justify-content: center; }
+      .view-scroll .ag-dock { flex-direction: row; padding: 5px 9px; }
+      .view-scroll .ag-dots { display: none; }
+      .view-scroll .ag-dock-sep { width: 1px; height: 22px; }
+      .view-scroll .ag-counter { flex-direction: row; gap: 3px; align-items: baseline; }
+      .view-scroll .ag-rail-btn::after { display: none; }
+    }
+    .view-scroll #btnFullscreen { display: none; }
+    .view-scroll .sv-top-btn { display: inline-flex; }
+    @media (prefers-reduced-motion: reduce) {
+      .view-scroll .ag-slide.sv-pending { opacity: 1; transform: none; transition: none; }
+    }
+    @media print {
+      .view-scroll .ag-shell::before, .view-scroll .ag-slide + .ag-slide::before { display: none; }
+      .view-scroll .ag-slide.sv-pending { opacity: 1; transform: none; }
+    }
+    /* ===== 読みやすさ：1画面1メッセージ・見出しだけ表示・詳しく見る ===== */
+    .view-scroll .ag-slide { padding: 64px 0 72px; gap: 20px; min-height: calc(100vh - 49px); justify-content: center; }
+    .view-scroll .s-head { border-bottom: 0; padding-bottom: 2px; gap: 8px; }
+    .view-scroll .s-kicker { font-size: 12.4px; letter-spacing: 0.14em; color: var(--accent-2); }
+    .view-scroll .s-title { font-size: clamp(28px, 3.4vw, 44px); line-height: 1.2; letter-spacing: -0.01em; }
+    .view-scroll .s-sub { font-size: 15.6px; line-height: 1.7; max-width: 860px; }
+    .hero-catch { font-size: clamp(17px, 1.7vw, 22px); font-weight: 900; line-height: 1.4; margin: 4px 0 0; background: linear-gradient(115deg, #2dd4bf 0%, #38bdf8 48%, #fbbf24 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .fact-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 8px; }
+    .fact { display: flex; flex-direction: column; gap: 3px; padding: 11px 15px; border-radius: 14px; background: rgba(7, 14, 33, 0.74); border: 1px solid var(--border-subtle); }
+    .fact b { font-size: clamp(24px, 2.5vw, 32px); font-weight: 900; line-height: 1.1; background: linear-gradient(115deg, #2dd4bf 0%, #60a5fa 55%, #fbbf24 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .fact span { font-size: 13px; font-weight: 700; color: var(--text-secondary); }
+    /* 見出しだけ表示（説明文はカードごとに開閉） */
+    .card.is-compact p, .card.is-compact .ch-fix { display: none; }
+    .card.is-compact ul { list-style: none; padding-left: 0; display: flex; flex-direction: row; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+    .card.is-compact li { font-size: 0 !important; line-height: 0; }
+    .card.is-compact li > strong:first-child { display: inline-block; padding: 4px 11px; border-radius: 999px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-subtle); font-size: 12.6px; line-height: 1.45; color: var(--text-primary); }
+    .card.is-compact li > strong:first-child code { font-size: 11.6px; }
+    .card.is-togglable { cursor: pointer; transition: border-color 0.16s ease, box-shadow 0.16s ease; }
+    .card.is-togglable:hover { border-color: var(--accent-border); box-shadow: var(--shadow-glow); }
+    .card-toggle {
+      align-self: center; margin-top: auto; display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 11px; border-radius: 999px; border: 1px dashed var(--accent-border); background: transparent;
+      color: var(--accent-1); font-family: var(--font-body); font-size: 11.8px; font-weight: 800; cursor: pointer; transition: all 0.16s ease;
+    }
+    .card-toggle:hover, .card.is-togglable:hover .card-toggle { background: var(--accent-soft); border-style: solid; }
+    .card:not(.is-compact) .card-toggle { margin-top: 4px; }
+    [data-compact] { align-items: start; }
+    /* 詳しく見る（折りたたみ） */
+    .more-box { border: 1px dashed var(--border-subtle); border-radius: 14px; background: rgba(7, 14, 33, 0.62); }
+    .more-box > summary {
+      cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px;
+      padding: 10px 16px; font-size: 13px; font-weight: 800; color: var(--accent-1);
+    }
+    .more-box > summary::-webkit-details-marker { display: none; }
+    .more-box > summary::before { content: "▸"; display: inline-block; transition: transform 0.2s ease; }
+    .more-box[open] > summary::before { transform: rotate(90deg); }
+    .more-box > summary:hover { color: var(--text-primary); }
+    .more-box > :not(summary) { margin: 0 14px 12px; }
+    .more-box > .tbl { width: calc(100% - 28px); }
+    .more-box.more-assume { border-color: var(--status-warn); background: var(--status-warn-soft); }
+    .more-box.more-assume > summary { color: var(--status-warn); }
+    @media (max-width: 960px) { .fact-row { grid-template-columns: 1fr; } }
+    @media print {
+      .card.is-compact p, .card.is-compact .ch-fix { display: block !important; }
+      .card.is-compact li { font-size: 13px !important; line-height: 1.5; }
+      .card-toggle { display: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -642,9 +759,13 @@
           <div class="hero-head">
             <span class="pill pill-teal">TechnoBrave AI GRAND PRIX 2026 — 一般向け</span>
             <h1 class="hero-h1">北極星「<span class="grad-text">POLARIS（ポラリス）</span>」 — <span class="grad-text">進化し続けるAIが、未来への道しるべになる</span></h1>
-            <p class="hero-sub">
-              <strong>POLARIS（ポラリス）</strong> は、各自が普段使う <strong>AI/LLM利用環境（チャット・開発ツール・AIエージェント）</strong> へ<strong>「便利道具＋自動ブレーキ＋ハルシネーション抑制＋自分好みの設定」を1クリックでまとめて導入</strong>でき、営業・経理・日常相談・開発の裏側で組織の記憶と品質標準が毎日育ち続ける基盤構想です。
-            </p>
+            <p class="hero-sub">普段使うAI（チャット・開発ツール・AIエージェント）に、<strong>便利道具＋自動ブレーキ＋ハルシネーション抑制＋自分好みの設定</strong>を1クリックで。使うほど会社の知恵が育つ基盤構想です。</p>
+            <p class="hero-catch">AIの暗い迷路を確かな光で照らし、未来へ導く。</p>
+            <div class="fact-row">
+              <div class="fact"><b>1クリック</b><span>4点セットをまとめて導入</span></div>
+              <div class="fact"><b>夜間</b><span>AIチームが整理・検証</span></div>
+              <div class="fact"><b>翌朝</b><span>1人の気づきを全員のAIへ</span></div>
+            </div>
           </div>
           <div class="hero-visuals">
             <div class="hero-visual-left">
@@ -695,7 +816,7 @@
             </div>
           </div>
         </div>
-        <div class="grid-4">
+        <div class="grid-4" data-compact="各章の説明">
           <div class="card card-teal"><span class="pill pill-teal">1. 概要</span><h3>4点セットを1クリック導入</h3><p>便利道具・自動ブレーキ・ハルシネーション抑制・自分好みの設定をまとめて導入。使うほど会社のルールとノウハウが自動で新しくなります。</p></div>
           <div class="card card-indigo"><span class="pill pill-indigo">2. 理想の構造</span><h3>昼のAI利用 × 夜間の記憶整理</h3><p>昼間の速度を保ちつつ夜間に複数役割AIチームが整理。人は保守作業から価値判断へ。</p></div>
           <div class="card card-warn"><span class="pill pill-warn">3. 理想への道のり</span><h3>主な難題 × 今ある技術＆未来</h3><p>ハルシネーション・ウソ情報の記憶・膨大なAI計算コスト・秘密保持などの難題も正面設計。今ある技術から小さく始めます。</p></div>
@@ -703,26 +824,26 @@
         </div>
         <div class="jump-guide-bar">
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <span class="pill pill-teal">⏱ お時間がない方・まず全体像だけ知りたい方へ</span>
-            <span>動きで全体像をつかめる<strong>体感デモ（自動再生）</strong>、または要点（問題・仕組み・活用・利益・課題・実現性）を<strong>1ページに凝縮したまとめ</strong>から先にご覧いただけます。</span>
+            <span class="pill pill-teal">⏱ まず全体像だけ見たい方へ</span>
+            <span><strong>体感デモ</strong>（自動再生）か<strong>1ページまとめ</strong>から先に見られます。</span>
           </div>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
             <button class="jump-btn" id="btnJumpDemo" type="button">▶ 体感デモ（Slide 04）を見る</button>
             <button class="jump-btn" id="btnJumpSummary" type="button">1ページまとめ（Slide 14）へ →</button>
           </div>
         </div>
-        <div class="assume-box"><span class="pill pill-warn">前提</span><span>この資料で紹介する<strong>仕組み・使う技術・作り方は、すべて2026年12月時点の情報をもとにした「仮の設計」</strong>です。いまの技術で「実現できそうか」の見通しを示すためのもので、決まったものではありません。実際に作るときは、調べ直し・試行錯誤・作り直しを前提とします。</span></div>
-        <p class="note-foot">※ 想定先：テクノブレイブ株式会社（TechnoBrave）。以降のスライドに登場する業務シーン（営業提案・経理・日常相談・アプリ開発）や事例は、理解を助けるための架空の【サンプル例】です。POLARIS独自の仕組みは公開技術を組み合わせた「本提案の設計（仮）」です。</p>
+        <div class="assume-box" data-more="⚠ 前提：仕組みと技術は、いまの情報をもとにした仮の設計です（詳しく見る）"><span class="pill pill-warn">前提</span><span>この資料で紹介する<strong>仕組み・使う技術・作り方は、すべて2026年12月時点の情報をもとにした「仮の設計」</strong>です。いまの技術で「実現できそうか」の見通しを示すためのもので、決まったものではありません。実際に作るときは、調べ直し・試行錯誤・作り直しを前提とします。</span></div>
+        <p class="note-foot" data-more="⚠ 前提：仕組みと技術は、いまの情報をもとにした仮の設計です（詳しく見る）">※ 想定先：テクノブレイブ株式会社（TechnoBrave）。以降のスライドに登場する業務シーン（営業提案・経理・日常相談・アプリ開発）や事例は、理解を助けるための架空の【サンプル例】です。POLARIS独自の仕組みは公開技術を組み合わせた「本提案の設計（仮）」です。</p>
       </section>
 
       <!-- SLIDE 02: BACKGROUND / 4 WALLS (1-to-1 with Eng 02) -->
       <section class="ag-slide" data-title="02. 背景：AI活用がぶつかる「4つの壁」">
         <div class="s-head">
           <div>
-            <div class="s-kicker">02. 背景（なぜ必要か）</div>
-            <h2 class="s-title">背景：会社のAI活用がぶつかる「4つの壁」</h2>
+            <div class="s-kicker">02｜背景</div>
+            <h2 class="s-title">AI活用は、4つの壁で止まる</h2>
           </div>
-          <div class="s-sub">きっかけ：毎回ゼロからの環境設定＆規約適用が面倒 ＋ AIのブレをハーネス（手綱）で制御したい</div>
+          <div class="s-sub">設定のやり直し、古いルールとハルシネーション、個人で止まるノウハウ、品質のブレ。</div>
         </div>
         <div class="svg-box art-bg-box art-bg-walls" style="padding:30px 12px 10px;">
           <button class="art-zoom-btn" style="top:6px;" type="button" data-zoom-art="coverVisual1" data-zoom-title="POLARIS 4つの現場を照らす北極星ビジュアル（営業・経理・日常・開発）">✦ 4つの現場原画</button>
@@ -792,7 +913,7 @@
             <text x="853" y="179" text-anchor="middle" font-size="9.5" fill="var(--text-secondary)">＋自動テストで確実に制御したい</text>
           </svg>
         </div>
-        <div class="grid-4">
+        <div class="grid-4" data-compact="4つの壁の説明">
           <div class="card card-danger" style="padding:10px 12px;">
             <span class="pill pill-danger">現場のリアル①</span>
             <h3 style="font-size:13px;">初期構築のやり直し地獄</h3>
@@ -816,8 +937,8 @@
         </div>
         <div class="banner">
           <div>
-            <div class="banner-title">発想の転換：「人が書いて守らせるルール」から「AIと一緒に育つ組織免疫」へ</div>
-            <div class="banner-desc">「便利道具＋自動ブレーキ＋ハルシネーション抑制＋自分好みの設定」の1クリック導入と、日付つき頭脳・夜間の自動整理を1つの輪に繋ぎ、4つの壁をまとめて解決する提案です。</div>
+            <div class="banner-title">発想の転換：人が守らせるルールから、AIと育つ仕組みへ</div>
+            <div class="banner-desc">4点セットの1クリック導入と、日付つき記憶・夜間の自動整理を1つの輪にして、4つの壁をまとめて解決します。</div>
           </div>
           <span class="pill pill-teal">手作業の限界 → 育つPOLARIS</span>
         </div>
@@ -827,10 +948,10 @@
       <section class="ag-slide" data-title="03. 1. 概要：「ただの配布」から「使うほど育つPOLARIS」へ">
         <div class="s-head">
           <div>
-            <div class="s-kicker">03. 1. 概要</div>
-            <h2 class="s-title">1. 概要：「ただの配布」から「使うほど育つPOLARIS」へ</h2>
+            <div class="s-kicker">03｜1. 概要</div>
+            <h2 class="s-title">配って終わりから、使うほど育つへ</h2>
           </div>
-          <div class="s-sub">従来の手動コピーとPOLARISの比較 ＋ 実現を支える3つの核心</div>
+          <div class="s-sub">左が今までの配り方、右がPOLARIS。違いを1枚の図で見比べます。</div>
         </div>
         <div class="svg-box art-bg-box art-bg-sysflow">
           <button class="art-zoom-btn" type="button" data-zoom-art="sysFlow" data-zoom-title="POLARIS システムフロー コンセプトアート">✦ システムフロー原画</button>
@@ -878,7 +999,7 @@
             <text x="750" y="167" text-anchor="middle" font-size="9.8" fill="var(--text-secondary)">自動ブレーキ＋ハルシネーション抑制で、どのAIツールでも安心</text>
           </svg>
         </div>
-        <div class="grid-3">
+        <div class="grid-3" data-compact="3つの核心の説明">
           <div class="card card-teal"><span class="pill pill-teal">核心①</span><h3>「便利道具＋自動ブレーキ＋ハルシネーション抑制＋自分好みの設定」を1クリック導入</h3><p>道具箱・手順書、危ない操作を止める自動ブレーキ、<strong>AIが調べてよい「信用できる情報元」の一覧（公的機関・公式資料・社内正本）</strong>、<strong>呼び方・話し方・返答形式などの自分好みの設定</strong>をまとめて導入。安全柵や情報元の制限は個人設定で緩みません。</p></div>
           <div class="card card-indigo"><span class="pill pill-indigo">核心②</span><h3>ハルシネーション抑制の中身 — 日付つき記憶 × 根拠チェック</h3><p>廃止された古いルールを日付で外し（本提案独自の「上書き・廃止」の印）、信用できる情報元だけで調べ、<strong>答えを出典と照らして合わない部分（ハルシネーション＝もっともらしい誤回答）を見つけて止める・書き直す</strong>。出典つきで誰でも確かめられます（ゼロにはできないため、減らす・見つけるのが目標）。</p></div>
           <div class="card card-ok"><span class="pill pill-ok">核心③</span><h3>AI本体を作り直さず裏側が進化し続ける器</h3><p>高価なAI本体の再教育を毎回せず、裏側の記憶・手順・ルールを育てる設計です。未来の賢いAIが出てもそのまま差し替えられます。</p></div>
@@ -889,10 +1010,10 @@
       <section class="ag-slide" id="mzSlide" data-title="04. 体感デモ：AIの暗い迷路を照らし、1人の気づきを翌朝全員の近道へ">
         <div class="s-head">
           <div>
-            <div class="s-kicker">04. 体感デモ（AIの暗い迷路：なし → 4点セット点灯 → 夜 → 翌朝）</div>
-            <h2 class="s-title">体感デモ：AIの暗い迷路を確かな光で照らし、1人の気づきを翌朝全員の近道へ</h2>
+            <div class="s-kicker">04｜体感デモ</div>
+            <h2 class="s-title">1人の気づきが、翌朝には全員の近道に</h2>
           </div>
-          <div class="s-sub">まず全体を体感：5人の利用者（●）が迷路を進み、POLARISなし／ありの違いを見比べます。仕組みは次の「2. 理想の構造」、実際の業務場面は 09 動作シミュレーションで確認できます。下の <strong>STEP 1 → 4</strong> を順に押すか <strong>▶ 通しで自動再生</strong>。</div>
+          <div class="s-sub">5人の利用者が暗い迷路を進みます。<strong>STEP 1 → 4</strong> を押すか、<strong>▶ 通しで自動再生</strong>。</div>
         </div>
 
         <div class="mz-wrap">
@@ -1018,8 +1139,8 @@
 
         <div class="banner art-bg-box art-bg-demo-banner">
           <div>
-            <div class="banner-title">このデモで伝えたいこと：見える落とし穴は昼のうちに止め、見えない落とし穴は1人の気づきから翌朝全員の地図へ</div>
-            <div class="banner-desc">4点セット（便利道具＋自動ブレーキ＋ハルシネーション抑制＋自分好みの設定）が既知の危険を照らし、それでも起きる未知の失敗は、夜間進化で翌朝の全員の近道に変わります。回数はデモ上のイメージで、実際の効果はPoCで検証します。</div>
+            <div class="banner-title">見える落とし穴は昼に止め、見えない落とし穴は翌朝の全員の地図へ</div>
+            <div class="banner-desc">回数はデモ上のイメージで、実際の効果はPoCで検証します。</div>
           </div>
           <span class="pill pill-ok">AIの暗い迷路を確かな光で照らし、未来へ導く。</span>
         </div>
@@ -1029,10 +1150,10 @@
       <section class="ag-slide" data-title="05. 2. 理想の構造①：4つのレイヤー構成">
         <div class="s-head">
           <div>
-            <div class="s-kicker">05. 2. 理想の構造①（全体構成マップ）</div>
-            <h2 class="s-title">2. 理想の構造①：4つのレイヤー構成（層を選んで詳細確認）</h2>
+            <div class="s-kicker">05｜2. 理想の構造 ①</div>
+            <h2 class="s-title">4つの層が、光と地図を支える</h2>
           </div>
-          <div class="s-sub">04 の迷路で見た「光」と「夜の地図づくり」を支える4つの層。図の中の各層をクリックすると、下部の解説パネルが切り替わります</div>
+          <div class="s-sub">図の層をクリックすると、下の解説が切り替わります。</div>
         </div>
         <div class="svg-box art-bg-box art-bg-compass" style="padding:30px 12px 10px;">
           <button class="art-zoom-btn" style="top:6px;" type="button" data-zoom-art="coverCompass" data-zoom-title="POLARIS 4領域コンパス・エンブレム原画">✦ コンパス原画</button>
@@ -1096,10 +1217,10 @@
       <section class="ag-slide" data-title="06. 2. 理想の構造②：AI環境への即導入から翌朝「全社還元」までの1日">
         <div class="s-head">
           <div>
-            <div class="s-kicker">06. 2. 理想の構造②（1日の運用サイクル）</div>
-            <h2 class="s-title">2. 理想の構造②：AI環境への即導入から翌朝「全社還元」までの1日</h2>
+            <div class="s-kicker">06｜2. 理想の構造 ②</div>
+            <h2 class="s-title">昼に使い、夜に育ち、翌朝みんなへ</h2>
           </div>
-          <div class="s-sub">普段のAI利用（営業・経理・日常相談・開発）の学びが翌朝 全員のAI環境へ届く</div>
+          <div class="s-sub">営業・経理・日常相談・開発の学びが、翌朝には全員のAIに届く1日の流れ。</div>
         </div>
         <div class="svg-box art-bg-box art-bg-value">
           <button class="art-zoom-btn" type="button" data-zoom-art="coverValue" data-zoom-title="POLARIS 夜間→翌朝 進化ビジュアル（1人の気づきが翌朝全員の力へ）">✦ 夜間→翌朝原画</button>
@@ -1161,7 +1282,7 @@
         <div class="banner">
           <div>
             <div class="banner-title">体験の本質：案件専用ツールではなく「普段使うAI環境」がそのまま賢くなる</div>
-            <div class="banner-desc">営業提案でも、経理・日常のチャット相談でも、アプリ開発でも、裏側でPOLARISが最新ルール・自動ブレーキ・ハルシネーション抑制で守ってくれます。</div>
+            <div class="banner-desc">営業でも経理でも開発でも、いつものAIのまま、裏側でPOLARISが守ります。</div>
           </div>
           <span class="pill pill-ok">いつものAI利用環境に自然統合</span>
         </div>
@@ -1171,10 +1292,10 @@
       <section class="ag-slide" data-title="07. 2. 理想の構造③：夜間の「複数役割AIチーム」と3段階承認ロック">
         <div class="s-head">
           <div>
-            <div class="s-kicker">07. 2. 理想の構造③（自律進化と暴走防止）</div>
-            <h2 class="s-title">2. 理想の構造③：夜間の「複数役割AIチーム」と3段階承認ロック</h2>
+            <div class="s-kicker">07｜2. 理想の構造 ③</div>
+            <h2 class="s-title">夜のAIチームと、信号機の3段階承認</h2>
           </div>
-          <div class="s-sub">書き直し役と独立監査役の分離 × 影響度別の3段階ロックで暴走を防ぐ</div>
+          <div class="s-sub">書く役と採点する役を分け、影響の大きさに応じて承認を3段階に。</div>
         </div>
         <div class="svg-box art-bg-box art-bg-shield">
           <button class="art-zoom-btn" style="top:6px;" type="button" data-zoom-art="coverShield" data-zoom-title="POLARIS 安全シールド・暴走防止ビジュアル">✦ 安全シールド原画</button>
@@ -1225,7 +1346,7 @@
             <text x="490" y="158" text-anchor="middle" font-size="9.6" font-weight="700" fill="var(--text-secondary)">※構成例：規模や業務（法務・セキュリティ等）に応じて役割は増減可能。最重要は「改訂役」と「編集権限ゼロの監査役」の分離</text>
           </svg>
         </div>
-        <div class="grid-3">
+        <div class="grid-3" data-compact="3段階の説明">
           <div class="card card-ok">
             <span class="pill pill-ok">段階1（青信号・低リスク）：自動反映</span>
             <h3>誤字・言い回し改善・事例リンク補強</h3>
@@ -1242,17 +1363,17 @@
             <p><strong>AI単独での変更をシステムで完全ロック。</strong>複数の責任者・評議会による厳格承認と自動ブレーキ検証が必須。</p>
           </div>
         </div>
-        <p class="note-foot">※ 役割分担と3段階承認は本提案の設計です。根拠：「AIは自分で書いた答えを甘く採点しがち」という公開研究や、開発現場で広く使われる必須承認・保護ルール。</p>
+        <p class="note-foot" data-more="根拠と注記を見る">※ 役割分担と3段階承認は本提案の設計です。根拠：「AIは自分で書いた答えを甘く採点しがち」という公開研究や、開発現場で広く使われる必須承認・保護ルール。</p>
       </section>
 
       <!-- SLIDE 08: 2. HUMAN x AI COLLABORATION (1-to-1 with Eng 08) -->
       <section class="ag-slide" data-title="08. 2. 理想の構造④：AIにまかせること、人間が担うこと">
         <div class="s-head">
           <div>
-            <div class="s-kicker">08. 2. 理想の構造④（人とAIの協働モデル）</div>
-            <h2 class="s-title">2. 理想の構造④：AIにまかせること、人間が担うこと</h2>
+            <div class="s-kicker">08｜2. 理想の構造 ④</div>
+            <h2 class="s-title">整理はAIに、判断は人に</h2>
           </div>
-          <div class="s-sub">人間を「ルール保守係」から解放し、「価値判断・設計・創造」に集中する</div>
+          <div class="s-sub">毎日の整理と横展開はAIが担い、人は価値判断・設計・創造に集中します。</div>
         </div>
         <div class="svg-box art-bg-box art-bg-islands" style="padding:30px 12px 10px;">
           <button class="art-zoom-btn" style="top:6px;" type="button" data-zoom-art="coverIslands" data-zoom-title="POLARIS 人とAIが支え合う4つの現場ビジュアル">✦ 人とAI協働原画</button>
@@ -1301,10 +1422,10 @@
       <section class="ag-slide" data-title="09. 動作シミュレーション：普段のAI環境で「昼 → 夜 → 翌朝」を再現">
         <div class="s-head">
           <div>
-            <div class="s-kicker">09. 動作シミュレーション（4つの身近な場面で1日の動きを確認）</div>
-            <h2 class="s-title">動作シミュレーション：普段のAI環境で「昼 → 夜 → 翌朝」の連携を再現</h2>
+            <div class="s-kicker">09｜動作シミュレーション</div>
+            <h2 class="s-title">4つの業務場面で、1日の動きを再現</h2>
           </div>
-          <div class="s-sub">04 の迷路で見た流れを、4つの身近な業務場面で確認。上の【サンプル例】を選び、図の下にある <strong>STEP 1 → STEP 2 → STEP 3</strong> を順に押して吹き出しで挙動を確認</div>
+          <div class="s-sub">【サンプル例】を選び、<strong>STEP 1 → 3</strong> を順に押して確かめます。</div>
         </div>
 
         <div class="demo-bar">
@@ -1424,10 +1545,10 @@
       <section class="ag-slide" data-title="10. 効果・魅力・工夫：5つのインパクトと全職種への広がり">
         <div class="s-head">
           <div>
-            <div class="s-kicker">10. 効果・魅力・工夫</div>
-            <h2 class="s-title">効果・魅力・工夫：5つのインパクトと全職種への広がり</h2>
+            <div class="s-kicker">10｜効果・魅力・工夫</div>
+            <h2 class="s-title">使うほど、会社全体がラクに強く</h2>
           </div>
-          <div class="s-sub">人手の限界を超え、使うほど会社全体が強くラクになる「5つの本質的インパクト」</div>
+          <div class="s-sub">5つの期待効果（PoCで検証）と、全職種への広がり。</div>
         </div>
         <div class="svg-box art-bg-box art-bg-use" style="padding:30px 12px 8px;">
           <button class="art-zoom-btn" style="top:6px;" type="button" data-zoom-art="coverUse" data-zoom-title="POLARIS 全職種・日常への広がりビジュアル">✦ 広がり原画</button>
@@ -1482,7 +1603,7 @@
             <circle cx="754" cy="34" r="2" fill="#0d9488" class="anim-twinkle"/>
           </svg>
         </div>
-        <div class="grid-5">
+        <div class="grid-5" data-compact="効果の説明">
           <div class="card card-teal kpi-card">
             <span class="pill pill-teal">保守負担</span>
             <div class="kpi-val">大幅圧縮</div>
@@ -1514,7 +1635,7 @@
             <p style="font-size:11.6px;">1人の現場の失敗や気づきが夜間の整理を経て、翌朝から全員のAI環境を守る免疫へ</p>
           </div>
         </div>
-        <div class="grid-2">
+        <div class="grid-2" data-compact="工夫と広がりの説明">
           <div class="card card-teal" style="padding:11px 14px;">
             <span class="pill pill-teal">4つの構造的工夫（本提案の設計）</span>
             <h3>従来のマニュアル・単体ツールとの決定的違い</h3>
@@ -1543,10 +1664,10 @@
       <section class="ag-slide" data-title="11. 3. 理想への道のり①：実現に向けた「主な難題」と立ち上げの土台">
         <div class="s-head">
           <div>
-            <div class="s-kicker">11. 3. 理想への道のり①（立ちはだかる難題と、まず整える土台）</div>
-            <h2 class="s-title">3. 理想への道のり①：実現に向けた「主な難題」と立ち上げの土台</h2>
+            <div class="s-kicker">11｜3. 理想への道のり ①</div>
+            <h2 class="s-title">難題は正面から。まずは小さく始める</h2>
           </div>
-          <div class="s-sub">難題はこれらに限らず多岐にわたる。代表例を4観点で正面から見据え、4つの土台で小さく始める</div>
+          <div class="s-sub">代表的な難題を4つの観点で想定し、4つの土台を整えて小さく実証します。</div>
         </div>
 
         <div class="svg-box art-bg-box art-bg-shield" style="padding:30px 12px 8px;">
@@ -1612,7 +1733,7 @@
           </svg>
         </div>
 
-        <div class="grid-2" style="gap:10px;">
+        <div class="grid-2" data-compact="難題と突破口の説明" style="gap:10px;">
           <div class="card card-danger ch-card" style="padding:10px 13px;gap:5px;">
             <span class="pill pill-danger">難題① 安全性・品質の壁</span>
             <h3 style="font-size:13.4px;">ウソ情報の混入・過敏停止 ＆ AI同士の堂々巡り劣化</h3>
@@ -1647,7 +1768,7 @@
           <span>一度に完璧を目指さず、次の4つを揃えてパイロット実証から安全にスタートします</span>
         </div>
 
-        <div class="grid-4" style="gap:10px;">
+        <div class="grid-4" data-compact="土台の説明" style="gap:10px;">
           <div class="card card-teal fd-card" style="padding:9px 11px;"><span class="pill pill-teal">土台① 仕組み＆計算枠</span><h3 style="font-size:12.8px;">標準基盤＆計算コスト制御</h3><p style="font-size:11.2px;">4点セット配布・日付つき頭脳・自動ブレーキ・ハルシネーション抑制に加え、夜間まとめ処理とAI使い分けの予算枠を設計。</p></div>
           <div class="card card-indigo fd-card" style="padding:9px 11px;"><span class="pill pill-indigo">土台② 最初の種</span><h3 style="font-size:12.8px;">少数精鋭のスタート</h3><p style="font-size:11.2px;">全資料の丸投げ投入を避け、まず「絶対防ぎたい失敗事例・重要ルール・主要手順・信用できる情報元の一覧」から小さく開始。</p></div>
           <div class="card card-warn fd-card" style="padding:9px 11px;"><span class="pill pill-warn">土台③ 人の体制</span><h3 style="font-size:12.8px;">運営＆リーダー承認役</h3><p style="font-size:11.2px;">基盤担当、各分野の1クリック承認リーダー（黄信号）、赤信号ルールの責任者会議を明確化。</p></div>
@@ -1659,10 +1780,10 @@
       <section class="ag-slide" data-title="12. 3. 理想への道のり②：今ある技術 × 未来の進化と4段階ステップ">
         <div class="s-head">
           <div>
-            <div class="s-kicker">12. 3. 理想への道のり②（実現技術と段階計画）</div>
-            <h2 class="s-title">3. 理想への道のり②：今ある技術 × 未来の進化と4段階ステップ</h2>
+            <div class="s-kicker">12｜3. 理想への道のり ②</div>
+            <h2 class="s-title">今ある技術で始め、未来の技術で伸ばす</h2>
           </div>
-          <div class="s-sub">第1〜3段階は2026年の公開技術で始められる見込み（使う技術は調べ直しや試行で入れ替わりうる）、第4段階は次世代技術の成熟に応じて差し替えを想定</div>
+          <div class="s-sub">第1〜3段階は今の公開技術で始められる見込み、第4段階は次世代技術の成熟に合わせて差し替えます（使う技術は調べ直しで入れ替わりえます）。</div>
         </div>
         <div class="svg-box art-bg-box art-bg-roadmap" style="padding:10px 14px;">
           <button class="art-zoom-btn" type="button" data-zoom-art="roadmap" data-zoom-title="POLARIS 4段階ロードマップ コンセプトアート">✦ ロードマップ原画</button>
@@ -1690,7 +1811,7 @@
             <text x="890" y="108" text-anchor="middle" font-size="9.6" fill="var(--status-ok)">保守負担の最小化をめざす</text>
           </svg>
         </div>
-        <table class="tbl">
+        <table class="tbl" data-more="今と将来の技術の対応表・注記を見る">
           <thead>
             <tr><th style="width:17%">仕組みの領域</th><th style="width:41%">現在：2026年の候補技術（仮）</th><th style="width:42%">将来：次世代技術への期待</th></tr>
           </thead>
@@ -1701,17 +1822,17 @@
             <tr><td><strong>安心・品質保証</strong></td><td><strong>行動ログの自動観測＋自動ブレーキ</strong>＋入口の検疫でウソ情報の混入を防ぐ。<strong>ハルシネーション抑制</strong>（調べる先を信用できる情報元に限定し、出典と合わない回答を検知する根拠チェック）は主要クラウドで提供済み（例：Amazon Bedrock Guardrails・Google Vertex AI・Azure AI Content Safety）。一部のルールは数学的なチェックも実用化済み（例：AWSの Automated Reasoning checks）</td><td><strong>数学的な安全チェックの全面活用</strong>：数式に置き換えられるルールについて、違反や矛盾を数学的に見つけて証明（自然言語のルールを正しく数式化するのが課題）。ハルシネーション抑制は日本語での検知精度の向上に期待（一部の検知機能は現在英語のみ）</td></tr>
           </tbody>
         </table>
-        <p class="note-foot">※「本提案の仕組み」（日付つき頭脳の上書き・廃止の印、夜間の複数役割AIチーム、3段階承認など）は、公開済みの技術を組み合わせて設計したものです。「将来構想」と書いた項目は、まだ実装されていません。</p>
+        <p class="note-foot" data-more="今と将来の技術の対応表・注記を見る">※「本提案の仕組み」（日付つき頭脳の上書き・廃止の印、夜間の複数役割AIチーム、3段階承認など）は、公開済みの技術を組み合わせて設計したものです。「将来構想」と書いた項目は、まだ実装されていません。</p>
       </section>
 
       <!-- SLIDE 13: 4. USE-CASE IDEAS & PRODUCTIZATION POSSIBILITIES (1-to-1 with Eng 13) -->
       <section class="ag-slide" data-title="13. 4. 活用事例と拡張性：業務活用例 ＆ 製品化・サービス化案">
         <div class="s-head">
           <div>
-            <div class="s-kicker">13. 4. 実現後の活用事例と将来的な拡張性（可能性アイデア集）</div>
-            <h2 class="s-title">4. 活用事例と拡張性：「取り込む知識」×「載せる付加機能」で広がる可能性</h2>
+            <div class="s-kicker">13｜4. 活用事例と拡張性</div>
+            <h2 class="s-title">取り込む知識しだいで、活用は広がる</h2>
           </div>
-          <div class="s-sub">一直線の計画ではなく、実現後に選べる「身近な業務の活用例」と「他社向けサービス化案」</div>
+          <div class="s-sub">身近な業務への活用例3つと、他社向けサービス化案3つ（可能性のアイデア）。</div>
         </div>
 
         <div class="svg-box art-bg-box art-bg-ecosystem" style="padding:10px 14px;">
@@ -1776,7 +1897,7 @@
           </svg>
         </div>
 
-        <div class="grid-2">
+        <div class="grid-2" data-compact="活用例とサービス案の説明">
           <div class="card card-teal">
             <span class="pill pill-teal">活用の広がり（取り込む知識で化ける）</span>
             <h3>開発以外にも広がる 3つの業務活用アイデア</h3>
@@ -1802,19 +1923,17 @@
       <section class="ag-slide" data-title="14. まとめ：1ページでわかる「POLARIS」全体像（エレベーターピッチ）">
         <div class="s-head">
           <div>
-            <div class="s-kicker">14. まとめ（この1ページで全体像がわかるエレベーターピッチ）</div>
-            <h2 class="s-title">まとめ：この1ページでわかる「POLARIS」全体像</h2>
+            <div class="s-kicker">14｜まとめ</div>
+            <h2 class="s-title">POLARISを、1ページで</h2>
           </div>
-          <div class="s-sub">Progressive Operational Living AI Rule &amp; Intelligence Standard</div>
+          <div class="s-sub">問題・仕組み・活用・利益・課題・実現性の6つの要点で振り返ります。</div>
         </div>
         <div class="sum-hero art-bg-box art-bg-concept">
           <button class="art-zoom-btn" type="button" data-zoom-art="conceptArt" data-zoom-title="POLARIS コンセプトアート">✦ コンセプト原画</button>
           <div>
             <span class="pill pill-teal">エレベーターピッチ（ひと言でわかる結論）</span>
             <h3 style="font-size:16.5px;font-weight:800;line-height:1.3;margin:6px 0 6px;">普段使うAIの背後で、<span class="grad-text">進化し続けるAIが未来への道しるべになる</span>北極星基盤</h3>
-            <p style="font-size:12.2px;color:var(--text-secondary);line-height:1.55;margin-bottom:8px;">
-              チャットや開発AIへ<strong>「便利道具＋自動ブレーキ＋ハルシネーション抑制＋自分好みの設定」を1クリック導入</strong>でき、日付つき記憶と夜間の自動整理により、<strong>1人の学びが翌朝にはテクノブレイブ全員のAI環境の“免疫”になる</strong>仕組みの提案です。
-            </p>
+            <p style="font-size:12.2px;color:var(--text-secondary);line-height:1.55;margin-bottom:8px;">普段のAIに4点セットを1クリックで導入。日付つき記憶と夜間の自動整理で、<strong>1人の学びが翌朝には全員のAIを守る</strong>仕組みです。</p>
             <div class="chip-row">
               <span class="chip"><span class="chip-dot"></span>4点セットを1クリック導入</span>
               <span class="chip"><span class="chip-dot"></span>ハルシネーション抑制</span>
@@ -1875,7 +1994,7 @@
             </svg>
           </div>
         </div>
-        <div class="grid-3">
+        <div class="grid-3" data-compact="6つの要点の説明">
           <div class="card card-danger sum-card" style="padding:11px 13px;">
             <span class="pill pill-danger">① 何の問題を解くか</span>
             <h3 style="font-size:13.5px;">毎回設定が面倒・AIのブレ＆旧規定・ハルシネーション</h3>
@@ -1918,21 +2037,17 @@
     </main>
 
     <footer class="ag-bottombar">
-      <div class="ag-dock" role="toolbar" aria-label="スライド操作・表示切替">
+      <nav class="ag-dock" aria-label="スライド位置と移動">
+        <span class="ag-counter" id="counter"><b>01</b><i>/ 14</i></span>
+        <button class="ag-btn ag-rail-btn" id="btnPrev" type="button" aria-label="前のスライドへ" data-label="前のスライドへ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
         <div class="ag-dots" id="dots"></div>
-        <span class="ag-dock-sep hide-sm" aria-hidden="true"></span>
-        <div class="ag-nav-cluster">
-          <button class="ag-btn" id="btnPrev" type="button">← 前へ</button>
-          <span class="ag-counter" id="counter">01 / 14</span>
-          <button class="ag-btn ag-btn-primary" id="btnNext" type="button">次へ →</button>
-        </div>
+        <button class="ag-btn ag-btn-primary ag-rail-btn" id="btnNext" type="button" aria-label="次のスライドへ" data-label="次のスライドへ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
         <span class="ag-dock-sep" aria-hidden="true"></span>
-        <div class="ag-tool-cluster">
-          <button class="ag-btn" id="btnOverview" type="button">一覧</button>
-          <button class="ag-btn" id="btnFullscreen" type="button">全画面</button>
-          <a class="ag-btn ag-cover-link" href="./index.html" title="ホーム（カバーページ）へ戻る"><svg class="home-ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.5 20v-6h5v6"/></svg><span>ホームへ戻る</span></a>
-        </div>
-      </div>
+        <button class="ag-btn ag-rail-btn" id="btnOverview" type="button" aria-label="スライド一覧" data-label="スライド一覧（G）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button>
+        <button class="ag-btn ag-rail-btn" id="btnFullscreen" type="button" aria-label="全画面">全</button>
+        <button class="ag-btn ag-rail-btn sv-top-btn" id="btnTop" type="button" aria-label="先頭へ戻る" data-label="先頭へ戻る"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h14"/><path d="M12 20V9.5"/><path d="M7 14l5-5 5 5"/></svg></button>
+        <a class="ag-btn ag-rail-btn ag-cover-link" href="./index.html" aria-label="ホームへ戻る" data-label="ホームへ戻る"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.5 20v-6h5v6"/></svg></a>
+      </nav>
     </footer>
   </div>
 
@@ -2041,6 +2156,8 @@
             d.type = "button";
             d.className = "ag-dot" + (idx === current ? " is-active" : "");
             d.title = slides[idx].getAttribute("data-title") || "";
+            d.setAttribute("data-label", (slides[idx].getAttribute("data-title") || "").split("：")[0]);
+            d.setAttribute("aria-label", d.title);
             d.addEventListener("click", function () { goTo(idx); });
             dotsEl.appendChild(d);
 
@@ -2056,6 +2173,7 @@
 
       function goTo(index) {
         if (index < 0 || index >= total) return;
+        if (SCROLL_MODE) { scrollToSlide(index); return; }
         slides[current].classList.remove("is-active");
         current = index;
         slides[current].classList.add("is-active");
@@ -2070,6 +2188,170 @@
           if (dl[i]) dl[i].classList.toggle("is-active", i === current);
           if (ol[i]) ol[i].classList.toggle("is-active", i === current);
         }
+      }
+
+
+      /* ===== 縦スクロール表示：14枚を1ページにつなげて上から読む（スライド形式は廃止） ===== */
+      var SCROLL_MODE = true;
+      var svReady = false;
+      var svTopbar = document.querySelector(".ag-topbar");
+      function svOffset() { return (svTopbar ? svTopbar.offsetHeight : 46) + 3; }
+      /* スライド単位のスクロール：画面に収まるスライドはホイール1回で次へ。縦に長いスライドは中を普通にスクロールし、端に来たら次のスライドへ */
+      var svAnimating = false, svLockUntil = 0, svLastNative = 0;
+      var svReduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      function svAnimateTo(y) {
+        var doc = document.documentElement;
+        var maxY = Math.max(0, doc.scrollHeight - window.innerHeight);
+        y = Math.max(0, Math.min(Math.round(y), maxY));
+        var startY = window.pageYOffset || doc.scrollTop;
+        var dist = y - startY;
+        if (Math.abs(dist) < 2) return;
+        if (svReduceMotion || !window.requestAnimationFrame) { window.scrollTo(0, y); svLockUntil = Date.now() + 300; return; }
+        var dur = Math.min(900, Math.max(520, Math.abs(dist) * 0.5));
+        var t0 = null;
+        svAnimating = true;
+        function step(ts) {
+          if (t0 === null) t0 = ts;
+          var p = Math.min(1, (ts - t0) / dur);
+          var ease = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+          window.scrollTo(0, startY + dist * ease);
+          if (p < 1) window.requestAnimationFrame(step);
+          else { svAnimating = false; svLockUntil = Date.now() + 260; svUpdate(); }
+        }
+        window.requestAnimationFrame(step);
+      }
+      /* 位置は見た目の演出（translateY）に影響されないレイアウト上の値で計算する */
+      function svPageTop(el) { var y = 0; while (el) { y += el.offsetTop; el = el.offsetParent; } return y; }
+      function svCurrentIndex() {
+        var off = svOffset();
+        var y = (window.pageYOffset || document.documentElement.scrollTop) + off;
+        var idx = 0;
+        for (var i = 0; i < total; i++) { if (svPageTop(slides[i]) <= y + 6) idx = i; }
+        return idx;
+      }
+      /* 次に移る位置（null のときは普通にスクロールさせる） */
+      function svStepTarget(dir) {
+        var off = svOffset(), vh = window.innerHeight;
+        var y = window.pageYOffset || document.documentElement.scrollTop;
+        var cur = svCurrentIndex();
+        var top = svPageTop(slides[cur]), h = slides[cur].offsetHeight;
+        if (dir > 0) {
+          if (top + h > y + vh + 6) return null;
+          if (cur >= total - 1) return null;
+          return svPageTop(slides[cur + 1]) - off;
+        }
+        if (top < y + off - 6) return null;
+        if (cur <= 0) return y > 0 ? 0 : null;
+        var pt = svPageTop(slides[cur - 1]), ph = slides[cur - 1].offsetHeight;
+        if (ph > vh - off) return pt + ph - vh;
+        return pt - off;
+      }
+      function svInnerScrollable(el, dir) {
+        while (el && el !== document.body && el.nodeType === 1) {
+          if (el.scrollHeight > el.clientHeight + 1) {
+            var oy = window.getComputedStyle(el).overflowY;
+            if (oy === "auto" || oy === "scroll") {
+              if (dir > 0 && el.scrollTop + el.clientHeight < el.scrollHeight - 1) return true;
+              if (dir < 0 && el.scrollTop > 0) return true;
+            }
+          }
+          el = el.parentNode;
+        }
+        return false;
+      }
+      var svPrevWheelT = 0, svPrevWheelD = 0;
+      function svWheel(e) {
+        if (e.ctrlKey || Math.abs(e.deltaY) < 1 || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+        if (overviewModal.classList.contains("is-open") || artModal.classList.contains("is-open")) return;
+        var now = Date.now(), ad = Math.abs(e.deltaY);
+        /* 新しい操作か（マウスの1ノッチ・タッチパッドの新しいスワイプ・再加速）、惰性の続きかを見分ける */
+        var gap = now - svPrevWheelT;
+        var intent = ad >= 50 || gap > 180 || ad > svPrevWheelD * 1.5 + 4;
+        svPrevWheelT = now; svPrevWheelD = ad;
+        if (svAnimating || now < svLockUntil) { e.preventDefault(); return; }
+        var dir = e.deltaY > 0 ? 1 : -1;
+        if (svInnerScrollable(e.target, dir)) return;
+        var tg = svStepTarget(dir);
+        if (tg === null) { svLastNative = now; return; }
+        e.preventDefault();
+        if (!intent) return;
+        /* タッチパッドで長いスライドを読み終えた直後の惰性では移らない */
+        if (ad < 50 && now - svLastNative < 200) return;
+        svAnimateTo(tg);
+      }
+      function svKeyStep(e) {
+        var k = e.key;
+        var dir = (k === "PageDown" || k === "ArrowDown" || (k === " " && !e.shiftKey)) ? 1 :
+                  (k === "PageUp" || k === "ArrowUp" || (k === " " && e.shiftKey)) ? -1 : 0;
+        if (!dir) return;
+        if (svAnimating) { e.preventDefault(); return; }
+        var tg = svStepTarget(dir);
+        if (tg === null) return;
+        e.preventDefault();
+        svAnimateTo(tg);
+      }
+      function svReveal(el) { el.classList.add("is-active"); el.classList.add("sv-in"); }
+      function scrollToSlide(index) {
+        if (index < 0 || index >= total) return;
+        var y = index === 0 ? 0 : svPageTop(slides[index]) - svOffset();
+        if (svReady) svAnimateTo(y); else window.scrollTo(0, y);
+        svReveal(slides[index]);
+      }
+      function svMark(idx) {
+        current = idx;
+        counter.innerHTML = "<b>" + pad2(current + 1) + "</b><i>/ " + pad2(total) + "</i>";
+        btnPrev.disabled = (current === 0);
+        btnNext.disabled = (current === total - 1);
+        var dl = dotsEl.querySelectorAll(".ag-dot");
+        var ol = overviewGrid.querySelectorAll(".ov-card");
+        for (var i = 0; i < total; i++) {
+          if (dl[i]) dl[i].classList.toggle("is-active", i === current);
+          if (ol[i]) ol[i].classList.toggle("is-active", i === current);
+        }
+      }
+      function svUpdate() {
+        var doc = document.documentElement;
+        var y = window.pageYOffset || doc.scrollTop;
+        var max = Math.max(0, doc.scrollHeight - window.innerHeight);
+        progressBar.style.width = (max > 0 ? Math.min(100, (y / max) * 100) : 100) + "%";
+        var line = window.innerHeight * 0.38;
+        var idx = 0;
+        for (var i = 0; i < total; i++) { if (slides[i].getBoundingClientRect().top <= line) idx = i; }
+        if (max > 0 && y >= max - 4) idx = total - 1;
+        if (idx !== current) svMark(idx);
+      }
+      function svInit() {
+        var i;
+        for (i = 0; i < total; i++) slides[i].classList.add("sv-pending");
+        svReveal(slides[0]);
+        if ("IntersectionObserver" in window) {
+          var io = new IntersectionObserver(function (entries) {
+            for (var k = 0; k < entries.length; k++) {
+              if (entries[k].isIntersecting) { svReveal(entries[k].target); io.unobserve(entries[k].target); }
+            }
+          }, { rootMargin: "0px 0px -10% 0px", threshold: 0.02 });
+          for (i = 0; i < total; i++) io.observe(slides[i]);
+        } else {
+          for (i = 0; i < total; i++) svReveal(slides[i]);
+        }
+        var tick = false;
+        window.addEventListener("scroll", function () {
+          if (tick) return;
+          tick = true;
+          var run = function () { tick = false; svUpdate(); };
+          if (window.requestAnimationFrame) window.requestAnimationFrame(run); else setTimeout(run, 16);
+        });
+        window.addEventListener("resize", svUpdate);
+        window.addEventListener("load", function () {
+          var h = window.location.hash;
+          if (h && h !== "#s1") { svReady = false; goToHash(false); svReady = true; }
+          svUpdate();
+        });
+        window.addEventListener("wheel", svWheel, { passive: false });
+        var btnTop = document.getElementById("btnTop");
+        if (btnTop) btnTop.addEventListener("click", function () { goTo(0); });
+        svMark(0);
+        svUpdate();
       }
 
       function openModal() { overviewModal.classList.add("is-open"); }
@@ -2149,6 +2431,7 @@
         if (tag === "input" || tag === "textarea") return;
         if (e.key === "Escape") { closeModal(); closeArtModal(); return; }
         if (overviewModal.classList.contains("is-open") || artModal.classList.contains("is-open")) return;
+        if (SCROLL_MODE) { if (e.key === "g" || e.key === "G") openModal(); else svKeyStep(e); return; }
         if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); goTo(current + 1); }
         else if (e.key === "ArrowLeft") { e.preventDefault(); goTo(current - 1); }
         else if (e.key === "Home") goTo(0);
@@ -2601,6 +2884,64 @@
       function demoIndex() { var el = document.getElementById("mzSlide"); var k = slides.indexOf(el); return k >= 0 ? k : 0; }
       if (btnJumpDemo) btnJumpDemo.addEventListener("click", function () { goTo(demoIndex()); });
 
+      /* 文字を減らす表示：data-compact（見出しだけ表示＋説明の開閉）／data-more（「詳しく見る」に折りたたみ） */
+      (function initReadability() {
+        var compacts = document.querySelectorAll("[data-compact]");
+        for (var ci = 0; ci < compacts.length; ci++) {
+          var cards = compacts[ci].children;
+          for (var cj = 0; cj < cards.length; cj++) {
+            (function (card) {
+              if (!card.classList.contains("card") || !card.querySelector("p, ul, .ch-fix")) return;
+              var btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "card-toggle";
+              function sync(open) {
+                btn.setAttribute("aria-expanded", open ? "true" : "false");
+                btn.textContent = open ? "▲ 解説を閉じる" : "▼ 解説を展開";
+              }
+              function toggle() { sync(!card.classList.toggle("is-compact")); }
+              card.classList.add("is-compact", "is-togglable");
+              sync(false);
+              btn.addEventListener("click", function (e) { e.stopPropagation(); toggle(); });
+              card.addEventListener("click", function (e) {
+                var tg = e.target;
+                while (tg && tg !== card) {
+                  var tn = tg.tagName ? tg.tagName.toLowerCase() : "";
+                  if (tn === "a" || tn === "button") return;
+                  tg = tg.parentNode;
+                }
+                if (window.getSelection && String(window.getSelection()).length > 0) return;
+                toggle();
+              });
+              card.appendChild(btn);
+            })(cards[cj]);
+          }
+        }
+        var mores = document.querySelectorAll("[data-more]");
+        var moved = [];
+        for (var mi = 0; mi < mores.length; mi++) {
+          var first = mores[mi];
+          if (moved.indexOf(first) !== -1) continue;
+          var label = first.getAttribute("data-more");
+          var det = document.createElement("details");
+          det.className = "more-box" + (label.charAt(0) === "⚠" ? " more-assume" : "");
+          var sum = document.createElement("summary");
+          sum.textContent = label;
+          det.appendChild(sum);
+          first.parentNode.insertBefore(det, first);
+          var cur = first;
+          while (cur && cur.nodeType === 1 && cur.getAttribute("data-more") === label) {
+            var nxt = cur.nextElementSibling;
+            det.appendChild(cur);
+            moved.push(cur);
+            cur = nxt;
+          }
+        }
+        window.addEventListener("beforeprint", function () {
+          var ds = document.querySelectorAll("details.more-box");
+          for (var di = 0; di < ds.length; di++) ds[di].open = true;
+        });
+      })();
       renderDotsAndModal();
       function goToHash(fallbackTop) {
         var h = (window.location.hash || "").toLowerCase();
@@ -2610,7 +2951,9 @@
         else if (m && +m[1] >= 1 && +m[1] <= total) goTo(+m[1] - 1);
         else if (fallbackTop) goTo(0);
       }
+      if (SCROLL_MODE) svInit();
       goToHash(true);
+      svReady = true;
       window.addEventListener("hashchange", function () { goToHash(false); });
       initCase();
     })();

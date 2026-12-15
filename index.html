@@ -150,16 +150,35 @@
     .hero-catch { font-size: clamp(16px, 1.45vw, 19px); font-weight: 800; color: var(--text-primary); line-height: 1.56; margin-bottom: 14px; }
     .hero-catch span { color: var(--accent-teal); }
 
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-    .chip {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 5px 13px; border-radius: 999px;
-      background: rgba(5, 11, 26, 0.78); border: 1px solid rgba(56, 189, 248, 0.34);
-      font-size: 12.6px; font-weight: 800; color: var(--text-primary);
+    .hero-points { display: flex; flex-direction: column; gap: 10px; margin-bottom: 4px; }
+    .hp-row { display: grid; grid-template-columns: 108px minmax(0, 1fr); gap: 8px; align-items: center; }
+    .hp-label {
+      justify-self: start; padding: 4px 11px; border-radius: 999px; white-space: nowrap;
+      background: var(--gold-soft); border: 1px solid rgba(251, 191, 36, 0.45);
+      color: var(--accent-gold); font-size: 12px; font-weight: 900;
     }
-    .chip-dot { width: 7px; height: 7px; border-radius: 999px; background: linear-gradient(135deg, var(--accent-teal), var(--accent-gold)); }
+    .hp-items, .hp-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+    .hp-item {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 10px; border-radius: 10px;
+      background: rgba(5, 11, 26, 0.78); border: 1px solid rgba(56, 189, 248, 0.34);
+      font-size: 12.4px; font-weight: 800; color: var(--text-primary);
+    }
+    .hp-dot { width: 8px; height: 8px; border-radius: 999px; flex-shrink: 0; }
+    .hp-c1 { background: #2dd4bf; } .hp-c2 { background: #fb7185; } .hp-c3 { background: #60a5fa; } .hp-c4 { background: #fbbf24; }
+    .hp-step {
+      display: inline-flex; align-items: baseline; gap: 6px;
+      padding: 5px 12px; border-radius: 10px;
+      background: rgba(5, 11, 26, 0.78); border: 1px solid var(--border-subtle);
+      font-size: 12.6px; font-weight: 700; color: var(--text-secondary);
+    }
+    .hp-step b { font-size: 13.4px; font-weight: 900; color: var(--accent-cyan); }
+    .hp-step-goal { border-color: rgba(45, 212, 191, 0.55); background: rgba(13, 148, 136, 0.16); }
+    .hp-step-goal b { color: var(--accent-teal); }
+    .hp-arrow { color: var(--accent-gold); font-weight: 900; font-size: 14px; }
+    @media (max-width: 600px) { .hp-row { grid-template-columns: 1fr; gap: 6px; } }
 
-    .hero-ctas { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .hero-ctas { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
     .btn-cta {
       display: inline-flex; align-items: center; gap: 8px;
       padding: 12px 20px; border-radius: 14px; text-decoration: none;
@@ -356,12 +375,26 @@
             いつでも、どこでも、<span>安心安全にAIを使える</span>世界へ。<br>
             AIの暗い迷路を確かな光で照らし、未来へ導く。
           </p>
-          <div class="chips">
-            <span class="chip"><span class="chip-dot"></span>1クリック導入：便利道具＋自動ブレーキ＋ハルシネーション抑制＋自分好み</span>
-            <span class="chip"><span class="chip-dot"></span>夜に育ち、翌朝・全員へ還元</span>
-          </div>
-          <div class="hero-ctas">
-            <a class="btn-cta btn-cta-main" href="#detail">詳細を確認 ↓</a>
+          <div class="hero-points">
+            <div class="hp-row">
+              <span class="hp-label">1クリックで導入</span>
+              <div class="hp-items">
+                <span class="hp-item"><i class="hp-dot hp-c1"></i>便利道具</span>
+                <span class="hp-item"><i class="hp-dot hp-c2"></i>自動ブレーキ</span>
+                <span class="hp-item"><i class="hp-dot hp-c3"></i>ハルシネーション抑制</span>
+                <span class="hp-item"><i class="hp-dot hp-c4"></i>自分好みの設定</span>
+              </div>
+            </div>
+            <div class="hp-row">
+              <span class="hp-label">使うほど育つ</span>
+              <div class="hp-flow">
+                <span class="hp-step"><b>昼</b>いつものAIで使う</span>
+                <span class="hp-arrow" aria-hidden="true">→</span>
+                <span class="hp-step"><b>夜</b>AIチームが整理</span>
+                <span class="hp-arrow" aria-hidden="true">→</span>
+                <span class="hp-step hp-step-goal"><b>翌朝</b>全員のAIへ</span>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -376,6 +409,9 @@
           </div>
         </div>
       </div>
+      <div class="hero-ctas">
+        <a class="btn-cta btn-cta-main" href="#detail">詳細を確認 ↓</a>
+      </div>
     </section>
 
     <section class="visual-cards" aria-label="3つの魅力・売りポイント">
@@ -387,7 +423,7 @@
         </div>
         <div class="v-body">
           <h2>いつでもどこでも、安心安全なAIへ。</h2>
-          <p><strong>便利道具＋自動ブレーキ＋ハルシネーション抑制＋自分好みの設定</strong>を1クリック導入。危ない操作は自動で止め、答えは信頼できる情報元と照らして“それっぽい誤回答”を抑える。古い規定は自動で外し、夜に記憶が育つ。</p>
+          <p><strong>便利道具＋自動ブレーキ＋ハルシネーション抑制＋自分好みの設定</strong>を1クリックで。危ない操作は止め、答えは出典で確かめられる。</p>
         </div>
       </article>
 
@@ -399,7 +435,7 @@
         </div>
         <div class="v-body">
           <h2>いつもの業務から、新しいビジネスへ。</h2>
-          <p>営業・経理・日常・開発で即活躍。公的な一次情報で裏づける法令チェックAIや、出典つき回答が求められる窓口対応、業種ごとの「公式ルール集」提供サービスへも広がる。</p>
+          <p>営業・経理・日常相談・開発を、いつものAIのまま。法令チェックや業種別ルール集のサービスにも広がる。</p>
         </div>
       </article>
 
@@ -411,7 +447,7 @@
         </div>
         <div class="v-body">
           <h2>1人の学びが、翌朝には全員の武器になる。</h2>
-          <p>ブレにくい品質と、ハルシネーションを抑えた<strong>出典つきで確かめられる、信頼できるAI回答</strong>を目指す。今ある公開技術で小さく始め、未来のAIも取り込める器へ。</p>
+          <p>1人の気づきを夜にAIチームが整理し、<strong>翌朝には全員の近道</strong>に。今ある公開技術から小さく始める。</p>
         </div>
       </article>
     </section>
@@ -420,15 +456,15 @@
       <div class="detail-head">
         <span class="eyebrow">✦ 詳細を確認</span>
         <h2>読み手に合わせて、2つのバージョンから選べます</h2>
-        <p>どちらも同じ14枚・同じ流れ（概要 → 体感デモ → 理想の構造 → 動作シミュレーション → 効果 → 理想への道のり → 活用事例 → まとめ）で1対1に対応しています。違うのは書き方です。</p>
+        <p>どちらも同じ14枚・同じ流れ。違うのは書き方だけです。</p>
       </div>
       <div class="detail-grid">
         <article class="ver-card ver-general">
           <div class="ver-top"><span class="ver-tag">一般向け</span><span class="ver-meta">全14枚</span></div>
           <h3>たとえ話と動く図解で、専門知識がなくても分かる</h3>
           <dl class="ver-dl">
-            <div><dt>書き方</dt><dd>専門用語をできるだけ使わず、「便利道具」「自動ブレーキ」「日付つき社内頭脳」などの身近な言葉とたとえ話、アニメーション図解で説明します。</dd></div>
-            <div><dt>おすすめ</dt><dd>審査員・経営層・営業／経理／企画など、AIの専門家ではない方。まず「何ができて、何がうれしいのか」を短時間でつかみたい方。</dd></div>
+            <div><dt>書き方</dt><dd>専門用語を使わず、たとえ話と動く図解で。</dd></div>
+            <div><dt>おすすめ</dt><dd>審査員・経営層・営業／経理／企画など、AIの専門家ではない方。</dd></div>
           </dl>
           <div class="ver-actions">
             <div class="ver-main">
@@ -445,15 +481,15 @@
           <div class="ver-top"><span class="ver-tag">エンジニア向け</span><span class="ver-meta">全14枚</span></div>
           <h3>現時点の技術をもとに、実現の見通しを具体的に示す</h3>
           <dl class="ver-dl">
-            <div><dt>書き方</dt><dd>MCP・Agent Skills・OPA・Grounding Gate・Bi-Temporal 記憶・Sleep-Time Compute などの技術名と公開情報をもとに、構成・処理の流れ・課題と対策を具体的に記載。<strong>技術・実装・設計はすべて2026年12月時点の仮定</strong>で、実現時には調査・試行錯誤・再設計を前提とします（確定した仕様ではありません）。</dd></div>
-            <div><dt>おすすめ</dt><dd>エンジニア・アーキテクト・技術系の審査員。実現の見通し、候補となる技術、リスク対策の考え方を知りたい方。</dd></div>
+            <div><dt>書き方</dt><dd>MCP・OPA・Grounding Gate などの技術名で、構成と処理の流れを具体的に。<strong>技術・設計はすべて現時点の仮定</strong>です。</dd></div>
+            <div><dt>おすすめ</dt><dd>エンジニア・アーキテクト・技術系の審査員。</dd></div>
           </dl>
           <div class="ver-actions">
             <div class="ver-main">
               <a class="btn-cta btn-open" href="./index_engineer.html">エンジニア向けを開く →</a>
               <a class="ver-glossary" href="./glossary_engineer.html" target="_blank" rel="noopener">🔎 用語検索 ↗</a>
             </div>
-            <p class="ver-note">※ <strong>用語検索</strong>：エンジニア向けに出てくる専門用語・技術名・サンプル例（全62語）の意味と登場スライドを調べられる解説ページです。別タブで開くので、スライドと並べて読めます。</p>
+            <p class="ver-note">※ <strong>用語検索</strong>：専門用語・技術名（全62語）の意味と登場スライドを調べられます（別タブ）。</p>
             <div class="ver-quick">
               <span class="ver-quick-label">⏱ 先に見る</span>
               <a class="ver-link" href="./index_engineer.html#demo">▶ 体感デモ</a>
@@ -462,7 +498,6 @@
           </div>
         </article>
       </div>
-      <div class="quick-strip"><strong>⏱ お時間がない方へ：</strong>どちらのバージョンも、ボタン下の「⏱ 先に見る」から「体感デモ」（自動再生で全体像を体感）か「1ページまとめ」（要点を1枚に凝縮）を先に開けます。</div>
     </section>
 
     <footer class="foot">
