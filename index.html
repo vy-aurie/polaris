@@ -172,10 +172,6 @@
       will-change: transform; animation: ctaGlow 3.2s ease-in-out infinite;
     }
     .btn-cta-main:hover { transform: translateY(-2px) scale(1.015); filter: brightness(1.08); }
-    .btn-cta-eng { background: rgba(13, 25, 54, 0.90); color: var(--text-primary); border: 1.5px solid rgba(96, 165, 250, 0.55); }
-    .btn-cta-eng:hover { transform: translateY(-2px); background: rgba(37, 99, 235, 0.26); border-color: var(--accent-cyan); }
-    .btn-cta-sub { background: rgba(255, 255, 255, 0.05); color: var(--text-secondary); border: 1px solid var(--border-subtle); padding: 11px 14px; font-size: 13px; }
-    .btn-cta-sub:hover { color: #ffffff; border-color: var(--accent-gold); background: var(--gold-soft); transform: translateY(-1px); }
 
     .hero-visual { display: flex; flex-direction: column; align-items: center; gap: 10px; }
     .medallion-stage { position: relative; width: 100%; display: flex; align-items: center; justify-content: center; padding: 6px 0 2px; cursor: zoom-in; }
@@ -232,17 +228,76 @@
     .v-body h2 { font-size: 17px; font-weight: 900; line-height: 1.32; color: var(--text-primary); }
     .v-body p { font-size: 13.3px; color: var(--text-secondary); line-height: 1.54; }
 
-    .launch-bar {
-      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
-      padding: 13px 20px; border-radius: 18px;
-      background: linear-gradient(120deg, rgba(13, 148, 136, 0.22), rgba(14, 30, 66, 0.92), rgba(79, 70, 229, 0.20));
-      border: 1.5px solid rgba(45, 212, 191, 0.42);
+    html { scroll-behavior: smooth; }
+    .detail {
+      scroll-margin-top: 16px;
+      display: flex; flex-direction: column; gap: 12px;
+      padding: 18px 20px; border-radius: 22px;
+      background: linear-gradient(120deg, rgba(13, 148, 136, 0.14), rgba(8, 16, 35, 0.94), rgba(79, 70, 229, 0.14));
+      border: 1.5px solid rgba(45, 212, 191, 0.36);
       box-shadow: var(--shadow-card);
       animation: fadeUp 0.65s ease 0.2s both;
     }
-    .launch-copy strong { display: block; font-size: 15px; color: var(--text-primary); }
-    .launch-copy span { font-size: 12.4px; color: var(--text-secondary); }
-    .launch-btns { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+    .detail-head .eyebrow { margin-bottom: 6px; }
+    .detail-head h2 { font-size: clamp(18px, 1.7vw, 21px); font-weight: 900; line-height: 1.32; }
+    .detail-head p { font-size: 13px; color: var(--text-secondary); margin-top: 3px; }
+    .detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .ver-card {
+      display: flex; flex-direction: column; gap: 9px;
+      padding: 15px 17px; border-radius: 18px;
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .ver-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-glow); }
+    .ver-general { border-top: 3px solid var(--accent-teal); }
+    .ver-eng { border-top: 3px solid var(--accent-blue); }
+    .ver-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .ver-tag { padding: 3px 12px; border-radius: 999px; font-size: 12.4px; font-weight: 900; }
+    .ver-general .ver-tag { background: rgba(45, 212, 191, 0.14); border: 1px solid rgba(45, 212, 191, 0.5); color: var(--accent-teal); }
+    .ver-eng .ver-tag { background: rgba(96, 165, 250, 0.14); border: 1px solid rgba(96, 165, 250, 0.5); color: var(--accent-blue); }
+    .ver-meta { font-size: 11.5px; font-weight: 800; color: var(--text-muted); }
+    .ver-card h3 { font-size: 16px; font-weight: 900; line-height: 1.36; }
+    .ver-dl { display: flex; flex-direction: column; gap: 7px; }
+    .ver-dl > div { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 9px; align-items: start; }
+    .ver-dl dt {
+      padding: 2px 0; border-radius: 8px; text-align: center;
+      background: var(--gold-soft); border: 1px solid rgba(251, 191, 36, 0.36);
+      color: var(--accent-gold); font-size: 11.5px; font-weight: 900;
+    }
+    .ver-dl dd { font-size: 13px; color: var(--text-secondary); line-height: 1.56; }
+    .ver-actions { display: flex; flex-direction: column; gap: 8px; margin-top: auto; padding-top: 6px; border-top: 1px dashed var(--border-subtle); }
+    .ver-main { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn-open {
+      padding: 10px 18px; font-size: 13.8px; min-width: 210px; justify-content: center;
+      background: linear-gradient(125deg, #0d9488 0%, #0284c7 55%, #4f46e5 100%);
+      color: #ffffff; border: 1px solid rgba(45, 212, 191, 0.6);
+      box-shadow: 0 8px 22px rgba(13, 148, 136, 0.30);
+    }
+    .btn-open:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .ver-glossary {
+      display: inline-flex; align-items: center; gap: 6px; padding: 10px 15px; border-radius: 14px; text-decoration: none;
+      font-size: 13.2px; font-weight: 900; color: var(--accent-gold);
+      background: var(--gold-soft); border: 1px solid rgba(251, 191, 36, 0.5);
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+    .ver-glossary:hover { transform: translateY(-2px); background: rgba(251, 191, 36, 0.22); }
+    .ver-note { font-size: 11.8px; color: var(--text-muted); line-height: 1.5; }
+    .ver-note strong { color: var(--accent-gold); }
+    .ver-quick { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .ver-quick-label { font-size: 11.6px; font-weight: 900; color: var(--text-muted); margin-right: 2px; }
+    .ver-link {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 7px 12px; border-radius: 999px; text-decoration: none;
+      font-size: 12.4px; font-weight: 800; color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-subtle);
+      transition: all 0.18s ease;
+    }
+    .ver-link:hover { border-color: var(--accent-cyan); background: var(--accent-soft); transform: translateY(-1px); }
+    .quick-strip {
+      padding: 8px 13px; border-radius: 12px; font-size: 12.6px; color: var(--text-secondary);
+      background: var(--gold-soft); border: 1px dashed rgba(251, 191, 36, 0.45);
+    }
+    .quick-strip strong { color: var(--accent-gold); }
 
     .foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 6px 6px 0; font-size: 11.5px; color: var(--text-muted); }
 
@@ -260,13 +315,14 @@
     .modal-img { width: 100%; height: auto; max-height: 78vh; object-fit: contain; border-radius: 12px; display: block; background: radial-gradient(ellipse at 50% 25%, rgba(34, 211, 238, 0.18), #040814 75%); }
 
     @media (max-width: 960px) {
-      .hero-grid, .visual-cards { grid-template-columns: 1fr; }
+      .hero-grid, .visual-cards, .detail-grid { grid-template-columns: 1fr; }
       .hero { padding: 20px 18px; }
       .topbar { border-radius: 18px; }
       .medallion-img { width: min(220px, 68%); }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
+      html { scroll-behavior: auto; }
     }
   </style>
 </head>
@@ -305,9 +361,7 @@
             <span class="chip"><span class="chip-dot"></span>夜に育ち、翌朝・全員へ還元</span>
           </div>
           <div class="hero-ctas">
-            <a class="btn-cta btn-cta-main" href="./index_general.html">▶ 一般向けプレゼン（14枚）</a>
-            <a class="btn-cta btn-cta-eng" href="./index_engineer.html">⚙ エンジニア向け（14枚）</a>
-            <a class="btn-cta btn-cta-sub" href="./glossary_engineer.html" target="_blank" rel="noopener">🔎 用語検索 ↗</a>
+            <a class="btn-cta btn-cta-main" href="#detail">詳細を確認 ↓</a>
           </div>
         </div>
 
@@ -357,21 +411,58 @@
         </div>
         <div class="v-body">
           <h2>1人の学びが、翌朝には全員の武器になる。</h2>
-          <p>初日からブレない品質へ。ハルシネーションを抑え、<strong>出典つきで確かめられる、信頼できるAI回答</strong>を目指す。今ある公開技術で小さく始め、未来のAIをそのまま吸収する器。</p>
+          <p>ブレにくい品質と、ハルシネーションを抑えた<strong>出典つきで確かめられる、信頼できるAI回答</strong>を目指す。今ある公開技術で小さく始め、未来のAIも取り込める器へ。</p>
         </div>
       </article>
     </section>
 
-    <section class="launch-bar" aria-label="体験シミュレーション案内">
-      <div class="launch-copy">
-        <strong>✦ 4つの身近な場面で「昼 → 夜 → 翌朝」の動くシミュレーションを体験</strong>
-        <span>お時間がない方は、各プレゼン表紙のボタンから「1ページまとめ」へ直行できます。</span>
+    <section class="detail" id="detail" aria-label="詳細を確認">
+      <div class="detail-head">
+        <span class="eyebrow">✦ 詳細を確認</span>
+        <h2>読み手に合わせて、2つのバージョンから選べます</h2>
+        <p>どちらも同じ14枚・同じ流れ（概要 → 体感デモ → 理想の構造 → 動作シミュレーション → 効果 → 理想への道のり → 活用事例 → まとめ）で1対1に対応しています。違うのは書き方です。</p>
       </div>
-      <div class="launch-btns">
-        <a class="nav-pill nav-pill-main" style="padding:8px 16px;font-size:13px;" href="./index_general.html">一般向けを開く →</a>
-        <a class="nav-pill" style="padding:8px 15px;font-size:13px;" href="./index_engineer.html">エンジニア向け →</a>
-        <a class="nav-pill" style="padding:8px 14px;font-size:13px;" href="./glossary_engineer.html" target="_blank" rel="noopener">用語検索 ↗</a>
+      <div class="detail-grid">
+        <article class="ver-card ver-general">
+          <div class="ver-top"><span class="ver-tag">一般向け</span><span class="ver-meta">全14枚</span></div>
+          <h3>たとえ話と動く図解で、専門知識がなくても分かる</h3>
+          <dl class="ver-dl">
+            <div><dt>書き方</dt><dd>専門用語をできるだけ使わず、「便利道具」「自動ブレーキ」「日付つき社内頭脳」などの身近な言葉とたとえ話、アニメーション図解で説明します。</dd></div>
+            <div><dt>おすすめ</dt><dd>審査員・経営層・営業／経理／企画など、AIの専門家ではない方。まず「何ができて、何がうれしいのか」を短時間でつかみたい方。</dd></div>
+          </dl>
+          <div class="ver-actions">
+            <div class="ver-main">
+              <a class="btn-cta btn-open" href="./index_general.html">一般向けを開く →</a>
+            </div>
+            <div class="ver-quick">
+              <span class="ver-quick-label">⏱ 先に見る</span>
+              <a class="ver-link" href="./index_general.html#demo">▶ 体感デモ</a>
+              <a class="ver-link" href="./index_general.html#summary">1ページまとめ</a>
+            </div>
+          </div>
+        </article>
+        <article class="ver-card ver-eng">
+          <div class="ver-top"><span class="ver-tag">エンジニア向け</span><span class="ver-meta">全14枚</span></div>
+          <h3>現時点の技術をもとに、実現の見通しを具体的に示す</h3>
+          <dl class="ver-dl">
+            <div><dt>書き方</dt><dd>MCP・Agent Skills・OPA・Grounding Gate・Bi-Temporal 記憶・Sleep-Time Compute などの技術名と公開情報をもとに、構成・処理の流れ・課題と対策を具体的に記載。<strong>技術・実装・設計はすべて2026年12月時点の仮定</strong>で、実現時には調査・試行錯誤・再設計を前提とします（確定した仕様ではありません）。</dd></div>
+            <div><dt>おすすめ</dt><dd>エンジニア・アーキテクト・技術系の審査員。実現の見通し、候補となる技術、リスク対策の考え方を知りたい方。</dd></div>
+          </dl>
+          <div class="ver-actions">
+            <div class="ver-main">
+              <a class="btn-cta btn-open" href="./index_engineer.html">エンジニア向けを開く →</a>
+              <a class="ver-glossary" href="./glossary_engineer.html" target="_blank" rel="noopener">🔎 用語検索 ↗</a>
+            </div>
+            <p class="ver-note">※ <strong>用語検索</strong>：エンジニア向けに出てくる専門用語・技術名・サンプル例（全62語）の意味と登場スライドを調べられる解説ページです。別タブで開くので、スライドと並べて読めます。</p>
+            <div class="ver-quick">
+              <span class="ver-quick-label">⏱ 先に見る</span>
+              <a class="ver-link" href="./index_engineer.html#demo">▶ 体感デモ</a>
+              <a class="ver-link" href="./index_engineer.html#summary">1ページまとめ</a>
+            </div>
+          </div>
+        </article>
       </div>
+      <div class="quick-strip"><strong>⏱ お時間がない方へ：</strong>どちらのバージョンも、ボタン下の「⏱ 先に見る」から「体感デモ」（自動再生で全体像を体感）か「1ページまとめ」（要点を1枚に凝縮）を先に開けます。</div>
     </section>
 
     <footer class="foot">

@@ -126,6 +126,10 @@
     }
     .ag-title { font-size: 14px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .ag-topbar-right { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+    .ag-static-note.ag-assume { height: 26px; border-color: var(--status-warn); background: var(--status-warn-soft); color: var(--status-warn); font-family: var(--font-body); cursor: help; }
+    .assume-box { display: flex; align-items: flex-start; gap: 10px; padding: 9px 14px; border-radius: 12px; background: var(--status-warn-soft); border: 1px solid var(--status-warn); font-size: 12.6px; line-height: 1.55; color: var(--text-primary); }
+    .assume-box .pill { flex-shrink: 0; }
+    @media (max-width: 960px) { .ag-assume { display: none; } }
     .ag-static-note {
       display: inline-flex; align-items: center; gap: 5px; height: 31px; padding: 0 10px; border-radius: 10px;
       border: 1px dashed var(--accent-border); background: var(--accent-soft); color: var(--accent-1);
@@ -326,7 +330,7 @@
     }
     .inspector.is-flash { animation: inspectFlash 0.34s ease-out; }
 
-    /* Slide 08 Integrated Speech-Bubble Theater */
+    /* Slide 09 Integrated Speech-Bubble Theater */
     .demo-bar {
       display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
       background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-card);
@@ -534,7 +538,7 @@
       .ag-topbar, .ag-progress-track, .ag-bottombar, .modal-backdrop { display: none !important; }
       .ag-slide { display: flex !important; page-break-after: always; break-after: page; }
     }
-    /* Slide 09: AIの暗い迷路 体感デモ（mz-*） */
+    /* Slide 04: AIの暗い迷路 体感デモ（mz-*） */
     .mz-wrap { display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr); gap: 12px; align-items: stretch; }
     .mz-stage { padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; border: 1.5px solid var(--accent-border); transition: background-color 0.6s ease, border-color 0.6s ease; }
     .mz-stage.is-night { background: var(--svg-night, #0c1733); border-color: var(--status-warn); }
@@ -624,6 +628,9 @@
         <span class="ag-badge">POLARIS — 一般向け</span>
         <span class="ag-title">POLARIS（ポラリス）— 進化し続けるAIが、未来への道しるべになる</span>
       </div>
+      <div class="ag-topbar-right">
+        <span class="ag-static-note ag-assume" title="ここで紹介する仕組みや技術は、いまの情報をもとにした仮の設計です。実際に作るときは、調べ直し・試行錯誤・作り直しが前提で、決まったものではありません。">⚠ 仕組みと技術は、いまの情報をもとにした仮の設計</span>
+      </div>
     </header>
     <div class="ag-progress-track"><div class="ag-progress-bar" id="progressBar"></div></div>
 
@@ -691,17 +698,21 @@
         <div class="grid-4">
           <div class="card card-teal"><span class="pill pill-teal">1. 概要</span><h3>4点セットを1クリック導入</h3><p>便利道具・自動ブレーキ・ハルシネーション抑制・自分好みの設定をまとめて導入。使うほど会社のルールとノウハウが自動で新しくなります。</p></div>
           <div class="card card-indigo"><span class="pill pill-indigo">2. 理想の構造</span><h3>昼のAI利用 × 夜間の記憶整理</h3><p>昼間の速度を保ちつつ夜間に複数役割AIチームが整理。人は保守作業から価値判断へ。</p></div>
-          <div class="card card-warn"><span class="pill pill-warn">3. 理想への道のり</span><h3>主な難題 × 今できる技術＆未来</h3><p>ハルシネーション・ウソ情報の記憶・膨大なAI計算コスト・秘密保持などの難題も正面設計。今ある技術から小さく始めます。</p></div>
+          <div class="card card-warn"><span class="pill pill-warn">3. 理想への道のり</span><h3>主な難題 × 今ある技術＆未来</h3><p>ハルシネーション・ウソ情報の記憶・膨大なAI計算コスト・秘密保持などの難題も正面設計。今ある技術から小さく始めます。</p></div>
           <div class="card card-ok"><span class="pill pill-ok">4. 活用事例と拡張性</span><h3>業務活用例 ＆ 製品化・サービス案</h3><p>法令チェック・営業・教育などの活用案に加え、付加機能つきサービス化を提案します。</p></div>
         </div>
         <div class="jump-guide-bar">
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
             <span class="pill pill-teal">⏱ お時間がない方・まず全体像だけ知りたい方へ</span>
-            <span>この提案の要点（問題・仕組み・活用・利益・課題・実現性）を<strong>1ページに凝縮したまとめページ</strong>から先にご覧いただけます。</span>
+            <span>動きで全体像をつかめる<strong>体感デモ（自動再生）</strong>、または要点（問題・仕組み・活用・利益・課題・実現性）を<strong>1ページに凝縮したまとめ</strong>から先にご覧いただけます。</span>
           </div>
-          <button class="jump-btn" id="btnJumpSummary" type="button">1ページまとめ（Slide 14）へ直接ジャンプ →</button>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <button class="jump-btn" id="btnJumpDemo" type="button">▶ 体感デモ（Slide 04）を見る</button>
+            <button class="jump-btn" id="btnJumpSummary" type="button">1ページまとめ（Slide 14）へ →</button>
+          </div>
         </div>
-        <p class="note-foot">※ 想定先：テクノブレイブ株式会社（TechnoBrave）。以降のスライドに登場する業務シーン（営業提案・経理・日常相談・アプリ開発）や事例は、理解を助けるための架空の【サンプル例】です。POLARIS独自の仕組みは公開技術を組み合わせた「本提案の設計」です。</p>
+        <div class="assume-box"><span class="pill pill-warn">前提</span><span>この資料で紹介する<strong>仕組み・使う技術・作り方は、すべて2026年12月時点の情報をもとにした「仮の設計」</strong>です。いまの技術で「実現できそうか」の見通しを示すためのもので、決まったものではありません。実際に作るときは、調べ直し・試行錯誤・作り直しを前提とします。</span></div>
+        <p class="note-foot">※ 想定先：テクノブレイブ株式会社（TechnoBrave）。以降のスライドに登場する業務シーン（営業提案・経理・日常相談・アプリ開発）や事例は、理解を助けるための架空の【サンプル例】です。POLARIS独自の仕組みは公開技術を組み合わせた「本提案の設計（仮）」です。</p>
       </section>
 
       <!-- SLIDE 02: BACKGROUND / 4 WALLS (1-to-1 with Eng 02) -->
@@ -843,7 +854,7 @@
             <polygon points="468,94 494,94 494,84 516,102 494,120 494,110 468,110" fill="var(--accent-1)"/>
 
             <rect x="528" y="12" width="438" height="180" rx="14" fill="var(--svg-node)" stroke="#0d9488" stroke-width="2.4"/>
-            <text x="548" y="36" font-size="12.5" font-weight="800" fill="var(--accent-1)">POLARIS：品質保証つき配布 × 裏側が自律進化</text>
+            <text x="548" y="36" font-size="12.5" font-weight="800" fill="var(--accent-1)">POLARIS：品質チェックつき配布 × 裏側が自律進化</text>
             <rect x="548" y="52" width="134" height="62" rx="10" fill="var(--accent-soft)" stroke="#0d9488" stroke-width="1.8"/>
             <text x="615" y="73" text-anchor="middle" font-size="10.6" font-weight="800" fill="var(--accent-1)">1クリック導入キット</text>
             <text x="615" y="89" text-anchor="middle" font-size="9.5" fill="var(--text-primary)">便利道具＋自分好み設定</text>
@@ -874,409 +885,14 @@
         </div>
       </section>
 
-      <!-- SLIDE 04: 2. IDEAL ARCHITECTURE — FRIENDLY 4 LAYERS (1-to-1 with Eng 04) -->
-      <section class="ag-slide" data-title="04. 2. 理想の構造①：4つのレイヤー構成">
+      <!-- SLIDE 04: 体感デモ（AIの暗い迷路）— 概要の直後に全体像を体感／業務場面の詳細は Slide 09 動作シミュレーション -->
+      <section class="ag-slide" id="mzSlide" data-title="04. 体感デモ：AIの暗い迷路を照らし、1人の気づきを翌朝全員の近道へ">
         <div class="s-head">
           <div>
-            <div class="s-kicker">04. 2. 理想の構造①（全体構成マップ）</div>
-            <h2 class="s-title">2. 理想の構造①：4つのレイヤー構成（層を選んで詳細確認）</h2>
-          </div>
-          <div class="s-sub">図の中の各層をクリックすると、下部の解説パネルが切り替わります</div>
-        </div>
-        <div class="svg-box art-bg-box art-bg-compass" style="padding:30px 12px 10px;">
-          <button class="art-zoom-btn" style="top:6px;" type="button" data-zoom-art="coverCompass" data-zoom-title="POLARIS 4領域コンパス・エンブレム原画">✦ コンパス原画</button>
-          <svg viewBox="0 0 980 288" role="img" aria-label="やさしい4層マップとアニメーション流れ図">
-            <path d="M52 252 L52 38" stroke="#f59e0b" stroke-width="3" class="anim-flow"/>
-            <polygon points="52,26 45,40 59,40" fill="#f59e0b"/>
-            <text x="14" y="150" font-size="11" font-weight="800" fill="var(--status-warn)" transform="rotate(-90 14 150)">現場の失敗・違和感回収</text>
-
-            <path d="M928 38 L928 252" stroke="#0d9488" stroke-width="3" class="anim-flow"/>
-            <polygon points="928,264 921,250 935,250" fill="#0d9488"/>
-            <text x="964" y="150" font-size="11" font-weight="800" fill="var(--accent-1)" transform="rotate(90 964 150)">最新ルール・安心お届け</text>
-
-            <g class="arch-node is-selected" data-layer="L4" tabindex="0">
-              <rect class="layer-box" x="86" y="14" width="808" height="56" rx="12" fill="var(--status-warn-soft)" stroke="#f59e0b" stroke-width="3.2"/>
-              <circle class="layer-dot anim-pulse" cx="106" cy="42" r="7" fill="#f59e0b"/>
-              <text x="122" y="38" font-size="13.6" font-weight="800" fill="var(--status-warn)">[第4層] 昼夜の自動進化エンジン（昼に集めて、夜に複数役割AIが整理＆テスト）</text>
-              <text x="122" y="56" font-size="11.4" fill="var(--text-secondary)">昼：トラブルや「これ古い」ボタンを自動記録 ／ 夜：裏側でルール改訂案を作成し独立監査役（試験官）が採点</text>
-              <rect class="layer-pill" x="786" y="29" width="96" height="26" rx="13" fill="#f59e0b"/>
-              <text class="layer-pill-txt" x="834" y="46" text-anchor="middle" font-size="10.4" font-weight="800" fill="#ffffff">表示中 ✓</text>
-            </g>
-            <g class="arch-node" data-layer="L3" tabindex="0">
-              <rect class="layer-box" x="86" y="84" width="808" height="56" rx="12" fill="var(--svg-node)" stroke="#059669" stroke-width="2"/>
-              <circle class="layer-dot" cx="106" cy="112" r="6" fill="var(--svg-stroke)"/>
-              <text x="122" y="108" font-size="13.6" font-weight="800" fill="var(--status-ok)">[第3層] 日付つきの社内頭脳（ルール × 過去の失敗談 × 実践マニュアル）</text>
-              <text x="122" y="126" font-size="11.4" fill="var(--text-secondary)">有効期限つきで古いルールを自動除外 ＋ 過去のヒヤリハットを先回り警告 ＋ すぐ使える手順書を保管</text>
-              <rect class="layer-pill" x="786" y="99" width="96" height="26" rx="13" fill="var(--bg-elevated)" stroke="var(--border-subtle)"/>
-              <text class="layer-pill-txt" x="834" y="116" text-anchor="middle" font-size="10.4" font-weight="800" fill="var(--text-secondary)">クリック詳細 ▸</text>
-            </g>
-            <g class="arch-node" data-layer="L2" tabindex="0">
-              <rect class="layer-box" x="86" y="154" width="808" height="56" rx="12" fill="var(--svg-node)" stroke="#4f46e5" stroke-width="2"/>
-              <circle class="layer-dot" cx="106" cy="182" r="6" fill="var(--svg-stroke)"/>
-              <text x="122" y="178" font-size="13.6" font-weight="800" fill="var(--indigo-text)">[第2層] 安心案内・自動ブレーキ・ハルシネーション抑制の窓口（どのAIからも安全接続）</text>
-              <text x="122" y="196" font-size="11.4" fill="var(--text-secondary)">危ない操作の自動ブレーキ ＋ 信用できる情報元に絞り答えを出典と照合（ハルシネーション抑制）＋ 怪しい情報の検疫</text>
-              <rect class="layer-pill" x="786" y="169" width="96" height="26" rx="13" fill="var(--bg-elevated)" stroke="var(--border-subtle)"/>
-              <text class="layer-pill-txt" x="834" y="186" text-anchor="middle" font-size="10.4" font-weight="800" fill="var(--text-secondary)">クリック詳細 ▸</text>
-            </g>
-            <g class="arch-node" data-layer="L1" tabindex="0">
-              <rect class="layer-box" x="86" y="224" width="808" height="52" rx="12" fill="var(--svg-node)" stroke="#0d9488" stroke-width="2"/>
-              <circle class="layer-dot" cx="106" cy="250" r="6" fill="var(--svg-stroke)"/>
-              <text x="122" y="247" font-size="13.4" font-weight="800" fill="var(--accent-1)">[第1層] 便利道具・自動ブレーキ・ハルシネーション抑制・自分好みを1クリック導入（標準の“種”）</text>
-              <text x="122" y="264" font-size="11.2" fill="var(--text-secondary)">道具箱＋手順書 ＋ 自動ブレーキ ＋ 信用できる情報元の一覧 ＋ 自分の好み設定（呼び方・話し方・返答形式）を1セットに</text>
-              <rect class="layer-pill" x="786" y="237" width="96" height="26" rx="13" fill="var(--bg-elevated)" stroke="var(--border-subtle)"/>
-              <text class="layer-pill-txt" x="834" y="254" text-anchor="middle" font-size="10.4" font-weight="800" fill="var(--text-secondary)">クリック詳細 ▸</text>
-            </g>
-          </svg>
-        </div>
-        <div class="inspector" id="gLayerInspector">
-          <div>
-            <span class="pill pill-warn" id="gInsBadge">第4層 — 昼夜の自動進化エンジン</span>
-            <h3 id="gInsTitle" style="margin:5px 0;font-size:15.5px;font-weight:800;">昼のスピードを落とさず、夜間に複数役割AIチームがルールを育てる</h3>
-            <p id="gInsDesc" style="font-size:12.6px;color:var(--text-secondary);">人間の脳が寝ている間に記憶を整理するように、みんなが帰った夜間にAI整理チームがトラブルと違和感を振り返り、安全テストに合格した改訂案だけを翌朝リーダーへ届ける本提案の仕組みです（AIの空き時間に記憶を整理する最新研究を応用）。</p>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:7px;">
-            <div class="sim-item sim-item-teal"><strong>今ある技術で作れること（公開技術の組み合わせ）</strong><span id="gInsNow">ログ自動収集・夜間整理AI・振り返り自動改善・3つの安心ロック</span></div>
-            <div class="sim-item sim-item-indigo"><strong>未来に期待すること</strong><span id="gInsFuture">矛盾の自動修復や、使われなくなった古いルールの自動お片づけ（本提案の将来構想）</span></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 05: 2. IDEAL USAGE FLOW (1-to-1 with Eng 05) -->
-      <section class="ag-slide" data-title="05. 2. 理想の構造②：AI環境への即導入から翌朝「全社還元」までの1日">
-        <div class="s-head">
-          <div>
-            <div class="s-kicker">05. 2. 理想の構造②（1日の運用サイクル）</div>
-            <h2 class="s-title">2. 理想の構造②：AI環境への即導入から翌朝「全社還元」までの1日</h2>
-          </div>
-          <div class="s-sub">普段のAI利用（営業・経理・日常相談・開発）の学びが翌朝 全員のAI環境へ届く</div>
-        </div>
-        <div class="svg-box art-bg-box art-bg-value">
-          <button class="art-zoom-btn" type="button" data-zoom-art="coverValue" data-zoom-title="POLARIS 夜間→翌朝 進化ビジュアル（1人の気づきが翌朝全員の力へ）">✦ 夜間→翌朝原画</button>
-          <svg viewBox="0 0 980 206" role="img" aria-label="AI環境への即導入から翌朝全社還元までのアニメーションタイムライン">
-            <line x1="154" y1="68" x2="322" y2="68" stroke="#0d9488" stroke-width="2.6" class="anim-flow"/>
-            <polygon points="332,68 320,62 320,74" fill="#0d9488"/>
-            <line x1="400" y1="68" x2="569" y2="68" stroke="#4f46e5" stroke-width="2.6" class="anim-flow"/>
-            <polygon points="579,68 567,62 567,74" fill="#4f46e5"/>
-            <line x1="647" y1="68" x2="816" y2="68" stroke="#f59e0b" stroke-width="2.6" class="anim-flow"/>
-            <polygon points="826,68 814,62 814,74" fill="#f59e0b"/>
-
-            <line x1="120" y1="96" x2="120" y2="110" stroke="#0d9488" stroke-width="1.8"/>
-            <line x1="366" y1="96" x2="366" y2="110" stroke="#4f46e5" stroke-width="1.8"/>
-            <line x1="613" y1="96" x2="613" y2="110" stroke="#f59e0b" stroke-width="1.8"/>
-            <line x1="860" y1="96" x2="860" y2="110" stroke="#059669" stroke-width="1.8"/>
-
-            <circle cx="120" cy="68" r="28" fill="var(--svg-node)" stroke="#0d9488" stroke-width="2.6"/>
-            <circle cx="120" cy="68" r="25" fill="var(--accent-soft)"/>
-            <text x="120" y="65" text-anchor="middle" font-size="11" font-weight="800" fill="var(--accent-1)">準備</text>
-            <text x="120" y="80" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text-primary)">即・導入</text>
-            <rect x="20" y="110" width="200" height="82" rx="11" fill="var(--svg-node)" stroke="#0d9488" stroke-width="1.6"/>
-            <text x="120" y="131" text-anchor="middle" font-size="11.4" font-weight="800" fill="var(--text-primary)">AI利用環境へ導入</text>
-            <text x="120" y="149" text-anchor="middle" font-size="9.8" fill="var(--text-secondary)">道具・ブレーキ・ハルシネーション抑制を</text>
-            <text x="120" y="164" text-anchor="middle" font-size="9.6" fill="var(--text-secondary)">社内リポジトリから1クリック導入</text>
-            <text x="120" y="179" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--accent-1)">呼び方・話し方・形式も好み設定</text>
-
-            <circle cx="366" cy="68" r="28" fill="var(--svg-node)" stroke="#4f46e5" stroke-width="2.6"/>
-            <circle cx="366" cy="68" r="25" fill="var(--indigo-soft)"/>
-            <text x="366" y="65" text-anchor="middle" font-size="11" font-weight="800" fill="var(--indigo-text)">昼間</text>
-            <text x="366" y="80" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text-primary)">日常利用</text>
-            <rect x="266" y="110" width="200" height="82" rx="11" fill="var(--svg-node)" stroke="#4f46e5" stroke-width="1.6"/>
-            <text x="366" y="131" text-anchor="middle" font-size="11.2" font-weight="800" fill="var(--text-primary)">提案・経理・相談・開発で活用</text>
-            <text x="366" y="149" text-anchor="middle" font-size="9.8" fill="var(--text-secondary)">最新ルールを出典つき案内（旧規定除外）</text>
-            <text x="366" y="164" text-anchor="middle" font-size="9.8" fill="var(--text-secondary)">ブレーキ＋ハルシネーション抑制</text>
-            <text x="366" y="179" text-anchor="middle" font-size="9.8" font-weight="700" fill="var(--indigo-text)">違和感は1クリックで報告OK</text>
-
-            <circle cx="613" cy="68" r="34" fill="none" stroke="#f59e0b" stroke-width="2" class="anim-pulse"/>
-            <circle cx="613" cy="68" r="28" fill="var(--svg-node)" stroke="#f59e0b" stroke-width="2.6"/>
-            <circle cx="613" cy="68" r="25" fill="var(--status-warn-soft)"/>
-            <text x="613" y="65" text-anchor="middle" font-size="11" font-weight="800" fill="var(--status-warn)">夜間</text>
-            <text x="613" y="80" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text-primary)">睡眠中</text>
-            <rect x="513" y="110" width="200" height="82" rx="11" fill="var(--svg-node)" stroke="#f59e0b" stroke-width="1.6"/>
-            <text x="613" y="131" text-anchor="middle" font-size="11.4" font-weight="800" fill="var(--text-primary)">AI整理チームが進化</text>
-            <text x="613" y="149" text-anchor="middle" font-size="9.6" fill="var(--text-secondary)">見積漏れ・経費差戻し等を収集</text>
-            <text x="613" y="164" text-anchor="middle" font-size="9.8" fill="var(--text-secondary)">複数役割AIが改訂案を作成＆採点</text>
-            <text x="613" y="179" text-anchor="middle" font-size="9.8" font-weight="700" fill="var(--status-warn)">1画面要約でリーダーへ提案</text>
-
-            <circle cx="860" cy="68" r="28" fill="var(--svg-node)" stroke="#059669" stroke-width="2.6"/>
-            <circle cx="860" cy="68" r="25" fill="var(--status-ok-soft)"/>
-            <text x="860" y="65" text-anchor="middle" font-size="11" font-weight="800" fill="var(--status-ok)">翌朝</text>
-            <text x="860" y="80" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text-primary)">全社免疫</text>
-            <rect x="760" y="110" width="200" height="82" rx="11" fill="var(--svg-node)" stroke="#059669" stroke-width="1.6"/>
-            <text x="860" y="131" text-anchor="middle" font-size="11.4" font-weight="800" fill="var(--text-primary)">全員のAI環境へ自動還元</text>
-            <text x="860" y="149" text-anchor="middle" font-size="9.8" fill="var(--text-secondary)">リーダーが朝1クリック承認！</text>
-            <text x="860" y="164" text-anchor="middle" font-size="9.8" fill="var(--text-secondary)">別メンバーのAI環境へも即反映</text>
-            <text x="860" y="179" text-anchor="middle" font-size="9.8" font-weight="700" fill="var(--status-ok)">同じトラブルを未然に回避</text>
-          </svg>
-        </div>
-        <div class="banner">
-          <div>
-            <div class="banner-title">体験の本質：案件専用ツールではなく「普段使うAI環境」がそのまま賢くなる</div>
-            <div class="banner-desc">営業提案でも、経理・日常のチャット相談でも、アプリ開発でも、裏側でPOLARISが最新ルール・自動ブレーキ・ハルシネーション抑制で守ってくれます。</div>
-          </div>
-          <span class="pill pill-ok">いつものAI利用環境に自然統合</span>
-        </div>
-      </section>
-
-      <!-- SLIDE 06: 2. SELF-EVOLUTION + 3 SAFETY LOCKS (1-to-1 with Eng 06) -->
-      <section class="ag-slide" data-title="06. 2. 理想の構造③：夜間の「複数役割AIチーム」と3段階承認ロック">
-        <div class="s-head">
-          <div>
-            <div class="s-kicker">06. 2. 理想の構造③（自律進化と暴走防止）</div>
-            <h2 class="s-title">2. 理想の構造③：夜間の「複数役割AIチーム」と3段階承認ロック</h2>
-          </div>
-          <div class="s-sub">書き直し役と独立監査役の分離 × 影響度別の3段階ロックで暴走を防ぐ</div>
-        </div>
-        <div class="svg-box art-bg-box art-bg-shield">
-          <button class="art-zoom-btn" style="top:6px;" type="button" data-zoom-art="coverShield" data-zoom-title="POLARIS 安全シールド・暴走防止ビジュアル">✦ 安全シールド原画</button>
-          <svg viewBox="0 0 980 170" role="img" aria-label="複数の役割に分かれたAI整理チームのリレー図（基本構成例）">
-            <line x1="188" y1="84" x2="202" y2="84" stroke="var(--accent-1)" stroke-width="2.6" class="anim-flow"/>
-            <polygon points="208,84 199,78 199,90" fill="var(--accent-1)"/>
-            <line x1="382" y1="84" x2="396" y2="84" stroke="var(--accent-2)" stroke-width="2.6" class="anim-flow"/>
-            <polygon points="402,84 393,78 393,90" fill="var(--accent-2)"/>
-            <line x1="576" y1="84" x2="590" y2="84" stroke="var(--status-warn)" stroke-width="2.6" class="anim-flow"/>
-            <polygon points="596,84 587,78 587,90" fill="var(--status-warn)"/>
-            <line x1="770" y1="84" x2="784" y2="84" stroke="var(--status-danger)" stroke-width="2.6" class="anim-flow"/>
-            <polygon points="790,84 781,78 781,90" fill="var(--status-danger)"/>
-
-            <rect x="14" y="34" width="174" height="102" rx="12" fill="var(--svg-node)" stroke="#0d9488" stroke-width="2"/>
-            <text x="101" y="57" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--accent-1)">① 収集・検疫役</text>
-            <text x="101" y="75" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text-primary)">秘密を隠して検疫メモ</text>
-            <text x="101" y="94" text-anchor="middle" font-size="9.4" fill="var(--text-secondary)">トラブル・指摘・誤回答を収集</text>
-            <text x="101" y="109" text-anchor="middle" font-size="9.4" fill="var(--text-secondary)">顧客名・個人情報は消去</text>
-            <text x="101" y="124" text-anchor="middle" font-size="9.4" fill="var(--status-danger)">その場しのぎは採用禁止</text>
-
-            <rect x="208" y="34" width="174" height="102" rx="12" fill="var(--svg-node)" stroke="#4f46e5" stroke-width="2"/>
-            <text x="295" y="57" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--indigo-text)">② 時系列整理役</text>
-            <text x="295" y="75" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text-primary)">古いルールを片づけ</text>
-            <text x="295" y="94" text-anchor="middle" font-size="9.4" fill="var(--text-secondary)">日付つき記憶と照合</text>
-            <text x="295" y="109" text-anchor="middle" font-size="9.4" fill="var(--text-secondary)">矛盾解消＆旧ルール廃止</text>
-            <text x="295" y="124" text-anchor="middle" font-size="9.4" fill="var(--indigo-text)">不要ルール引退を提案</text>
-
-            <rect x="402" y="34" width="174" height="102" rx="12" fill="var(--svg-node)" stroke="#f59e0b" stroke-width="2"/>
-            <text x="489" y="57" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--status-warn)">③ 改訂・編纂役</text>
-            <text x="489" y="75" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text-primary)">振り返りで改訂案作成</text>
-            <text x="489" y="94" text-anchor="middle" font-size="9.4" fill="var(--text-secondary)">なぜ失敗したかを言語分析</text>
-            <text x="489" y="109" text-anchor="middle" font-size="9.4" fill="var(--text-secondary)">最小変更で手順書を更新</text>
-            <text x="489" y="124" text-anchor="middle" font-size="9.4" fill="var(--status-warn)">新しい確認テストも追加</text>
-
-            <rect x="596" y="34" width="174" height="102" rx="12" fill="var(--status-danger-soft)" stroke="#e11d48" stroke-width="2.4"/>
-            <text x="683" y="57" text-anchor="middle" font-size="11.2" font-weight="800" fill="var(--status-danger)">④ 独立監査役（試験官）</text>
-            <text x="683" y="75" text-anchor="middle" font-size="10" font-weight="800" fill="var(--text-primary)">独立監査（編集禁止！）</text>
-            <text x="683" y="94" text-anchor="middle" font-size="9.4" fill="var(--text-secondary)">既存テスト全問で採点</text>
-            <text x="683" y="109" text-anchor="middle" font-size="9.4" fill="var(--text-secondary)">厳しすぎ(過敏)も検査</text>
-            <text x="683" y="124" text-anchor="middle" font-size="9.4" font-weight="800" fill="var(--status-danger)">1問でも不合格なら即却下</text>
-
-            <rect x="790" y="34" width="176" height="102" rx="12" fill="var(--status-ok-soft)" stroke="#059669" stroke-width="2"/>
-            <text x="878" y="57" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--status-ok)">⑤ 承認・配信役</text>
-            <text x="878" y="75" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text-primary)">安心ロック判定＆共有</text>
-            <text x="878" y="94" text-anchor="middle" font-size="9.4" fill="var(--text-secondary)">理由＋変更点＋テスト点数</text>
-            <text x="878" y="109" text-anchor="middle" font-size="9.4" fill="var(--text-secondary)">ひと目で読める1画面要約</text>
-            <text x="878" y="124" text-anchor="middle" font-size="9.4" fill="var(--status-ok)">承認後に全チームへ配信</text>
-            <text x="490" y="158" text-anchor="middle" font-size="9.6" font-weight="700" fill="var(--text-secondary)">※構成例：規模や業務（法務・セキュリティ等）に応じて役割は増減可能。最重要は「改訂役」と「編集権限ゼロの監査役」の分離</text>
-          </svg>
-        </div>
-        <div class="grid-3">
-          <div class="card card-ok">
-            <span class="pill pill-ok">段階1（青信号・低リスク）：自動反映</span>
-            <h3>誤字・言い回し改善・事例リンク補強</h3>
-            <p>「④ 独立監査役（試験官）」の全テスト合格＆過敏チェック通過を条件に自動反映（いつでも元に戻せる履歴つき）。</p>
-          </div>
-          <div class="card card-warn">
-            <span class="pill pill-warn">段階2（黄信号・中リスク）：1クリック承認</span>
-            <h3>新しい手順追加・普段のルール改訂・引退</h3>
-            <p>理由・変更点・テスト結果を1画面に要約。チームのリーダーが朝ひと目で内容を見て1クリック承認／却下。</p>
-          </div>
-          <div class="card card-danger">
-            <span class="pill pill-danger">段階3（赤信号・高リスク）：自動反映厳禁</span>
-            <h3>セキュリティ・個人情報・法令・基本憲法・信用できる情報元の一覧</h3>
-            <p><strong>AI単独での変更をシステムで完全ロック。</strong>複数の責任者・評議会による厳格承認と自動ブレーキ検証が必須。</p>
-          </div>
-        </div>
-        <p class="note-foot">※ 役割分担と3段階承認は本提案の設計です。根拠：「AIは自分で書いた答えを甘く採点しがち」という公開研究や、開発現場で広く使われる必須承認・保護ルール。</p>
-      </section>
-
-      <!-- SLIDE 07: 2. HUMAN x AI COLLABORATION (1-to-1 with Eng 07) -->
-      <section class="ag-slide" data-title="07. 2. 理想の構造④：AIにまかせること、人間が担うこと">
-        <div class="s-head">
-          <div>
-            <div class="s-kicker">07. 2. 理想の構造④（人とAIの協働モデル）</div>
-            <h2 class="s-title">2. 理想の構造④：AIにまかせること、人間が担うこと</h2>
-          </div>
-          <div class="s-sub">人間を「ルール保守係」から解放し、「価値判断・設計・創造」に集中する</div>
-        </div>
-        <div class="svg-box art-bg-box art-bg-islands" style="padding:30px 12px 10px;">
-          <button class="art-zoom-btn" style="top:6px;" type="button" data-zoom-art="coverIslands" data-zoom-title="POLARIS 人とAIが支え合う4つの現場ビジュアル">✦ 人とAI協働原画</button>
-          <svg viewBox="0 0 980 230" role="img" aria-label="AIと人間の役割分担および協働ループ図">
-            <rect x="18" y="16" width="420" height="198" rx="16" fill="var(--accent-soft)" stroke="#0d9488" stroke-width="2"/>
-            <text x="40" y="42" font-size="13.5" font-weight="800" fill="var(--accent-1)">AIにまかせること（昼夜を問わずコツコツ担当）</text>
-            <rect x="36" y="56" width="384" height="34" rx="8" fill="var(--svg-node)" stroke="#0d9488"/>
-            <text x="50" y="77" font-size="11.2" font-weight="700" fill="var(--text-primary)">① 根拠つき案内：最新ルールを出典つき提示しハルシネーション抑制</text>
-            <rect x="36" y="96" width="384" height="34" rx="8" fill="var(--svg-node)" stroke="#4f46e5"/>
-            <text x="50" y="117" font-size="11.2" font-weight="700" fill="var(--text-primary)">② 秘密を隠して記録：トラブルや指摘から顧客情報を除き学び抽出</text>
-            <rect x="36" y="136" width="384" height="34" rx="8" fill="var(--svg-node)" stroke="#f59e0b"/>
-            <text x="50" y="157" font-size="11.2" font-weight="700" fill="var(--text-primary)">③ 夜間の整理＆下書き：古いルールを片づけ改訂案を自動作成</text>
-            <rect x="36" y="176" width="384" height="28" rx="8" fill="var(--svg-node)" stroke="#059669"/>
-            <text x="50" y="194" font-size="11.2" font-weight="700" fill="var(--text-primary)">④ 全自動で品質テスト：悪影響・過敏エラーがないか検査</text>
-
-            <path d="M442 84 L536 84" stroke="#0d9488" stroke-width="3" class="anim-flow"/>
-            <polygon points="542,84 530,78 530,90" fill="#0d9488"/>
-            <text x="490" y="74" text-anchor="middle" font-size="10" font-weight="800" fill="var(--accent-1)">根拠つき提案</text>
-            <path d="M538 148 L444 148" stroke="#4f46e5" stroke-width="3" class="anim-flow"/>
-            <polygon points="438,148 450,142 450,154" fill="#4f46e5"/>
-            <text x="490" y="166" text-anchor="middle" font-size="10" font-weight="800" fill="var(--indigo-text)">気づき・承認・方針</text>
-
-            <rect x="542" y="16" width="420" height="198" rx="16" fill="var(--indigo-soft)" stroke="#4f46e5" stroke-width="2"/>
-            <text x="564" y="42" font-size="13.5" font-weight="800" fill="var(--indigo-text)">人間がやること（人にしかできない価値判断）</text>
-            <rect x="560" y="56" width="384" height="44" rx="8" fill="var(--svg-node)" stroke="#0d9488"/>
-            <text x="574" y="75" font-size="11.2" font-weight="800" fill="var(--text-primary)">ふだん使う人：案件・相談・個人作業でAI活用＋報告</text>
-            <text x="574" y="92" font-size="10" fill="var(--text-secondary)">解放：分厚いマニュアル暗記・AI環境の手動設定・文書残業</text>
-            <rect x="560" y="106" width="384" height="44" rx="8" fill="var(--svg-node)" stroke="#f59e0b"/>
-            <text x="574" y="125" font-size="11.2" font-weight="800" fill="var(--text-primary)">チームリーダー：朝の1クリック承認（黄信号の判断）</text>
-            <text x="574" y="142" font-size="10" fill="var(--text-secondary)">解放：同じ注意を何十回も繰り返す消耗・ゼロからの文書執筆</text>
-            <rect x="560" y="156" width="384" height="48" rx="8" fill="var(--svg-node)" stroke="#e11d48"/>
-            <text x="574" y="175" font-size="11.2" font-weight="800" fill="var(--text-primary)">責任者・経営層：会社の基本憲法(赤信号)と評価基準を決定</text>
-            <text x="574" y="193" font-size="10" fill="var(--text-secondary)">「会社として何を一番大切にするか」の最終決定権を握り続ける</text>
-          </svg>
-        </div>
-        <div class="banner">
-          <div>
-            <div class="banner-title">核心メッセージ：人間を「ルール保守係」から「価値判断・設計・創造の主役」へ</div>
-            <div class="banner-desc">人間が苦手で続かない“毎日の整理と横展開”をAIが引き受け、人間はお客様への価値提供と創造的な判断に時間を使えます。</div>
-          </div>
-          <span class="pill pill-ok">人が主役のAI協働</span>
-        </div>
-      </section>
-
-      <!-- SLIDE 08: INTEGRATED SPEECH-BUBBLE SIMULATION THEATER -->
-      <section class="ag-slide" data-title="08. 動作シミュレーション：普段のAI環境で「昼 → 夜 → 翌朝」を再現">
-        <div class="s-head">
-          <div>
-            <div class="s-kicker">08. 動作シミュレーション（4つの身近な場面で1日の動きを確認）</div>
-            <h2 class="s-title">動作シミュレーション：普段のAI環境で「昼 → 夜 → 翌朝」の連携を再現</h2>
-          </div>
-          <div class="s-sub">上の【サンプル例】を選び、図の下にある <strong>STEP 1 → STEP 2 → STEP 3</strong> を順に押して吹き出しで挙動を確認</div>
-        </div>
-
-        <div class="demo-bar">
-          <div class="demo-tabs" id="simTabs">
-            <span style="font-size:11.8px;font-weight:800;color:var(--text-secondary);">【サンプル例】を選ぶ：</span>
-            <button class="sim-tab is-active" data-case="sales" type="button">① 営業提案・見積</button>
-            <button class="sim-tab" data-case="accounting" type="button">② 経理・経費精算</button>
-            <button class="sim-tab" data-case="daily" type="button">③ 日常・働き方相談</button>
-            <button class="sim-tab" data-case="dev" type="button">④ アプリ開発（決済）</button>
-          </div>
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><span class="pill pill-teal" id="gStatusPill">待機中：下の STEP 1 を押してスタート！</span><button class="art-zoom-btn" style="position:static;" type="button" data-zoom-art="coverScenes" data-zoom-title="POLARIS 4つの身近な業務シーン（営業・経理・日常・開発）">✦ 4場面原画</button></div>
-        </div>
-
-        <div class="svg-box demo-theater art-bg-box art-bg-scenes" id="gDemoTheater">
-          <!-- UPPER ZONE: DAY / NEXT MORNING + 3 ALIGNED SPEECH BUBBLES -->
-          <div class="sim-zone" id="gZoneDay">
-            <svg viewBox="0 0 980 128" role="img" aria-label="昼と翌朝のAI利用・自動ブレーキ・社内頭脳の連携アニメーション図">
-              <rect x="14" y="4" width="248" height="22" rx="11" fill="var(--accent-soft)" stroke="var(--accent-border)"/>
-              <text id="gPhaseTxt" x="138" y="19" text-anchor="middle" font-size="10.6" font-weight="800" fill="var(--accent-1)">待機中：下の STEP 1 をクリック</text>
-
-              <rect x="14" y="32" width="290" height="90" rx="13" fill="var(--svg-node)" stroke="#0d9488" stroke-width="2.2"/>
-              <text id="gProjTitle" x="159" y="54" text-anchor="middle" font-size="11.4" font-weight="800" fill="var(--text-primary)">【サンプル例】営業提案・見積（営業Aさん）</text>
-              <text id="gProjRole" x="159" y="70" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--accent-1)">営業チャットAI（見積・提案書）</text>
-              <text id="gUserBubble" x="159" y="90" text-anchor="middle" font-size="10.2" fill="var(--text-secondary)">「提案書と概算見積を作って」</text>
-              <rect x="38" y="98" width="242" height="17" rx="8.5" fill="var(--bg-elevated)"/>
-              <text id="gUserState" x="159" y="110" text-anchor="middle" font-size="9.2" font-weight="800" fill="var(--text-secondary)">相談前（待機中）</text>
-
-              <line id="gLine1" x1="306" y1="77" x2="352" y2="77" stroke="var(--svg-stroke)" stroke-width="3"/>
-              <line id="gLine2" x1="600" y1="77" x2="646" y2="77" stroke="var(--svg-stroke)" stroke-width="3"/>
-
-              <rect x="354" y="32" width="244" height="90" rx="13" fill="var(--svg-node)" stroke="#4f46e5" stroke-width="2"/>
-              <text x="476" y="52" text-anchor="middle" font-size="11.4" font-weight="800" fill="var(--indigo-text)">自動ブレーキ ＋ ハルシネーション抑制</text>
-              <rect id="gBrakeBadge" x="368" y="61" width="216" height="23" rx="7" fill="var(--bg-elevated)" stroke="var(--svg-stroke)"/>
-              <text id="gBrakeTxt" x="476" y="76" text-anchor="middle" font-size="9.4" font-weight="800" fill="var(--text-secondary)">ブレーキ＋ハルシネーション抑制：待機中</text>
-              <rect id="gOldGateBadge" x="368" y="90" width="216" height="23" rx="7" fill="var(--bg-elevated)" stroke="var(--svg-stroke)"/>
-              <text id="gOldGateTxt" x="476" y="105" text-anchor="middle" font-size="9.4" font-weight="800" fill="var(--text-secondary)">古いルール除外：待機中</text>
-
-              <rect x="648" y="28" width="318" height="94" rx="13" fill="var(--svg-node)" stroke="#0d9488" stroke-width="2"/>
-              <text x="807" y="46" text-anchor="middle" font-size="11" font-weight="800" fill="var(--accent-1)">POLARIS 日付つき社内頭脳（最新×過去教訓）</text>
-              <rect id="gMemRule" x="658" y="53" width="96" height="29" rx="7" fill="var(--bg-elevated)" stroke="var(--svg-stroke)"/>
-              <text x="706" y="71" text-anchor="middle" font-size="9.2" font-weight="800" fill="var(--text-primary)">いまの最新ルール</text>
-              <rect id="gMemPast" x="759" y="53" width="96" height="29" rx="7" fill="var(--bg-elevated)" stroke="var(--svg-stroke)"/>
-              <text x="807" y="71" text-anchor="middle" font-size="9.2" font-weight="800" fill="var(--text-primary)">過去の失敗談</text>
-              <rect id="gMemOld" x="860" y="53" width="96" height="29" rx="7" fill="var(--bg-elevated)" stroke="var(--svg-stroke)"/>
-              <text id="gMemOldTxt" x="908" y="71" text-anchor="middle" font-size="9" font-weight="800" fill="var(--text-secondary)">廃止の旧ルール</text>
-              <rect id="gMemNew" x="658" y="88" width="298" height="26" rx="7" fill="var(--bg-elevated)" stroke="var(--svg-stroke)" stroke-dasharray="4 3"/>
-              <text id="gMemNewTxt" x="807" y="105" text-anchor="middle" font-size="9.6" font-weight="800" fill="var(--text-secondary)">★ 新しい知恵枠（STEP 2 の夜間進化で誕生！）</text>
-            </svg>
-            <div class="sim-callout-grid">
-              <div class="sim-bubble is-teal" id="gBubLeft">
-                <div class="bub-head" id="gBubLeftHead">💬 AI利用環境（なし vs あり比較）</div>
-                <div class="bub-body" id="gBubLeftBody"></div>
-              </div>
-              <div class="sim-bubble is-indigo" id="gBubMid">
-                <div class="bub-head" id="gBubMidHead">🛡 自動ブレーキ＋ハルシネーション抑制</div>
-                <div class="bub-body" id="gBubMidBody"></div>
-              </div>
-              <div class="sim-bubble" id="gBubRight">
-                <div class="bub-head" id="gBubRightHead">🧠 日付つき社内頭脳の動き</div>
-                <div class="bub-body" id="gBubRightBody"></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="sim-zone-divider"></div>
-
-          <!-- LOWER ZONE: NIGHT RELAY + DYNAMIC MOVING SPEECH BUBBLE -->
-          <div class="sim-zone" id="gZoneNight">
-            <svg viewBox="0 0 980 76" role="img" aria-label="夜間の複数役割AI整理チームによる進化リレー図">
-              <text x="14" y="15" font-size="10.4" font-weight="800" fill="var(--status-warn)">夜間の複数役割AI整理チーム（STEP 2 で起動・構成例）：</text>
-              <text id="gNightTrigger" x="320" y="15" font-size="10.2" font-weight="700" fill="var(--text-secondary)">待機中</text>
-
-              <line id="gnArrow1" x1="190" y1="49" x2="203" y2="49" stroke="var(--svg-stroke)" stroke-width="2.4"/>
-              <polygon id="gnHead1" points="208,49 200,44 200,54" fill="var(--svg-stroke)"/>
-              <line id="gnArrow2" x1="382" y1="49" x2="395" y2="49" stroke="var(--svg-stroke)" stroke-width="2.4"/>
-              <polygon id="gnHead2" points="400,49 392,44 392,54" fill="var(--svg-stroke)"/>
-              <line id="gnArrow3" x1="574" y1="49" x2="587" y2="49" stroke="var(--svg-stroke)" stroke-width="2.4"/>
-              <polygon id="gnHead3" points="592,49 584,44 584,54" fill="var(--svg-stroke)"/>
-              <line id="gnArrow4" x1="766" y1="49" x2="779" y2="49" stroke="var(--svg-stroke)" stroke-width="2.4"/>
-              <polygon id="gnHead4" points="784,49 776,44 776,54" fill="var(--svg-stroke)"/>
-
-              <g id="gnRole1"><rect x="14" y="25" width="176" height="46" rx="10" fill="var(--svg-node)" stroke="var(--svg-stroke)" stroke-width="1.8"/><text x="102" y="45" text-anchor="middle" font-size="10.4" font-weight="800" fill="var(--text-primary)">① 収集・検疫役</text><text x="102" y="61" text-anchor="middle" font-size="9" fill="var(--text-secondary)">秘密を隠して教訓メモ</text></g>
-              <g id="gnRole2"><rect x="208" y="25" width="174" height="46" rx="10" fill="var(--svg-node)" stroke="var(--svg-stroke)" stroke-width="1.8"/><text x="295" y="45" text-anchor="middle" font-size="10.4" font-weight="800" fill="var(--text-primary)">② 時系列整理役</text><text x="295" y="61" text-anchor="middle" font-size="9" fill="var(--text-secondary)">矛盾確認＆古い札外し</text></g>
-              <g id="gnRole3"><rect x="400" y="25" width="174" height="46" rx="10" fill="var(--svg-node)" stroke="var(--svg-stroke)" stroke-width="1.8"/><text x="487" y="45" text-anchor="middle" font-size="10.4" font-weight="800" fill="var(--text-primary)">③ 改訂・編纂役</text><text x="487" y="61" text-anchor="middle" font-size="9" fill="var(--text-secondary)">新ルール＆手順を作成</text></g>
-              <g id="gnRole4"><rect x="592" y="25" width="174" height="46" rx="10" fill="var(--svg-node)" stroke="var(--svg-stroke)" stroke-width="1.8"/><text x="679" y="45" text-anchor="middle" font-size="10.2" font-weight="800" fill="var(--text-primary)">④ 独立監査役（試験官）</text><text x="679" y="61" text-anchor="middle" font-size="9" fill="var(--text-secondary)">全テスト＋過敏チェック</text></g>
-              <g id="gnRole5"><rect x="784" y="25" width="182" height="46" rx="10" fill="var(--svg-node)" stroke="var(--svg-stroke)" stroke-width="1.8"/><text x="875" y="45" text-anchor="middle" font-size="10.4" font-weight="800" fill="var(--text-primary)">⑤ 承認・配信役</text><text id="gnRole5Sub" x="875" y="61" text-anchor="middle" font-size="9" fill="var(--text-secondary)">承認 → 記憶登録</text></g>
-            </svg>
-            <div class="night-bubble" id="gNightBubble">
-              <div class="night-caret" id="gNightCaret"></div>
-              <div class="bub-head" id="gNightBubHead">🌙 夜間の複数役割AI整理チーム実況（STEP 2 で矢印が順に動き、各役割の作業をここで実況します）</div>
-              <div class="bub-body" id="gNightBubBody"></div>
-            </div>
-          </div>
-
-          <!-- INTEGRATED STEP CONTROLS ATTACHED RIGHT AT THE BOTTOM OF THEATER -->
-          <div class="theater-controls">
-            <button class="wiz-btn is-next" id="gBtnStep1" type="button">
-              <span class="wiz-k" id="gKStep1">STEP 1 — まずここをクリック！</span>
-              <span class="wiz-t">昼：AさんAI利用（なし vs あり比較）</span>
-            </button>
-            <div class="step-arrow">→</div>
-            <button class="wiz-btn" id="gBtnStep2" type="button" disabled="disabled">
-              <span class="wiz-k" id="gKStep2">STEP 2 — STEP 1の後に実行</span>
-              <span class="wiz-t">夜：複数役割AIが検疫・改訂・採点</span>
-            </button>
-            <div class="step-arrow">→</div>
-            <button class="wiz-btn" id="gBtnStep3" type="button" disabled="disabled">
-              <span class="wiz-k" id="gKStep3">STEP 3 — 最後に変化を確認</span>
-              <span class="wiz-t">翌朝：別メンバーAIへ自動反映</span>
-            </button>
-            <button class="ag-btn" id="gBtnReset" type="button" style="height:40px;">やり直す</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 09: 体感デモ（AIの暗い迷路）— Slide 08 の動作シミュレーションと併用 -->
-      <section class="ag-slide" id="mzSlide" data-title="09. 体感デモ：AIの暗い迷路を照らし、1人の気づきを翌朝全員の近道へ">
-        <div class="s-head">
-          <div>
-            <div class="s-kicker">09. 体感デモ（AIの暗い迷路：なし → 4点セット点灯 → 夜 → 翌朝）</div>
+            <div class="s-kicker">04. 体感デモ（AIの暗い迷路：なし → 4点セット点灯 → 夜 → 翌朝）</div>
             <h2 class="s-title">体感デモ：AIの暗い迷路を確かな光で照らし、1人の気づきを翌朝全員の近道へ</h2>
           </div>
-          <div class="s-sub">08 の動作シミュレーションが1つの場面を細かく追うのに対し、ここでは5人の利用者（●）の広がりを俯瞰します。下の <strong>STEP 1 → 4</strong> を順に押すか <strong>▶ 通しで自動再生</strong>。</div>
+          <div class="s-sub">まず全体を体感：5人の利用者（●）が迷路を進み、POLARISなし／ありの違いを見比べます。仕組みは次の「2. 理想の構造」、実際の業務場面は 09 動作シミュレーションで確認できます。下の <strong>STEP 1 → 4</strong> を順に押すか <strong>▶ 通しで自動再生</strong>。</div>
         </div>
 
         <div class="mz-wrap">
@@ -1409,6 +1025,401 @@
         </div>
       </section>
 
+      <!-- SLIDE 05: 2. IDEAL ARCHITECTURE — FRIENDLY 4 LAYERS (1-to-1 with Eng 05) -->
+      <section class="ag-slide" data-title="05. 2. 理想の構造①：4つのレイヤー構成">
+        <div class="s-head">
+          <div>
+            <div class="s-kicker">05. 2. 理想の構造①（全体構成マップ）</div>
+            <h2 class="s-title">2. 理想の構造①：4つのレイヤー構成（層を選んで詳細確認）</h2>
+          </div>
+          <div class="s-sub">04 の迷路で見た「光」と「夜の地図づくり」を支える4つの層。図の中の各層をクリックすると、下部の解説パネルが切り替わります</div>
+        </div>
+        <div class="svg-box art-bg-box art-bg-compass" style="padding:30px 12px 10px;">
+          <button class="art-zoom-btn" style="top:6px;" type="button" data-zoom-art="coverCompass" data-zoom-title="POLARIS 4領域コンパス・エンブレム原画">✦ コンパス原画</button>
+          <svg viewBox="0 0 980 288" role="img" aria-label="やさしい4層マップとアニメーション流れ図">
+            <path d="M52 252 L52 38" stroke="#f59e0b" stroke-width="3" class="anim-flow"/>
+            <polygon points="52,26 45,40 59,40" fill="#f59e0b"/>
+            <text x="14" y="150" font-size="11" font-weight="800" fill="var(--status-warn)" transform="rotate(-90 14 150)">現場の失敗・違和感回収</text>
+
+            <path d="M928 38 L928 252" stroke="#0d9488" stroke-width="3" class="anim-flow"/>
+            <polygon points="928,264 921,250 935,250" fill="#0d9488"/>
+            <text x="964" y="150" font-size="11" font-weight="800" fill="var(--accent-1)" transform="rotate(90 964 150)">最新ルール・安心お届け</text>
+
+            <g class="arch-node is-selected" data-layer="L4" tabindex="0">
+              <rect class="layer-box" x="86" y="14" width="808" height="56" rx="12" fill="var(--status-warn-soft)" stroke="#f59e0b" stroke-width="3.2"/>
+              <circle class="layer-dot anim-pulse" cx="106" cy="42" r="7" fill="#f59e0b"/>
+              <text x="122" y="38" font-size="13.6" font-weight="800" fill="var(--status-warn)">[第4層] 昼夜の自動進化エンジン（昼に集めて、夜に複数役割AIが整理＆テスト）</text>
+              <text x="122" y="56" font-size="11.4" fill="var(--text-secondary)">昼：トラブルや「これ古い」ボタンを自動記録 ／ 夜：裏側でルール改訂案を作成し独立監査役（試験官）が採点</text>
+              <rect class="layer-pill" x="786" y="29" width="96" height="26" rx="13" fill="#f59e0b"/>
+              <text class="layer-pill-txt" x="834" y="46" text-anchor="middle" font-size="10.4" font-weight="800" fill="#ffffff">表示中 ✓</text>
+            </g>
+            <g class="arch-node" data-layer="L3" tabindex="0">
+              <rect class="layer-box" x="86" y="84" width="808" height="56" rx="12" fill="var(--svg-node)" stroke="#059669" stroke-width="2"/>
+              <circle class="layer-dot" cx="106" cy="112" r="6" fill="var(--svg-stroke)"/>
+              <text x="122" y="108" font-size="13.6" font-weight="800" fill="var(--status-ok)">[第3層] 日付つきの社内頭脳（ルール × 過去の失敗談 × 実践マニュアル）</text>
+              <text x="122" y="126" font-size="11.4" fill="var(--text-secondary)">有効期限つきで古いルールを自動除外 ＋ 過去のヒヤリハットを先回り警告 ＋ すぐ使える手順書を保管</text>
+              <rect class="layer-pill" x="786" y="99" width="96" height="26" rx="13" fill="var(--bg-elevated)" stroke="var(--border-subtle)"/>
+              <text class="layer-pill-txt" x="834" y="116" text-anchor="middle" font-size="10.4" font-weight="800" fill="var(--text-secondary)">クリック詳細 ▸</text>
+            </g>
+            <g class="arch-node" data-layer="L2" tabindex="0">
+              <rect class="layer-box" x="86" y="154" width="808" height="56" rx="12" fill="var(--svg-node)" stroke="#4f46e5" stroke-width="2"/>
+              <circle class="layer-dot" cx="106" cy="182" r="6" fill="var(--svg-stroke)"/>
+              <text x="122" y="178" font-size="13.6" font-weight="800" fill="var(--indigo-text)">[第2層] 安心案内・自動ブレーキ・ハルシネーション抑制の窓口（どのAIからも安全接続）</text>
+              <text x="122" y="196" font-size="11.4" fill="var(--text-secondary)">危ない操作の自動ブレーキ ＋ 信用できる情報元に絞り答えを出典と照合（ハルシネーション抑制）＋ 怪しい情報の検疫</text>
+              <rect class="layer-pill" x="786" y="169" width="96" height="26" rx="13" fill="var(--bg-elevated)" stroke="var(--border-subtle)"/>
+              <text class="layer-pill-txt" x="834" y="186" text-anchor="middle" font-size="10.4" font-weight="800" fill="var(--text-secondary)">クリック詳細 ▸</text>
+            </g>
+            <g class="arch-node" data-layer="L1" tabindex="0">
+              <rect class="layer-box" x="86" y="224" width="808" height="52" rx="12" fill="var(--svg-node)" stroke="#0d9488" stroke-width="2"/>
+              <circle class="layer-dot" cx="106" cy="250" r="6" fill="var(--svg-stroke)"/>
+              <text x="122" y="247" font-size="13.4" font-weight="800" fill="var(--accent-1)">[第1層] 便利道具・自動ブレーキ・ハルシネーション抑制・自分好みを1クリック導入（標準の“種”）</text>
+              <text x="122" y="264" font-size="11.2" fill="var(--text-secondary)">道具箱＋手順書 ＋ 自動ブレーキ ＋ 信用できる情報元の一覧 ＋ 自分の好み設定（呼び方・話し方・返答形式）を1セットに</text>
+              <rect class="layer-pill" x="786" y="237" width="96" height="26" rx="13" fill="var(--bg-elevated)" stroke="var(--border-subtle)"/>
+              <text class="layer-pill-txt" x="834" y="254" text-anchor="middle" font-size="10.4" font-weight="800" fill="var(--text-secondary)">クリック詳細 ▸</text>
+            </g>
+          </svg>
+        </div>
+        <div class="inspector" id="gLayerInspector">
+          <div>
+            <span class="pill pill-warn" id="gInsBadge">第4層 — 昼夜の自動進化エンジン</span>
+            <h3 id="gInsTitle" style="margin:5px 0;font-size:15.5px;font-weight:800;">昼のスピードを落とさず、夜間に複数役割AIチームがルールを育てる</h3>
+            <p id="gInsDesc" style="font-size:12.6px;color:var(--text-secondary);">人間の脳が寝ている間に記憶を整理するように、みんなが帰った夜間にAI整理チームがトラブルと違和感を振り返り、安全テストに合格した改訂案だけを翌朝リーダーへ届ける本提案の仕組みです（AIの空き時間に記憶を整理する最新研究を応用）。</p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:7px;">
+            <div class="sim-item sim-item-teal"><strong>今ある技術での実現イメージ（公開技術の組み合わせ・仮の設計）</strong><span id="gInsNow">ログ自動収集・夜間整理AI・振り返り自動改善・3つの安心ロック</span></div>
+            <div class="sim-item sim-item-indigo"><strong>未来に期待すること</strong><span id="gInsFuture">矛盾の自動修復や、使われなくなった古いルールの自動お片づけ（本提案の将来構想）</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 06: 2. IDEAL USAGE FLOW (1-to-1 with Eng 06) -->
+      <section class="ag-slide" data-title="06. 2. 理想の構造②：AI環境への即導入から翌朝「全社還元」までの1日">
+        <div class="s-head">
+          <div>
+            <div class="s-kicker">06. 2. 理想の構造②（1日の運用サイクル）</div>
+            <h2 class="s-title">2. 理想の構造②：AI環境への即導入から翌朝「全社還元」までの1日</h2>
+          </div>
+          <div class="s-sub">普段のAI利用（営業・経理・日常相談・開発）の学びが翌朝 全員のAI環境へ届く</div>
+        </div>
+        <div class="svg-box art-bg-box art-bg-value">
+          <button class="art-zoom-btn" type="button" data-zoom-art="coverValue" data-zoom-title="POLARIS 夜間→翌朝 進化ビジュアル（1人の気づきが翌朝全員の力へ）">✦ 夜間→翌朝原画</button>
+          <svg viewBox="0 0 980 206" role="img" aria-label="AI環境への即導入から翌朝全社還元までのアニメーションタイムライン">
+            <line x1="154" y1="68" x2="322" y2="68" stroke="#0d9488" stroke-width="2.6" class="anim-flow"/>
+            <polygon points="332,68 320,62 320,74" fill="#0d9488"/>
+            <line x1="400" y1="68" x2="569" y2="68" stroke="#4f46e5" stroke-width="2.6" class="anim-flow"/>
+            <polygon points="579,68 567,62 567,74" fill="#4f46e5"/>
+            <line x1="647" y1="68" x2="816" y2="68" stroke="#f59e0b" stroke-width="2.6" class="anim-flow"/>
+            <polygon points="826,68 814,62 814,74" fill="#f59e0b"/>
+
+            <line x1="120" y1="96" x2="120" y2="110" stroke="#0d9488" stroke-width="1.8"/>
+            <line x1="366" y1="96" x2="366" y2="110" stroke="#4f46e5" stroke-width="1.8"/>
+            <line x1="613" y1="96" x2="613" y2="110" stroke="#f59e0b" stroke-width="1.8"/>
+            <line x1="860" y1="96" x2="860" y2="110" stroke="#059669" stroke-width="1.8"/>
+
+            <circle cx="120" cy="68" r="28" fill="var(--svg-node)" stroke="#0d9488" stroke-width="2.6"/>
+            <circle cx="120" cy="68" r="25" fill="var(--accent-soft)"/>
+            <text x="120" y="65" text-anchor="middle" font-size="11" font-weight="800" fill="var(--accent-1)">準備</text>
+            <text x="120" y="80" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text-primary)">即・導入</text>
+            <rect x="20" y="110" width="200" height="82" rx="11" fill="var(--svg-node)" stroke="#0d9488" stroke-width="1.6"/>
+            <text x="120" y="131" text-anchor="middle" font-size="11.4" font-weight="800" fill="var(--text-primary)">AI利用環境へ導入</text>
+            <text x="120" y="149" text-anchor="middle" font-size="9.8" fill="var(--text-secondary)">道具・ブレーキ・ハルシネーション抑制を</text>
+            <text x="120" y="164" text-anchor="middle" font-size="9.6" fill="var(--text-secondary)">社内リポジトリから1クリック導入</text>
+            <text x="120" y="179" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--accent-1)">呼び方・話し方・形式も好み設定</text>
+
+            <circle cx="366" cy="68" r="28" fill="var(--svg-node)" stroke="#4f46e5" stroke-width="2.6"/>
+            <circle cx="366" cy="68" r="25" fill="var(--indigo-soft)"/>
+            <text x="366" y="65" text-anchor="middle" font-size="11" font-weight="800" fill="var(--indigo-text)">昼間</text>
+            <text x="366" y="80" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text-primary)">日常利用</text>
+            <rect x="266" y="110" width="200" height="82" rx="11" fill="var(--svg-node)" stroke="#4f46e5" stroke-width="1.6"/>
+            <text x="366" y="131" text-anchor="middle" font-size="11.2" font-weight="800" fill="var(--text-primary)">提案・経理・相談・開発で活用</text>
+            <text x="366" y="149" text-anchor="middle" font-size="9.8" fill="var(--text-secondary)">最新ルールを出典つき案内（旧規定除外）</text>
+            <text x="366" y="164" text-anchor="middle" font-size="9.8" fill="var(--text-secondary)">ブレーキ＋ハルシネーション抑制</text>
+            <text x="366" y="179" text-anchor="middle" font-size="9.8" font-weight="700" fill="var(--indigo-text)">違和感は1クリックで報告OK</text>
+
+            <circle cx="613" cy="68" r="34" fill="none" stroke="#f59e0b" stroke-width="2" class="anim-pulse"/>
+            <circle cx="613" cy="68" r="28" fill="var(--svg-node)" stroke="#f59e0b" stroke-width="2.6"/>
+            <circle cx="613" cy="68" r="25" fill="var(--status-warn-soft)"/>
+            <text x="613" y="65" text-anchor="middle" font-size="11" font-weight="800" fill="var(--status-warn)">夜間</text>
+            <text x="613" y="80" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text-primary)">睡眠中</text>
+            <rect x="513" y="110" width="200" height="82" rx="11" fill="var(--svg-node)" stroke="#f59e0b" stroke-width="1.6"/>
+            <text x="613" y="131" text-anchor="middle" font-size="11.4" font-weight="800" fill="var(--text-primary)">AI整理チームが進化</text>
+            <text x="613" y="149" text-anchor="middle" font-size="9.6" fill="var(--text-secondary)">見積漏れ・経費差戻し等を収集</text>
+            <text x="613" y="164" text-anchor="middle" font-size="9.8" fill="var(--text-secondary)">複数役割AIが改訂案を作成＆採点</text>
+            <text x="613" y="179" text-anchor="middle" font-size="9.8" font-weight="700" fill="var(--status-warn)">1画面要約でリーダーへ提案</text>
+
+            <circle cx="860" cy="68" r="28" fill="var(--svg-node)" stroke="#059669" stroke-width="2.6"/>
+            <circle cx="860" cy="68" r="25" fill="var(--status-ok-soft)"/>
+            <text x="860" y="65" text-anchor="middle" font-size="11" font-weight="800" fill="var(--status-ok)">翌朝</text>
+            <text x="860" y="80" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text-primary)">全社免疫</text>
+            <rect x="760" y="110" width="200" height="82" rx="11" fill="var(--svg-node)" stroke="#059669" stroke-width="1.6"/>
+            <text x="860" y="131" text-anchor="middle" font-size="11.4" font-weight="800" fill="var(--text-primary)">全員のAI環境へ自動還元</text>
+            <text x="860" y="149" text-anchor="middle" font-size="9.8" fill="var(--text-secondary)">リーダーが朝1クリック承認！</text>
+            <text x="860" y="164" text-anchor="middle" font-size="9.8" fill="var(--text-secondary)">別メンバーのAI環境へも即反映</text>
+            <text x="860" y="179" text-anchor="middle" font-size="9.8" font-weight="700" fill="var(--status-ok)">同じトラブルを未然に回避</text>
+          </svg>
+        </div>
+        <div class="banner">
+          <div>
+            <div class="banner-title">体験の本質：案件専用ツールではなく「普段使うAI環境」がそのまま賢くなる</div>
+            <div class="banner-desc">営業提案でも、経理・日常のチャット相談でも、アプリ開発でも、裏側でPOLARISが最新ルール・自動ブレーキ・ハルシネーション抑制で守ってくれます。</div>
+          </div>
+          <span class="pill pill-ok">いつものAI利用環境に自然統合</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 07: 2. SELF-EVOLUTION + 3 SAFETY LOCKS (1-to-1 with Eng 07) -->
+      <section class="ag-slide" data-title="07. 2. 理想の構造③：夜間の「複数役割AIチーム」と3段階承認ロック">
+        <div class="s-head">
+          <div>
+            <div class="s-kicker">07. 2. 理想の構造③（自律進化と暴走防止）</div>
+            <h2 class="s-title">2. 理想の構造③：夜間の「複数役割AIチーム」と3段階承認ロック</h2>
+          </div>
+          <div class="s-sub">書き直し役と独立監査役の分離 × 影響度別の3段階ロックで暴走を防ぐ</div>
+        </div>
+        <div class="svg-box art-bg-box art-bg-shield">
+          <button class="art-zoom-btn" style="top:6px;" type="button" data-zoom-art="coverShield" data-zoom-title="POLARIS 安全シールド・暴走防止ビジュアル">✦ 安全シールド原画</button>
+          <svg viewBox="0 0 980 170" role="img" aria-label="複数の役割に分かれたAI整理チームのリレー図（基本構成例）">
+            <line x1="188" y1="84" x2="202" y2="84" stroke="var(--accent-1)" stroke-width="2.6" class="anim-flow"/>
+            <polygon points="208,84 199,78 199,90" fill="var(--accent-1)"/>
+            <line x1="382" y1="84" x2="396" y2="84" stroke="var(--accent-2)" stroke-width="2.6" class="anim-flow"/>
+            <polygon points="402,84 393,78 393,90" fill="var(--accent-2)"/>
+            <line x1="576" y1="84" x2="590" y2="84" stroke="var(--status-warn)" stroke-width="2.6" class="anim-flow"/>
+            <polygon points="596,84 587,78 587,90" fill="var(--status-warn)"/>
+            <line x1="770" y1="84" x2="784" y2="84" stroke="var(--status-danger)" stroke-width="2.6" class="anim-flow"/>
+            <polygon points="790,84 781,78 781,90" fill="var(--status-danger)"/>
+
+            <rect x="14" y="34" width="174" height="102" rx="12" fill="var(--svg-node)" stroke="#0d9488" stroke-width="2"/>
+            <text x="101" y="57" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--accent-1)">① 収集・検疫役</text>
+            <text x="101" y="75" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text-primary)">秘密を隠して検疫メモ</text>
+            <text x="101" y="94" text-anchor="middle" font-size="9.4" fill="var(--text-secondary)">トラブル・指摘・誤回答を収集</text>
+            <text x="101" y="109" text-anchor="middle" font-size="9.4" fill="var(--text-secondary)">顧客名・個人情報は消去</text>
+            <text x="101" y="124" text-anchor="middle" font-size="9.4" fill="var(--status-danger)">その場しのぎは採用禁止</text>
+
+            <rect x="208" y="34" width="174" height="102" rx="12" fill="var(--svg-node)" stroke="#4f46e5" stroke-width="2"/>
+            <text x="295" y="57" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--indigo-text)">② 時系列整理役</text>
+            <text x="295" y="75" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text-primary)">古いルールを片づけ</text>
+            <text x="295" y="94" text-anchor="middle" font-size="9.4" fill="var(--text-secondary)">日付つき記憶と照合</text>
+            <text x="295" y="109" text-anchor="middle" font-size="9.4" fill="var(--text-secondary)">矛盾解消＆旧ルール廃止</text>
+            <text x="295" y="124" text-anchor="middle" font-size="9.4" fill="var(--indigo-text)">不要ルール引退を提案</text>
+
+            <rect x="402" y="34" width="174" height="102" rx="12" fill="var(--svg-node)" stroke="#f59e0b" stroke-width="2"/>
+            <text x="489" y="57" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--status-warn)">③ 改訂・編纂役</text>
+            <text x="489" y="75" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text-primary)">振り返りで改訂案作成</text>
+            <text x="489" y="94" text-anchor="middle" font-size="9.4" fill="var(--text-secondary)">なぜ失敗したかを言語分析</text>
+            <text x="489" y="109" text-anchor="middle" font-size="9.4" fill="var(--text-secondary)">最小変更で手順書を更新</text>
+            <text x="489" y="124" text-anchor="middle" font-size="9.4" fill="var(--status-warn)">新しい確認テストも追加</text>
+
+            <rect x="596" y="34" width="174" height="102" rx="12" fill="var(--status-danger-soft)" stroke="#e11d48" stroke-width="2.4"/>
+            <text x="683" y="57" text-anchor="middle" font-size="11.2" font-weight="800" fill="var(--status-danger)">④ 独立監査役（試験官）</text>
+            <text x="683" y="75" text-anchor="middle" font-size="10" font-weight="800" fill="var(--text-primary)">独立監査（編集禁止！）</text>
+            <text x="683" y="94" text-anchor="middle" font-size="9.4" fill="var(--text-secondary)">既存テスト全問で採点</text>
+            <text x="683" y="109" text-anchor="middle" font-size="9.4" fill="var(--text-secondary)">厳しすぎ(過敏)も検査</text>
+            <text x="683" y="124" text-anchor="middle" font-size="9.4" font-weight="800" fill="var(--status-danger)">1問でも不合格なら即却下</text>
+
+            <rect x="790" y="34" width="176" height="102" rx="12" fill="var(--status-ok-soft)" stroke="#059669" stroke-width="2"/>
+            <text x="878" y="57" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--status-ok)">⑤ 承認・配信役</text>
+            <text x="878" y="75" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text-primary)">安心ロック判定＆共有</text>
+            <text x="878" y="94" text-anchor="middle" font-size="9.4" fill="var(--text-secondary)">理由＋変更点＋テスト点数</text>
+            <text x="878" y="109" text-anchor="middle" font-size="9.4" fill="var(--text-secondary)">要点を1画面にまとめた要約</text>
+            <text x="878" y="124" text-anchor="middle" font-size="9.4" fill="var(--status-ok)">承認後に全チームへ配信</text>
+            <text x="490" y="158" text-anchor="middle" font-size="9.6" font-weight="700" fill="var(--text-secondary)">※構成例：規模や業務（法務・セキュリティ等）に応じて役割は増減可能。最重要は「改訂役」と「編集権限ゼロの監査役」の分離</text>
+          </svg>
+        </div>
+        <div class="grid-3">
+          <div class="card card-ok">
+            <span class="pill pill-ok">段階1（青信号・低リスク）：自動反映</span>
+            <h3>誤字・言い回し改善・事例リンク補強</h3>
+            <p>「④ 独立監査役（試験官）」の全テスト合格＆過敏チェック通過を条件に自動反映（いつでも元に戻せる履歴つき）。</p>
+          </div>
+          <div class="card card-warn">
+            <span class="pill pill-warn">段階2（黄信号・中リスク）：1クリック承認</span>
+            <h3>新しい手順追加・普段のルール改訂・引退</h3>
+            <p>理由・変更点・テスト結果を1画面に要約。チームのリーダーは要約を見て1クリックで承認／却下。</p>
+          </div>
+          <div class="card card-danger">
+            <span class="pill pill-danger">段階3（赤信号・高リスク）：自動反映厳禁</span>
+            <h3>セキュリティ・個人情報・法令・基本憲法・信用できる情報元の一覧</h3>
+            <p><strong>AI単独での変更をシステムで完全ロック。</strong>複数の責任者・評議会による厳格承認と自動ブレーキ検証が必須。</p>
+          </div>
+        </div>
+        <p class="note-foot">※ 役割分担と3段階承認は本提案の設計です。根拠：「AIは自分で書いた答えを甘く採点しがち」という公開研究や、開発現場で広く使われる必須承認・保護ルール。</p>
+      </section>
+
+      <!-- SLIDE 08: 2. HUMAN x AI COLLABORATION (1-to-1 with Eng 08) -->
+      <section class="ag-slide" data-title="08. 2. 理想の構造④：AIにまかせること、人間が担うこと">
+        <div class="s-head">
+          <div>
+            <div class="s-kicker">08. 2. 理想の構造④（人とAIの協働モデル）</div>
+            <h2 class="s-title">2. 理想の構造④：AIにまかせること、人間が担うこと</h2>
+          </div>
+          <div class="s-sub">人間を「ルール保守係」から解放し、「価値判断・設計・創造」に集中する</div>
+        </div>
+        <div class="svg-box art-bg-box art-bg-islands" style="padding:30px 12px 10px;">
+          <button class="art-zoom-btn" style="top:6px;" type="button" data-zoom-art="coverIslands" data-zoom-title="POLARIS 人とAIが支え合う4つの現場ビジュアル">✦ 人とAI協働原画</button>
+          <svg viewBox="0 0 980 230" role="img" aria-label="AIと人間の役割分担および協働ループ図">
+            <rect x="18" y="16" width="420" height="198" rx="16" fill="var(--accent-soft)" stroke="#0d9488" stroke-width="2"/>
+            <text x="40" y="42" font-size="13.5" font-weight="800" fill="var(--accent-1)">AIにまかせること（昼夜を問わずコツコツ担当）</text>
+            <rect x="36" y="56" width="384" height="34" rx="8" fill="var(--svg-node)" stroke="#0d9488"/>
+            <text x="50" y="77" font-size="11.2" font-weight="700" fill="var(--text-primary)">① 根拠つき案内：最新ルールを出典つき提示しハルシネーション抑制</text>
+            <rect x="36" y="96" width="384" height="34" rx="8" fill="var(--svg-node)" stroke="#4f46e5"/>
+            <text x="50" y="117" font-size="11.2" font-weight="700" fill="var(--text-primary)">② 秘密を隠して記録：トラブルや指摘から顧客情報を除き学び抽出</text>
+            <rect x="36" y="136" width="384" height="34" rx="8" fill="var(--svg-node)" stroke="#f59e0b"/>
+            <text x="50" y="157" font-size="11.2" font-weight="700" fill="var(--text-primary)">③ 夜間の整理＆下書き：古いルールを片づけ改訂案を自動作成</text>
+            <rect x="36" y="176" width="384" height="28" rx="8" fill="var(--svg-node)" stroke="#059669"/>
+            <text x="50" y="194" font-size="11.2" font-weight="700" fill="var(--text-primary)">④ 全自動で品質テスト：悪影響・過敏エラーがないか検査</text>
+
+            <path d="M442 84 L536 84" stroke="#0d9488" stroke-width="3" class="anim-flow"/>
+            <polygon points="542,84 530,78 530,90" fill="#0d9488"/>
+            <text x="490" y="74" text-anchor="middle" font-size="10" font-weight="800" fill="var(--accent-1)">根拠つき提案</text>
+            <path d="M538 148 L444 148" stroke="#4f46e5" stroke-width="3" class="anim-flow"/>
+            <polygon points="438,148 450,142 450,154" fill="#4f46e5"/>
+            <text x="490" y="166" text-anchor="middle" font-size="10" font-weight="800" fill="var(--indigo-text)">気づき・承認・方針</text>
+
+            <rect x="542" y="16" width="420" height="198" rx="16" fill="var(--indigo-soft)" stroke="#4f46e5" stroke-width="2"/>
+            <text x="564" y="42" font-size="13.5" font-weight="800" fill="var(--indigo-text)">人間がやること（人にしかできない価値判断）</text>
+            <rect x="560" y="56" width="384" height="44" rx="8" fill="var(--svg-node)" stroke="#0d9488"/>
+            <text x="574" y="75" font-size="11.2" font-weight="800" fill="var(--text-primary)">ふだん使う人：案件・相談・個人作業でAI活用＋報告</text>
+            <text x="574" y="92" font-size="10" fill="var(--text-secondary)">解放：分厚いマニュアル暗記・AI環境の手動設定・文書残業</text>
+            <rect x="560" y="106" width="384" height="44" rx="8" fill="var(--svg-node)" stroke="#f59e0b"/>
+            <text x="574" y="125" font-size="11.2" font-weight="800" fill="var(--text-primary)">チームリーダー：朝の1クリック承認（黄信号の判断）</text>
+            <text x="574" y="142" font-size="10" fill="var(--text-secondary)">解放：同じ注意を何十回も繰り返す消耗・ゼロからの文書執筆</text>
+            <rect x="560" y="156" width="384" height="48" rx="8" fill="var(--svg-node)" stroke="#e11d48"/>
+            <text x="574" y="175" font-size="11.2" font-weight="800" fill="var(--text-primary)">責任者・経営層：会社の基本憲法(赤信号)と評価基準を決定</text>
+            <text x="574" y="193" font-size="10" fill="var(--text-secondary)">「会社として何を一番大切にするか」の最終決定権を握り続ける</text>
+          </svg>
+        </div>
+        <div class="banner">
+          <div>
+            <div class="banner-title">核心メッセージ：人間を「ルール保守係」から「価値判断・設計・創造の主役」へ</div>
+            <div class="banner-desc">人間が苦手で続かない“毎日の整理と横展開”をAIが引き受け、人間はお客様への価値提供と創造的な判断に時間を使えます。</div>
+          </div>
+          <span class="pill pill-ok">人が主役のAI協働</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 09: INTEGRATED SPEECH-BUBBLE SIMULATION THEATER -->
+      <section class="ag-slide" data-title="09. 動作シミュレーション：普段のAI環境で「昼 → 夜 → 翌朝」を再現">
+        <div class="s-head">
+          <div>
+            <div class="s-kicker">09. 動作シミュレーション（4つの身近な場面で1日の動きを確認）</div>
+            <h2 class="s-title">動作シミュレーション：普段のAI環境で「昼 → 夜 → 翌朝」の連携を再現</h2>
+          </div>
+          <div class="s-sub">04 の迷路で見た流れを、4つの身近な業務場面で確認。上の【サンプル例】を選び、図の下にある <strong>STEP 1 → STEP 2 → STEP 3</strong> を順に押して吹き出しで挙動を確認</div>
+        </div>
+
+        <div class="demo-bar">
+          <div class="demo-tabs" id="simTabs">
+            <span style="font-size:11.8px;font-weight:800;color:var(--text-secondary);">【サンプル例】を選ぶ：</span>
+            <button class="sim-tab is-active" data-case="sales" type="button">① 営業提案・見積</button>
+            <button class="sim-tab" data-case="accounting" type="button">② 経理・経費精算</button>
+            <button class="sim-tab" data-case="daily" type="button">③ 日常・働き方相談</button>
+            <button class="sim-tab" data-case="dev" type="button">④ アプリ開発（決済）</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><span class="pill pill-teal" id="gStatusPill">待機中：下の STEP 1 を押してスタート！</span><button class="art-zoom-btn" style="position:static;" type="button" data-zoom-art="coverScenes" data-zoom-title="POLARIS 4つの身近な業務シーン（営業・経理・日常・開発）">✦ 4場面原画</button></div>
+        </div>
+
+        <div class="svg-box demo-theater art-bg-box art-bg-scenes" id="gDemoTheater">
+          <!-- UPPER ZONE: DAY / NEXT MORNING + 3 ALIGNED SPEECH BUBBLES -->
+          <div class="sim-zone" id="gZoneDay">
+            <svg viewBox="0 0 980 128" role="img" aria-label="昼と翌朝のAI利用・自動ブレーキ・社内頭脳の連携アニメーション図">
+              <rect x="14" y="4" width="248" height="22" rx="11" fill="var(--accent-soft)" stroke="var(--accent-border)"/>
+              <text id="gPhaseTxt" x="138" y="19" text-anchor="middle" font-size="10.6" font-weight="800" fill="var(--accent-1)">待機中：下の STEP 1 をクリック</text>
+
+              <rect x="14" y="32" width="290" height="90" rx="13" fill="var(--svg-node)" stroke="#0d9488" stroke-width="2.2"/>
+              <text id="gProjTitle" x="159" y="54" text-anchor="middle" font-size="11.4" font-weight="800" fill="var(--text-primary)">【サンプル例】営業提案・見積（営業Aさん）</text>
+              <text id="gProjRole" x="159" y="70" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--accent-1)">営業チャットAI（見積・提案書）</text>
+              <text id="gUserBubble" x="159" y="90" text-anchor="middle" font-size="10.2" fill="var(--text-secondary)">「提案書と概算見積を作って」</text>
+              <rect x="38" y="98" width="242" height="17" rx="8.5" fill="var(--bg-elevated)"/>
+              <text id="gUserState" x="159" y="110" text-anchor="middle" font-size="9.2" font-weight="800" fill="var(--text-secondary)">相談前（待機中）</text>
+
+              <line id="gLine1" x1="306" y1="77" x2="352" y2="77" stroke="var(--svg-stroke)" stroke-width="3"/>
+              <line id="gLine2" x1="600" y1="77" x2="646" y2="77" stroke="var(--svg-stroke)" stroke-width="3"/>
+
+              <rect x="354" y="32" width="244" height="90" rx="13" fill="var(--svg-node)" stroke="#4f46e5" stroke-width="2"/>
+              <text x="476" y="52" text-anchor="middle" font-size="11.4" font-weight="800" fill="var(--indigo-text)">自動ブレーキ ＋ ハルシネーション抑制</text>
+              <rect id="gBrakeBadge" x="368" y="61" width="216" height="23" rx="7" fill="var(--bg-elevated)" stroke="var(--svg-stroke)"/>
+              <text id="gBrakeTxt" x="476" y="76" text-anchor="middle" font-size="9.4" font-weight="800" fill="var(--text-secondary)">ブレーキ＋ハルシネーション抑制：待機中</text>
+              <rect id="gOldGateBadge" x="368" y="90" width="216" height="23" rx="7" fill="var(--bg-elevated)" stroke="var(--svg-stroke)"/>
+              <text id="gOldGateTxt" x="476" y="105" text-anchor="middle" font-size="9.4" font-weight="800" fill="var(--text-secondary)">古いルール除外：待機中</text>
+
+              <rect x="648" y="28" width="318" height="94" rx="13" fill="var(--svg-node)" stroke="#0d9488" stroke-width="2"/>
+              <text x="807" y="46" text-anchor="middle" font-size="11" font-weight="800" fill="var(--accent-1)">POLARIS 日付つき社内頭脳（最新×過去教訓）</text>
+              <rect id="gMemRule" x="658" y="53" width="96" height="29" rx="7" fill="var(--bg-elevated)" stroke="var(--svg-stroke)"/>
+              <text x="706" y="71" text-anchor="middle" font-size="9.2" font-weight="800" fill="var(--text-primary)">いまの最新ルール</text>
+              <rect id="gMemPast" x="759" y="53" width="96" height="29" rx="7" fill="var(--bg-elevated)" stroke="var(--svg-stroke)"/>
+              <text x="807" y="71" text-anchor="middle" font-size="9.2" font-weight="800" fill="var(--text-primary)">過去の失敗談</text>
+              <rect id="gMemOld" x="860" y="53" width="96" height="29" rx="7" fill="var(--bg-elevated)" stroke="var(--svg-stroke)"/>
+              <text id="gMemOldTxt" x="908" y="71" text-anchor="middle" font-size="9" font-weight="800" fill="var(--text-secondary)">廃止の旧ルール</text>
+              <rect id="gMemNew" x="658" y="88" width="298" height="26" rx="7" fill="var(--bg-elevated)" stroke="var(--svg-stroke)" stroke-dasharray="4 3"/>
+              <text id="gMemNewTxt" x="807" y="105" text-anchor="middle" font-size="9.6" font-weight="800" fill="var(--text-secondary)">★ 新しい知恵枠（STEP 2 の夜間進化で誕生！）</text>
+            </svg>
+            <div class="sim-callout-grid">
+              <div class="sim-bubble is-teal" id="gBubLeft">
+                <div class="bub-head" id="gBubLeftHead">💬 AI利用環境（なし vs あり比較）</div>
+                <div class="bub-body" id="gBubLeftBody"></div>
+              </div>
+              <div class="sim-bubble is-indigo" id="gBubMid">
+                <div class="bub-head" id="gBubMidHead">🛡 自動ブレーキ＋ハルシネーション抑制</div>
+                <div class="bub-body" id="gBubMidBody"></div>
+              </div>
+              <div class="sim-bubble" id="gBubRight">
+                <div class="bub-head" id="gBubRightHead">🧠 日付つき社内頭脳の動き</div>
+                <div class="bub-body" id="gBubRightBody"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sim-zone-divider"></div>
+
+          <!-- LOWER ZONE: NIGHT RELAY + DYNAMIC MOVING SPEECH BUBBLE -->
+          <div class="sim-zone" id="gZoneNight">
+            <svg viewBox="0 0 980 76" role="img" aria-label="夜間の複数役割AI整理チームによる進化リレー図">
+              <text x="14" y="15" font-size="10.4" font-weight="800" fill="var(--status-warn)">夜間の複数役割AI整理チーム（STEP 2 で起動・構成例）：</text>
+              <text id="gNightTrigger" x="320" y="15" font-size="10.2" font-weight="700" fill="var(--text-secondary)">待機中</text>
+
+              <line id="gnArrow1" x1="190" y1="49" x2="203" y2="49" stroke="var(--svg-stroke)" stroke-width="2.4"/>
+              <polygon id="gnHead1" points="208,49 200,44 200,54" fill="var(--svg-stroke)"/>
+              <line id="gnArrow2" x1="382" y1="49" x2="395" y2="49" stroke="var(--svg-stroke)" stroke-width="2.4"/>
+              <polygon id="gnHead2" points="400,49 392,44 392,54" fill="var(--svg-stroke)"/>
+              <line id="gnArrow3" x1="574" y1="49" x2="587" y2="49" stroke="var(--svg-stroke)" stroke-width="2.4"/>
+              <polygon id="gnHead3" points="592,49 584,44 584,54" fill="var(--svg-stroke)"/>
+              <line id="gnArrow4" x1="766" y1="49" x2="779" y2="49" stroke="var(--svg-stroke)" stroke-width="2.4"/>
+              <polygon id="gnHead4" points="784,49 776,44 776,54" fill="var(--svg-stroke)"/>
+
+              <g id="gnRole1"><rect x="14" y="25" width="176" height="46" rx="10" fill="var(--svg-node)" stroke="var(--svg-stroke)" stroke-width="1.8"/><text x="102" y="45" text-anchor="middle" font-size="10.4" font-weight="800" fill="var(--text-primary)">① 収集・検疫役</text><text x="102" y="61" text-anchor="middle" font-size="9" fill="var(--text-secondary)">秘密を隠して教訓メモ</text></g>
+              <g id="gnRole2"><rect x="208" y="25" width="174" height="46" rx="10" fill="var(--svg-node)" stroke="var(--svg-stroke)" stroke-width="1.8"/><text x="295" y="45" text-anchor="middle" font-size="10.4" font-weight="800" fill="var(--text-primary)">② 時系列整理役</text><text x="295" y="61" text-anchor="middle" font-size="9" fill="var(--text-secondary)">矛盾確認＆古い札外し</text></g>
+              <g id="gnRole3"><rect x="400" y="25" width="174" height="46" rx="10" fill="var(--svg-node)" stroke="var(--svg-stroke)" stroke-width="1.8"/><text x="487" y="45" text-anchor="middle" font-size="10.4" font-weight="800" fill="var(--text-primary)">③ 改訂・編纂役</text><text x="487" y="61" text-anchor="middle" font-size="9" fill="var(--text-secondary)">新ルール＆手順を作成</text></g>
+              <g id="gnRole4"><rect x="592" y="25" width="174" height="46" rx="10" fill="var(--svg-node)" stroke="var(--svg-stroke)" stroke-width="1.8"/><text x="679" y="45" text-anchor="middle" font-size="10.2" font-weight="800" fill="var(--text-primary)">④ 独立監査役（試験官）</text><text x="679" y="61" text-anchor="middle" font-size="9" fill="var(--text-secondary)">全テスト＋過敏チェック</text></g>
+              <g id="gnRole5"><rect x="784" y="25" width="182" height="46" rx="10" fill="var(--svg-node)" stroke="var(--svg-stroke)" stroke-width="1.8"/><text x="875" y="45" text-anchor="middle" font-size="10.4" font-weight="800" fill="var(--text-primary)">⑤ 承認・配信役</text><text id="gnRole5Sub" x="875" y="61" text-anchor="middle" font-size="9" fill="var(--text-secondary)">承認 → 記憶登録</text></g>
+            </svg>
+            <div class="night-bubble" id="gNightBubble">
+              <div class="night-caret" id="gNightCaret"></div>
+              <div class="bub-head" id="gNightBubHead">🌙 夜間の複数役割AI整理チーム実況（STEP 2 で矢印が順に動き、各役割の作業をここで実況します）</div>
+              <div class="bub-body" id="gNightBubBody"></div>
+            </div>
+          </div>
+
+          <!-- INTEGRATED STEP CONTROLS ATTACHED RIGHT AT THE BOTTOM OF THEATER -->
+          <div class="theater-controls">
+            <button class="wiz-btn is-next" id="gBtnStep1" type="button">
+              <span class="wiz-k" id="gKStep1">STEP 1 — まずここをクリック！</span>
+              <span class="wiz-t">昼：AさんAI利用（なし vs あり比較）</span>
+            </button>
+            <div class="step-arrow">→</div>
+            <button class="wiz-btn" id="gBtnStep2" type="button" disabled="disabled">
+              <span class="wiz-k" id="gKStep2">STEP 2 — STEP 1の後に実行</span>
+              <span class="wiz-t">夜：複数役割AIが検疫・改訂・採点</span>
+            </button>
+            <div class="step-arrow">→</div>
+            <button class="wiz-btn" id="gBtnStep3" type="button" disabled="disabled">
+              <span class="wiz-k" id="gKStep3">STEP 3 — 最後に変化を確認</span>
+              <span class="wiz-t">翌朝：別メンバーAIへ自動反映</span>
+            </button>
+            <button class="ag-btn" id="gBtnReset" type="button" style="height:40px;">やり直す</button>
+          </div>
+        </div>
+      </section>
+
       <!-- SLIDE 10: IMPACT, CHARM & INGENUITY (1-to-1 with Eng 10) -->
       <section class="ag-slide" data-title="10. 効果・魅力・工夫：5つのインパクトと全職種への広がり">
         <div class="s-head">
@@ -1457,7 +1468,7 @@
             <text x="566" y="101" text-anchor="middle" font-size="8.8" font-weight="800" fill="var(--accent-1)">即・複製</text>
 
             <circle cx="682" cy="70" r="5.5" fill="#4f46e5"/>
-            <text x="682" y="88" text-anchor="middle" font-size="8.8" font-weight="800" fill="var(--indigo-text)">ブレない品質</text>
+            <text x="682" y="88" text-anchor="middle" font-size="8.8" font-weight="800" fill="var(--indigo-text)">ブレにくい品質</text>
 
             <circle cx="802" cy="48" r="6" fill="#f59e0b"/>
             <text x="802" y="67" text-anchor="middle" font-size="8.8" font-weight="800" fill="var(--status-warn)">夜間自律進化</text>
@@ -1480,9 +1491,9 @@
           </div>
           <div class="card card-ok kpi-card">
             <span class="pill pill-ok">品質・基準</span>
-            <div class="kpi-val" style="color:var(--status-ok);">ブレない品質</div>
+            <div class="kpi-val" style="color:var(--status-ok);">ブレにくい品質</div>
             <span class="kpi-shift">口約束のムラ → 仕組みで担保</span>
-            <p style="font-size:11.6px;">社内頭脳の案内×自動ブレーキ×ハルシネーション抑制で、誰が使ってもブレないベテラン品質へ</p>
+            <p style="font-size:11.6px;">社内頭脳の案内×自動ブレーキ×ハルシネーション抑制で、誰が使ってもブレにくいベテラン品質へ</p>
           </div>
           <div class="card card-indigo kpi-card">
             <span class="pill pill-indigo">環境導入</span>
@@ -1521,7 +1532,7 @@
               <li><strong>営業提案・見積づくり</strong>：去年の旧単価表を自動ブロックし、勝ちパターンと失注教訓を翌朝全員へ還元。</li>
               <li><strong>経理・経費・法令チェック</strong>：税制・インボイス・法改正を施行日で自動切替し、国税庁など公的な情報元で裏づけて差し戻しや違反を減らす。</li>
               <li><strong>日常・働き方・総務相談</strong>：時短・在宅・情シス手続きの最新ルールを即答し、同じ定型質問の集中を解消。</li>
-              <li><strong>アプリ開発・運用保守</strong>：最新ルールと過去の失敗談を根拠つきで案内し、新人でも初日から高品質に。</li>
+              <li><strong>アプリ開発・運用保守</strong>：最新ルールと過去の失敗談を根拠つきで案内し、新人でも最新ルールと過去の教訓を踏まえて進めやすく。</li>
             </ul>
           </div>
         </div>
@@ -1645,13 +1656,13 @@
       </section>
 
       <!-- SLIDE 12: 3. NOW x FUTURE & 4 STEPS (1-to-1 with Eng 12) -->
-      <section class="ag-slide" data-title="12. 3. 理想への道のり②：今できる技術 × 未来の進化と4段階ステップ">
+      <section class="ag-slide" data-title="12. 3. 理想への道のり②：今ある技術 × 未来の進化と4段階ステップ">
         <div class="s-head">
           <div>
             <div class="s-kicker">12. 3. 理想への道のり②（実現技術と段階計画）</div>
-            <h2 class="s-title">3. 理想への道のり②：今できる技術 × 未来の進化と4段階ステップ</h2>
+            <h2 class="s-title">3. 理想への道のり②：今ある技術 × 未来の進化と4段階ステップ</h2>
           </div>
-          <div class="s-sub">第1〜3段階は2026年の公開技術で着手可能、第4段階は次世代技術の成熟に応じて差し替え吸収</div>
+          <div class="s-sub">第1〜3段階は2026年の公開技術で始められる見込み（使う技術は調べ直しや試行で入れ替わりうる）、第4段階は次世代技術の成熟に応じて差し替えを想定</div>
         </div>
         <div class="svg-box art-bg-box art-bg-roadmap" style="padding:10px 14px;">
           <button class="art-zoom-btn" type="button" data-zoom-art="roadmap" data-zoom-title="POLARIS 4段階ロードマップ コンセプトアート">✦ ロードマップ原画</button>
@@ -1681,7 +1692,7 @@
         </div>
         <table class="tbl">
           <thead>
-            <tr><th style="width:17%">仕組みの領域</th><th style="width:41%">現在：2026年の実用技術</th><th style="width:42%">将来：次世代技術への期待</th></tr>
+            <tr><th style="width:17%">仕組みの領域</th><th style="width:41%">現在：2026年の候補技術（仮）</th><th style="width:42%">将来：次世代技術への期待</th></tr>
           </thead>
           <tbody>
             <tr><td><strong>共有・複製・接続</strong></td><td>主要なAIツールで共通に使える<strong>1クリック導入の標準キット</strong>（便利道具・自動ブレーキ・ハルシネーション抑制・自分好みの設定）と社内リポジトリ／共有ツール配布</td><td><strong>機密を外に出さない部署間の知恵共有</strong>（将来構想）：守られた計算環境（機密計算）や、データを集めずに学び合う「連合学習」の考え方を応用し、別部署AIと学びを共有</td></tr>
@@ -1779,7 +1790,7 @@
             <span class="pill pill-ok">製品化・外販の提案（＋付加機能アイデア）</span>
             <h3>付加機能を載せて他社へ届ける 3つのサービス化案</h3>
             <ul class="clean" style="margin-top:4px;">
-              <li><strong>① 法人向け製品『POLARIS Enterprise』＋「効果可視化＆監査ダッシュボード」</strong>：会社ごとにデータを分けて秘密を守る機能に加え、「今月何回ミスを防いだか」「出典つき回答の割合・ハルシネーションの検知件数」を経営層・監査向けに一目で示すダッシュボードを搭載（AIの回答の信頼性を数字で説明できる）。</li>
+              <li><strong>① 法人向け製品『POLARIS Enterprise』＋「効果可視化＆監査ダッシュボード」</strong>：会社ごとにデータを分けて秘密を守る機能に加え、「今月何回ミスを防いだか」「出典つき回答の割合・ハルシネーションの検知件数」を経営層・監査向けにまとめて示すダッシュボードを搭載（AIの回答の信頼性を数字で説明できる）。</li>
               <li><strong>② 業界別ルールパック配信 ＋「改正・リスクの自動更新お届け」</strong>：金融・医療・製造などの認定ルール集を、業界ごとの「信用できる情報元リスト（出典台帳）」とセットで月額提供。法改正や新しい危険が見つかるたび更新版を自動配信（顧客は1クリック承認）。</li>
               <li><strong>③ 導入伴走・運用代行 ＋「初期ルール自動診断ツール」</strong>：「何から入れればいいかわからない」企業向けに、既存資料から重要ルール候補を自動抽出する機能と、テクノブレイブの定期伴走支援をセット提供。</li>
             </ul>
@@ -1807,7 +1818,7 @@
             <div class="chip-row">
               <span class="chip"><span class="chip-dot"></span>4点セットを1クリック導入</span>
               <span class="chip"><span class="chip-dot"></span>ハルシネーション抑制</span>
-              <span class="chip"><span class="chip-dot"></span>ブレないベテラン品質</span>
+              <span class="chip"><span class="chip-dot"></span>ブレにくいベテラン品質</span>
               <span class="chip"><span class="chip-dot"></span>翌朝・全社免疫</span>
             </div>
           </div>
@@ -1878,12 +1889,12 @@
           <div class="card card-indigo sum-card" style="padding:11px 13px;">
             <span class="pill pill-indigo">③ 何に役立つか（活用と製品化）</span>
             <h3 style="font-size:13.5px;">全職種の日常AI ＆ 他社向け製品・パック事業</h3>
-            <p style="font-size:11.6px;"><strong>営業提案・経理・日常相談・アプリ開発</strong>の4場面ですぐ活躍。法令チェックAIなどの応用や、効果可視化・監査画面・業界パック定期配信・初期診断つきの他社向けサービス化にも広がります。</p>
+            <p style="font-size:11.6px;"><strong>営業提案・経理・日常相談・アプリ開発</strong>の4場面での活用を想定。法令チェックAIなどの応用や、効果可視化・監査画面・業界パック定期配信・初期診断つきの他社向けサービス化にも広がります。</p>
           </div>
           <div class="card card-ok sum-card" style="padding:11px 13px;">
             <span class="pill pill-ok">④ どんな利益があるか（期待効果）</span>
             <h3 style="font-size:13.5px;">保守の大幅圧縮・ブレにくい品質・翌朝全社免疫</h3>
-            <p style="font-size:11.6px;"><strong>書く残業から1クリック承認へ</strong> ／ 頭脳×ブレーキ×ハルシネーション抑制で<strong>ブレないベテラン品質</strong> ／ ワンクリックで<strong>初日から即同期</strong> ／ <strong>旧ルールやハルシネーションによる誤案内を抑止</strong>（出典つきで確かめられる回答） ／ 1人の学びを<strong>翌朝には全員のAI環境へ還元</strong>。※PoCで計測して検証します。</p>
+            <p style="font-size:11.6px;"><strong>書く残業から1クリック承認へ</strong> ／ 頭脳×ブレーキ×ハルシネーション抑制で<strong>ブレにくいベテラン品質</strong> ／ ワンクリックで<strong>初日から即同期</strong> ／ <strong>旧ルールやハルシネーションによる誤案内を抑止</strong>（出典つきで確かめられる回答） ／ 1人の学びを<strong>翌朝には全員のAI環境へ還元</strong>。※PoCで計測して検証します。</p>
           </div>
           <div class="card card-warn sum-card" style="padding:11px 13px;">
             <span class="pill pill-warn">⑤ 何が課題か（主な難題）</span>
@@ -1893,7 +1904,7 @@
           <div class="card card-teal sum-card" style="padding:11px 13px;">
             <span class="pill pill-teal">⑥ どう実現するか（今→未来）</span>
             <h3 style="font-size:13.5px;">今の最新技術で小さく始め → 未来のAIを吸収</h3>
-            <p style="font-size:11.6px;">いまある公開技術を組み合わせた本提案の仕組み（1クリック導入の4点セット・日付つき頭脳・夜間整理AI）で、まず1チームから小さく実証。将来もっと賢い「長期記憶AI」が出てもそのまま差し替えられる器をめざします。</p>
+            <p style="font-size:11.6px;">いまある公開技術を組み合わせた本提案の仕組み（1クリック導入の4点セット・日付つき頭脳・夜間整理AI）で、まず1チームから小さく実証する想定です（仕組みも技術も仮の設計で、実証しながら調べ直し・作り直します）。将来もっと賢い「長期記憶AI」が出ても差し替えられる器をめざします。</p>
           </div>
         </div>
         <div class="card" style="padding:9px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
@@ -2145,7 +2156,7 @@
         else if (e.key === "g" || e.key === "G") openModal();
       });
 
-      /* Slide 04: Friendly 4-Layer Inspector with animated selection & button sync */
+      /* Slide 05: Friendly 4-Layer Inspector with animated selection & button sync */
       var gLayers = {
         L4: { badge: "第4層 — 昼夜の自動進化エンジン", pillClass: "pill pill-warn", soft: "var(--status-warn-soft)", color: "#f59e0b", title: "昼のスピードを落とさず、夜間に複数役割AIチームがルールを育てる", desc: "人間の脳が寝ている間に記憶を整理するように、みんなが帰った夜間にAI整理チームがトラブルと違和感を振り返り、安全テストに合格した改訂案だけを翌朝リーダーへ届ける本提案の仕組みです（AIの空き時間に記憶を整理する最新研究を応用）。", now: "ログ自動収集・夜間整理AI・振り返り自動改善・3つの安心ロック", future: "矛盾の自動修復や、使われなくなった古いルールの自動お片づけ（本提案の将来構想）" },
         L3: { badge: "第3層 — 日付つきの社内頭脳", pillClass: "pill pill-ok", soft: "var(--status-ok-soft)", color: "#059669", title: "「最新ルール」「過去の失敗談」「実践手順」の3つを整理保管", desc: "いつからいつまで有効かという日付つきでルールを管理するため、去年の古いやり方をAIが案内するミスを防ぎます（古い版を根拠にしたハルシネーションの抑制にも効きます）。過去のヒヤリハットも先回りして注意してくれます（記憶を3種類に分ける研究と日付つき知識グラフの考え方を組み合わせた本提案の設計）。", now: "日付つき知識グラフ・過去事例検索・検証済みマニュアル集", future: "大事なことを選んで長く覚える次世代の長期記憶AI（研究段階）" },
@@ -2199,7 +2210,7 @@
       }
 
       /* =======================================================================
-         Slide 08: Guided 3-Step Animated Theater Demo (General Edition)
+         Slide 09: Guided 3-Step Animated Theater Demo (General Edition)
          ======================================================================= */
       var cases = {
         sales: {
@@ -2219,7 +2230,7 @@
           nextAsk: "「別顧客向けの提案書を作って」",
           nextReply: "「新単価表で試算し、昨夜追加された『AI学習オフ明記条項』も最初から入った提案書ドラフトを作成しました！」",
           nextBefore: "これまでの悩み：別の営業メンバーが同じ質問を受けて毎回法務やSEに確認し直し、提案提出が何日も遅れる。",
-          nextBenefit: "昨夜の営業Aさんの声から生まれたルールが翌朝には別営業のAI環境にも届き、手戻りを防いですぐ提案できます！"
+          nextBenefit: "昨夜の営業Aさんの声から生まれたルールが翌朝には別営業のAI環境にも届き、手戻りを減らして提案を進められます！"
         },
         accounting: {
           name: "【サンプル例】経理・経費精算（社員Aさん）", role: "業務チャットAI（経理・経費）",
@@ -2586,13 +2597,26 @@
       var btnBackCover = document.getElementById("btnBackCover");
       if (btnBackCover) btnBackCover.addEventListener("click", function () { goTo(0); });
 
+      var btnJumpDemo = document.getElementById("btnJumpDemo");
+      function demoIndex() { var el = document.getElementById("mzSlide"); var k = slides.indexOf(el); return k >= 0 ? k : 0; }
+      if (btnJumpDemo) btnJumpDemo.addEventListener("click", function () { goTo(demoIndex()); });
+
       renderDotsAndModal();
-      goTo(0);
+      function goToHash(fallbackTop) {
+        var h = (window.location.hash || "").toLowerCase();
+        var m = h.match(/^#s(\d{1,2})$/);
+        if (h === "#demo") goTo(demoIndex());
+        else if (h === "#summary") goTo(total - 1);
+        else if (m && +m[1] >= 1 && +m[1] <= total) goTo(+m[1] - 1);
+        else if (fallbackTop) goTo(0);
+      }
+      goToHash(true);
+      window.addEventListener("hashchange", function () { goToHash(false); });
       initCase();
     })();
   </script>
   <script>
-    /* Slide 09: AIの暗い迷路 体感デモ（独立スクリプト・mz-*） */
+    /* Slide 04: AIの暗い迷路 体感デモ（独立スクリプト・mz-*） */
     (function () {
       "use strict";
       if (!document.getElementById("mzSlide") || typeof Promise === "undefined") return;
@@ -2656,7 +2680,7 @@
             "② 時系列整理：直進ルートに「昨日から要注意」の日付札",
             "③ 改訂・編纂：迂回ルートを新しい手順に",
             "④ 独立監査：過去の失敗・ハルシネーションの再発テストで採点 → 合格",
-            "⑤ 承認・配信：リーダーが1クリック承認（段階2） → 記憶に登録"
+            "⑤ 承認・配信：リーダーが1クリック承認 → 記憶に登録"
           ],
           s3end: "地図が更新されました：直進ルートは「要注意」、迂回ルートが新しい正解に。",
           s4start: "【翌朝】5人全員のAIに、新しい地図が自動で反映されます。",

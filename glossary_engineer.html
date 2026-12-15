@@ -10,434 +10,432 @@
       --accent-1: #60a5fa;
       --accent-2: #22d3ee;
       --accent-3: #34d399;
+      --accent-teal: #2dd4bf;
+      --accent-gold: #fbbf24;
+      --accent-violet: #a78bfa;
       --accent-soft: rgba(96, 165, 250, 0.16);
       --accent-border: rgba(96, 165, 250, 0.38);
-      --cyan-soft: rgba(34, 211, 238, 0.15);
+      --cyan-soft: rgba(34, 211, 238, 0.14);
       --cyan-border: rgba(34, 211, 238, 0.40);
       --cyan-text: #38bdf8;
-      --bg-base: #050a18;
-      --bg-surface: #070e21;
+      --gold-soft: rgba(251, 191, 36, 0.14);
+      --bg-deep: #040814;
+      --bg-surface: rgba(8, 16, 35, 0.92);
+      --bg-card: rgba(10, 20, 44, 0.93);
       --bg-elevated: #0d1832;
-      --text-primary: #f1f5ff;
-      --text-secondary: #9bb0d3;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
       --border-subtle: rgba(148, 179, 230, 0.22);
+      --border-glow: rgba(56, 189, 248, 0.50);
       --status-ok: #34d399;
-      --status-ok-soft: rgba(52, 211, 153, 0.16);
       --status-warn: #fbbf24;
       --status-warn-soft: rgba(251, 191, 36, 0.16);
       --status-danger: #fb7185;
-      --status-danger-soft: rgba(251, 113, 133, 0.16);
       --mark-bg: rgba(250, 204, 21, 0.34);
-      --shadow-card: 0 12px 28px rgba(0, 0, 0, 0.48);
-      --bar-shadow: 0 4px 20px rgba(0, 0, 0, 0.52);
+      --shadow-card: 0 14px 36px rgba(2, 6, 23, 0.58);
+      --shadow-glow: 0 0 0 1px rgba(56, 189, 248, 0.24), 0 20px 52px rgba(2, 6, 23, 0.72), 0 0 42px rgba(34, 211, 238, 0.16);
       --font-body: "Segoe UI", "Yu Gothic UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Meiryo", system-ui, sans-serif;
       --font-mono: "Cascadia Code", "Consolas", "SFMono-Regular", Menlo, Monaco, monospace;
       --on-primary: #050a18;
+      --art-slide-bg: url("./asset/web/slide-bg.png");
+      /* ヘッダー部のアート（用語の星図） */
+      --art-glossary: url("./asset/web/glossary-art.png");
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      min-height: 100vh;
-      background-color: var(--bg-base);
-      background-image:
-        radial-gradient(circle at 10% 10%, rgba(96, 165, 250, 0.16), transparent 40%),
-        radial-gradient(circle at 90% 88%, rgba(34, 211, 238, 0.14), transparent 42%),
-        radial-gradient(rgba(148, 197, 255, 0.14) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 30px 30px;
+    html { scroll-behavior: smooth; }
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-deep);
       color: var(--text-primary);
       font-family: var(--font-body);
       line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
-    .brand-star { width: 24px; height: 24px; object-fit: contain; filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.65)); flex-shrink: 0; }
-    .cover-back-btn {
-      display: inline-flex; align-items: center; gap: 5px; height: 31px; padding: 0 13px; border-radius: 999px;
-      border: 1px solid var(--accent-border); background: var(--accent-soft); color: var(--accent-1);
-      font-size: 12px; font-weight: 800; text-decoration: none; white-space: nowrap;
+
+    /* 背景（ホームと共通） */
+    .page-bg {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      transform: translateZ(0); will-change: transform;
+      background-image:
+        radial-gradient(ellipse 80% 48% at 50% -8%, rgba(56, 189, 248, 0.22), transparent 64%),
+        radial-gradient(ellipse 55% 42% at 88% 18%, rgba(45, 212, 191, 0.14), transparent 60%),
+        radial-gradient(ellipse 52% 40% at 12% 90%, rgba(251, 191, 36, 0.10), transparent 58%),
+        linear-gradient(180deg, rgba(4, 8, 20, 0.80) 0%, rgba(5, 11, 27, 0.86) 55%, rgba(4, 8, 20, 0.95) 100%),
+        var(--art-slide-bg);
+      background-size: auto, auto, auto, auto, cover;
+      background-position: center, center, center, center, center bottom;
+    }
+    .starfield {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image:
+        radial-gradient(1.6px 1.6px at 11% 16%, rgba(255,255,255,0.82), transparent),
+        radial-gradient(1.2px 1.2px at 26% 38%, rgba(186,230,253,0.68), transparent),
+        radial-gradient(1.8px 1.8px at 45% 10%, rgba(251,191,36,0.82), transparent),
+        radial-gradient(1.3px 1.3px at 69% 22%, rgba(255,255,255,0.68), transparent),
+        radial-gradient(1.6px 1.6px at 86% 14%, rgba(45,212,191,0.78), transparent),
+        radial-gradient(1.2px 1.2px at 92% 64%, rgba(255,255,255,0.55), transparent),
+        radial-gradient(1.4px 1.4px at 16% 80%, rgba(147,197,253,0.65), transparent),
+        radial-gradient(1.2px 1.2px at 58% 86%, rgba(255,255,255,0.58), transparent);
+      opacity: 0.78;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translate3d(0, 12px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    @keyframes cardRise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    .wrap {
+      position: relative; z-index: 1;
+      width: 100%; max-width: 1200px; margin: 0 auto;
+      padding: 16px 22px 26px;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+
+    /* トップバー（ホームと共通） */
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding: 8px 15px; border-radius: 999px;
+      background: rgba(7, 14, 33, 0.90); border: 1px solid var(--border-subtle);
+      animation: fadeUp 0.42s ease both;
+    }
+    .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .brand-icon { width: 26px; height: 26px; object-fit: contain; filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.72)); }
+    .brand-name { font-weight: 900; font-size: 14px; letter-spacing: 0.08em; color: var(--accent-2); text-decoration: none; }
+    .brand-tag {
+      padding: 3px 10px; border-radius: 999px;
+      background: var(--accent-soft); border: 1px solid var(--accent-border);
+      color: var(--accent-1); font-size: 11.4px; font-weight: 800; white-space: nowrap;
+    }
+    .top-nav { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .nav-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 12px; border-radius: 999px; text-decoration: none;
+      font-size: 12px; font-weight: 800; color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-subtle);
+      transition: all 0.18s ease; white-space: nowrap;
+    }
+    .nav-pill:hover { border-color: var(--accent-2); background: var(--accent-soft); transform: translateY(-1px); }
+    .nav-pill-main { background: linear-gradient(120deg, #0d9488, #2563eb); border-color: transparent; color: #ffffff; }
+    .nav-pill-main:hover { filter: brightness(1.1); border-color: transparent; }
+    .nav-pill svg { width: 13px; height: 13px; flex-shrink: 0; }
+    .assume-pill {
+      display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 999px;
+      background: var(--status-warn-soft); border: 1px solid var(--status-warn); color: var(--status-warn);
+      font-size: 11.6px; font-weight: 800; white-space: nowrap; cursor: help;
+    }
+
+    /* ヒーロー（ホームの hero と共通の器） */
+    .hero {
+      position: relative; overflow: hidden; contain: layout paint;
+      border-radius: 26px; padding: 22px 26px;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-glow);
+      box-shadow: var(--shadow-glow);
+      display: flex; flex-direction: column; gap: 14px;
+      animation: fadeUp 0.5s ease 0.05s both;
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 0;
+      background-image:
+        linear-gradient(90deg, rgba(4, 9, 23, 0.96) 0%, rgba(4, 9, 23, 0.86) 36%, rgba(4, 9, 23, 0.20) 62%, rgba(4, 9, 23, 0.04) 100%),
+        linear-gradient(180deg, rgba(4, 9, 23, 0) 55%, rgba(4, 9, 23, 0.78) 100%),
+        var(--art-glossary);
+      background-size: cover, cover, cover;
+      background-position: center, center, right 42%;
+      background-repeat: no-repeat;
+      opacity: 0.95; pointer-events: none; z-index: 0;
+    }
+    .hero > * { position: relative; z-index: 1; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: 22px; align-items: center; min-height: 240px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 4px 13px; border-radius: 999px;
+      background: var(--cyan-soft); border: 1px solid rgba(56, 189, 248, 0.45);
+      color: var(--accent-2); font-size: 12px; font-weight: 800; letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+    .hero-title { font-size: clamp(25px, 2.9vw, 36px); font-weight: 900; line-height: 1.22; letter-spacing: -0.01em; margin-bottom: 9px; }
+    .grad-text { background: linear-gradient(115deg, #2dd4bf 0%, #38bdf8 48%, #fbbf24 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero-lead { font-size: 14.2px; color: var(--text-secondary); line-height: 1.66; margin-bottom: 12px; max-width: 640px; }
+    .hero-lead strong { color: var(--text-primary); }
+    .stats { display: flex; flex-wrap: wrap; gap: 8px; }
+    .stat {
+      display: inline-flex; align-items: baseline; gap: 4px;
+      padding: 5px 13px; border-radius: 999px;
+      background: rgba(5, 11, 26, 0.78); border: 1px solid rgba(56, 189, 248, 0.34);
+      font-size: 12.6px; font-weight: 800; color: var(--text-secondary);
+    }
+    .stat b { font-family: var(--font-mono); font-size: 15px; color: var(--accent-2); }
+
+    .howto {
+      display: flex; align-items: center; gap: 12px;
+      padding: 11px 15px; border-radius: 16px;
+      background: rgba(5, 11, 26, 0.84); border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+    }
+    .howto-title { flex-shrink: 0; font-size: 12.4px; font-weight: 900; color: var(--accent-gold); letter-spacing: 0.04em; white-space: nowrap; }
+    .howto ol { list-style: none; flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .howto li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 9px; align-items: start; font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
+    .howto li b { color: var(--text-primary); }
+    .step-no {
+      width: 24px; height: 24px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); color: var(--on-primary);
+      font-family: var(--font-mono); font-size: 12px; font-weight: 900;
+    }
+    kbd {
+      display: inline-block; padding: 0 6px; border-radius: 5px; border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated); font-family: var(--font-mono); font-size: 11.5px; color: var(--text-primary);
+    }
+
+    /* 前提（スライドの assume-box と共通） */
+    .assume-box {
+      display: flex; align-items: flex-start; gap: 10px; padding: 9px 14px; border-radius: 12px;
+      background: var(--status-warn-soft); border: 1px solid var(--status-warn);
+      font-size: 12.6px; line-height: 1.55; color: var(--text-primary);
+    }
+    .pill {
+      display: inline-flex; align-items: center; flex-shrink: 0; padding: 2px 10px; border-radius: 999px;
+      font-size: 11.6px; font-weight: 800; white-space: nowrap;
+    }
+    .pill-warn { background: var(--status-warn-soft); border: 1px solid var(--status-warn); color: var(--status-warn); }
+
+    /* 検索パネル（スクロールしても上に残る） */
+    .search-panel {
+      position: sticky; top: 10px; z-index: 40;
+      display: flex; flex-direction: column; gap: 10px;
+      padding: 13px 16px; border-radius: 20px;
+      background: rgba(7, 14, 33, 0.94);
+      border: 1.5px solid rgba(45, 212, 191, 0.36);
+      box-shadow: 0 16px 40px rgba(2, 6, 23, 0.70);
+      backdrop-filter: blur(8px);
+      animation: fadeUp 0.58s ease 0.12s both;
+    }
+    .search-row { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; align-items: center; }
+    .search-wrap { position: relative; display: flex; align-items: center; }
+    .search-ico { position: absolute; left: 14px; width: 17px; height: 17px; color: var(--accent-2); pointer-events: none; }
+    .search-input {
+      width: 100%; height: 44px; padding: 0 86px 0 42px; border-radius: 14px;
+      border: 1.5px solid var(--cyan-border); background: rgba(5, 11, 26, 0.9);
+      color: var(--text-primary); font-family: var(--font-body); font-size: 14.5px; font-weight: 600;
+      outline: none; transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .search-input::placeholder { color: var(--text-muted); font-weight: 500; }
+    .search-input:focus { border-color: var(--accent-2); box-shadow: 0 0 0 3px var(--cyan-soft), 0 0 22px rgba(34, 211, 238, 0.18); }
+    .search-clear {
+      position: absolute; right: 8px; height: 28px; padding: 0 10px; border-radius: 999px;
+      border: 1px solid var(--border-subtle); background: var(--bg-elevated); color: var(--text-secondary);
+      font-size: 12px; font-weight: 800; cursor: pointer; display: none;
+    }
+    .search-clear:hover { border-color: var(--accent-2); color: var(--text-primary); }
+    .search-clear.is-visible { display: inline-flex; align-items: center; }
+    .slide-select {
+      height: 44px; padding: 0 12px; border-radius: 14px;
+      border: 1px solid var(--border-subtle); background: rgba(5, 11, 26, 0.9);
+      color: var(--text-primary); font-family: var(--font-body); font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .slide-select:focus { outline: none; border-color: var(--accent-2); }
+    .slide-select option { background: #0d1832; }
+    .count-box {
+      height: 44px; padding: 0 15px; border-radius: 14px;
+      display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+      background: var(--gold-soft); border: 1px solid rgba(251, 191, 36, 0.5);
+      color: var(--accent-gold); font-family: var(--font-mono); font-size: 12.8px; font-weight: 800;
+    }
+
+    .filter-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .row-label { font-size: 11.6px; font-weight: 900; color: var(--text-muted); margin-right: 2px; white-space: nowrap; }
+    .cat-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 12px; border-radius: 999px;
+      border: 1px solid var(--border-subtle); background: rgba(255, 255, 255, 0.05);
+      color: var(--text-secondary); font-family: var(--font-body); font-size: 12px; font-weight: 800;
+      cursor: pointer; transition: all 0.16s ease;
+    }
+    .cat-btn:hover { border-color: var(--cat, var(--accent-2)); color: var(--text-primary); transform: translateY(-1px); }
+    .cat-btn .cat-dot { width: 8px; height: 8px; border-radius: 999px; background: var(--cat, linear-gradient(135deg, var(--accent-teal), var(--accent-gold))); }
+    .cat-btn.is-active {
+      background: linear-gradient(125deg, #0d9488 0%, #0284c7 55%, #4f46e5 100%);
+      border-color: rgba(45, 212, 191, 0.6); color: #ffffff;
+      box-shadow: 0 6px 16px rgba(13, 148, 136, 0.30);
+    }
+    .cat-btn.is-active .cat-dot { box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85); }
+
+    .quick-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .q-chip {
+      padding: 3px 10px; border-radius: 999px;
+      border: 1px dashed var(--cyan-border); background: transparent;
+      color: var(--cyan-text); font-family: var(--font-mono); font-size: 11.4px; font-weight: 700;
+      cursor: pointer; transition: all 0.16s ease;
+    }
+    .q-chip:hover { background: var(--cyan-soft); border-style: solid; color: #ffffff; }
+
+    /* カテゴリ色（スライドのカード色と共通の配色） */
+    .cat-proto { --cat: #60a5fa; --cat-soft: rgba(96, 165, 250, 0.14); }
+    .cat-memory { --cat: #22d3ee; --cat-soft: rgba(34, 211, 238, 0.14); }
+    .cat-evolve { --cat: #fbbf24; --cat-soft: rgba(251, 191, 36, 0.14); }
+    .cat-gov { --cat: #34d399; --cat-soft: rgba(52, 211, 153, 0.14); }
+    .cat-risk { --cat: #fb7185; --cat-soft: rgba(251, 113, 133, 0.14); }
+    .cat-future { --cat: #a78bfa; --cat-soft: rgba(167, 139, 250, 0.14); }
+    .cat-project { --cat: #2dd4bf; --cat-soft: rgba(45, 212, 191, 0.14); }
+
+    /* 用語カード（スライドの card と共通の器） */
+    .main-wrap { display: flex; flex-direction: column; gap: 14px; }
+    .term-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+    .term-card {
+      position: relative;
+      background: var(--bg-card); border: 1px solid var(--border-subtle); border-top: 3px solid var(--cat, var(--accent-1));
+      border-radius: 18px; padding: 15px 17px 14px;
+      box-shadow: var(--shadow-card);
+      display: flex; flex-direction: column; gap: 9px;
+      animation: cardRise 0.28s ease both;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .term-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-glow); }
+    .card-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .cat-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 2px 10px; border-radius: 999px;
+      background: var(--cat-soft); border: 1px solid var(--cat); color: var(--cat);
+      font-size: 11.6px; font-weight: 800;
+    }
+    .cat-pill .cat-dot { width: 7px; height: 7px; border-radius: 999px; background: var(--cat); }
+    .kind-pill { padding: 2px 10px; border-radius: 999px; font-size: 11.4px; font-weight: 800; }
+    .kind-design { background: var(--status-warn-soft); border: 1px solid var(--status-warn); color: var(--status-warn); }
+    .kind-vision { background: rgba(167, 139, 250, 0.14); border: 1px solid #a78bfa; color: #c4b5fd; }
+    .kind-sample { background: rgba(45, 212, 191, 0.14); border: 1px solid var(--accent-teal); color: var(--accent-teal); }
+    .term-title { font-size: 17.4px; font-weight: 900; line-height: 1.34; color: var(--text-primary); }
+    .term-sub { font-family: var(--font-mono); font-size: 12px; color: var(--cyan-text); font-weight: 700; line-height: 1.5; }
+    .one-liner {
+      display: flex; gap: 9px; align-items: flex-start;
+      padding: 9px 12px; border-radius: 12px;
+      background: var(--cat-soft, var(--accent-soft)); border: 1px solid rgba(148, 179, 230, 0.16);
+      font-size: 14px; font-weight: 800; color: var(--text-primary); line-height: 1.5;
+    }
+    .ol-label, .role-label {
+      flex-shrink: 0; padding: 1px 8px; border-radius: 7px; font-size: 11px; font-weight: 900; margin-top: 2px; white-space: nowrap;
+    }
+    .ol-label { background: rgba(5, 11, 26, 0.7); color: var(--cat, var(--accent-1)); border: 1px solid var(--cat, var(--accent-1)); }
+    .term-desc { font-size: 13.6px; color: var(--text-secondary); line-height: 1.66; }
+    .term-role {
+      display: flex; gap: 9px; align-items: flex-start;
+      padding: 9px 12px; border-radius: 12px;
+      background: var(--gold-soft); border: 1px solid rgba(251, 191, 36, 0.32);
+      font-size: 13.2px; color: var(--text-secondary); line-height: 1.58;
+    }
+    .role-label { background: rgba(5, 11, 26, 0.7); color: var(--accent-gold); border: 1px solid rgba(251, 191, 36, 0.6); }
+    .slide-row {
+      display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+      margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--border-subtle);
+    }
+    .slide-chip {
+      display: inline-flex; align-items: center; justify-content: center; min-width: 30px; height: 24px; padding: 0 8px;
+      border-radius: 999px; text-decoration: none;
+      background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-subtle);
+      color: var(--text-primary); font-family: var(--font-mono); font-size: 11.6px; font-weight: 800;
       transition: all 0.16s ease;
     }
-    .cover-back-btn:hover { background: var(--accent-1); color: var(--on-primary); border-color: var(--accent-1); }
+    .slide-chip:hover { border-color: var(--accent-2); background: var(--accent-soft); color: #ffffff; transform: translateY(-1px); }
+    .slide-chip.is-focus { background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); border-color: transparent; color: var(--on-primary); }
 
-    /* Sticky Header & Search Control */
-    .sticky-head {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: var(--bg-surface);
-      border-bottom: 1px solid var(--border-subtle);
-      box-shadow: var(--bar-shadow);
-    }
-
-    .head-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 12px 20px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      height: 24px;
-      padding: 0 10px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
-      color: var(--on-primary);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-
-    .brand-title {
-      font-size: 15.5px;
-      font-weight: 800;
-    }
-
-    .actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .btn, .link-btn {
-      display: inline-flex;
-      align-items: center;
-      height: 32px;
-      padding: 0 11px;
-      border-radius: 9px;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-elevated);
-      color: var(--text-primary);
-      font-family: var(--font-body);
-      font-size: 12px;
-      font-weight: 700;
-      text-decoration: none;
-      cursor: pointer;
-    }
-
-    .btn:hover {
-      border-color: var(--accent-border);
-      background: var(--accent-soft);
-      color: var(--accent-1);
-    }
-    .static-pill {
-      display: inline-flex;
-      align-items: center;
-      height: 30px;
-      padding: 0 10px;
-      border-radius: 9px;
-      border: 1px dashed var(--accent-border);
-      background: var(--accent-soft);
-      color: var(--accent-1);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    /* Search Bar Row */
-    .search-row {
-      display: grid;
-      grid-template-columns: 1fr auto auto;
-      gap: 10px;
-      align-items: center;
-    }
-
-    .search-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
-    .search-input {
-      width: 100%;
-      height: 42px;
-      padding: 0 42px 0 14px;
-      border-radius: 12px;
-      border: 2px solid var(--accent-border);
-      background: var(--bg-elevated);
-      color: var(--text-primary);
-      font-family: var(--font-body);
-      font-size: 14.5px;
-      font-weight: 600;
-      outline: none;
-      transition: border-color 0.16s ease, box-shadow 0.16s ease;
-    }
-
-    .search-input:focus {
-      border-color: var(--accent-1);
-      box-shadow: 0 0 0 3px var(--accent-soft);
-    }
-
-    .search-clear {
-      position: absolute;
-      right: 8px;
-      height: 28px;
-      padding: 0 9px;
-      border-radius: 8px;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-surface);
-      color: var(--text-secondary);
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      display: none;
-    }
-
-    .search-clear.is-visible { display: inline-flex; align-items: center; }
-
-    .slide-select {
-      height: 42px;
-      padding: 0 12px;
-      border-radius: 12px;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-elevated);
-      color: var(--text-primary);
-      font-family: var(--font-body);
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .count-box {
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      font-weight: 800;
-      color: var(--accent-1);
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      height: 42px;
-      padding: 0 14px;
-      border-radius: 12px;
-      display: inline-flex;
-      align-items: center;
-      white-space: nowrap;
-    }
-
-    /* Filter Chips */
-    .filter-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .cat-btn {
-      padding: 5px 11px;
-      border-radius: 999px;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-elevated);
-      color: var(--text-secondary);
-      font-size: 11.8px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.14s ease;
-    }
-
-    .cat-btn:hover { border-color: var(--accent-1); color: var(--accent-1); }
-    .cat-btn.is-active {
-      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
-      border-color: transparent;
-      color: var(--on-primary);
-    }
-
-    .quick-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      font-size: 11.5px;
-      color: var(--text-secondary);
-    }
-
-    .q-chip {
-      padding: 2px 9px;
-      border-radius: 999px;
-      border: 1px dashed var(--accent-border);
-      background: transparent;
-      color: var(--accent-1);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .q-chip:hover { background: var(--accent-soft); }
-
-    /* Main Content */
-    .main-wrap {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 18px 20px 44px;
-    }
-
-    .term-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .term-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 15px 17px;
-      box-shadow: var(--shadow-card);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .cat-proto { border-top: 3px solid var(--accent-1); }
-    .cat-memory { border-top: 3px solid var(--accent-2); }
-    .cat-evolve { border-top: 3px solid var(--status-warn); }
-    .cat-gov { border-top: 3px solid var(--status-ok); }
-    .cat-risk { border-top: 3px solid var(--status-danger); }
-    .cat-future { border-top: 3px solid #8b5cf6; }
-    .cat-project { border-top: 3px solid #0d9488; }
-
-    .card-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .cat-pill {
-      font-size: 11.6px;
-      font-weight: 800;
-      padding: 2px 10px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent-1);
-    }
-
-    .slide-pill {
-      font-family: var(--font-mono);
-      font-size: 11.6px;
-      font-weight: 700;
-      padding: 2px 9px;
-      border-radius: 999px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
-    }
-
-    .term-title {
-      font-size: 17.2px;
-      font-weight: 800;
-      color: var(--text-primary);
-      line-height: 1.32;
-    }
-
-    .term-sub {
-      font-family: var(--font-mono);
-      font-size: 12.2px;
-      color: var(--cyan-text);
-      font-weight: 700;
-    }
-
-    .one-liner {
-      padding: 8px 11px;
-      border-radius: 10px;
-      background: var(--accent-soft);
-      font-size: 13.8px;
-      font-weight: 800;
-      color: var(--text-primary);
-    }
-
-    .term-desc {
-      font-size: 13.8px;
-      color: var(--text-secondary);
-      line-height: 1.62;
-    }
-
-    .term-role {
-      padding: 8px 11px;
-      border-radius: 10px;
-      background: var(--bg-elevated);
-      border-left: 3px solid var(--status-ok);
-      font-size: 13.2px;
-      color: var(--text-secondary);
-    }
-
-    .term-role strong { color: var(--status-ok); }
-
-    mark {
-      background: var(--mark-bg);
-      color: var(--text-primary);
-      padding: 0 2px;
-      border-radius: 3px;
-    }
+    mark { background: var(--mark-bg); color: var(--text-primary); padding: 0 2px; border-radius: 3px; }
 
     .empty-state {
-      text-align: center;
-      padding: 46px 20px;
-      background: var(--bg-surface);
-      border: 1px dashed var(--border-subtle);
-      border-radius: 18px;
-      color: var(--text-secondary);
-      display: none;
+      text-align: center; padding: 42px 20px;
+      background: var(--bg-surface); border: 1px dashed var(--border-subtle); border-radius: 20px;
+      color: var(--text-secondary); display: none;
     }
-
     .empty-state.is-visible { display: block; }
+    .empty-title { font-size: 15px; font-weight: 800; margin-bottom: 6px; color: var(--text-primary); }
+    .empty-desc { font-size: 13px; }
 
-    @media (max-width: 860px) {
-      .term-grid { grid-template-columns: 1fr; }
+    .foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 6px 6px 0; font-size: 11.5px; color: var(--text-muted); }
+
+    @media (max-width: 960px) {
+      .hero-grid, .term-grid { grid-template-columns: 1fr; }
+      .hero-grid { min-height: 0; }
+      .hero-art-space { display: none; }
+      .hero::before { opacity: 0.55; background-position: center, center, right center; }
+      .howto { flex-direction: column; align-items: flex-start; }
+      .howto ol { grid-template-columns: 1fr; gap: 7px; }
+      .hero { padding: 20px 18px; }
+      .topbar { border-radius: 18px; }
+      .assume-pill { display: none; }
+    }
+    @media (max-width: 720px) {
       .search-row { grid-template-columns: 1fr; }
+      .search-panel { position: static; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      html { scroll-behavior: auto; }
     }
   </style>
 </head>
 <body>
-  <header class="sticky-head">
-    <div class="head-inner">
-      <div class="top-row">
-        <div class="brand">
-          <img class="brand-star" id="polarisBrandIcon" src="./asset/web/icon.png" alt="POLARIS" decoding="async">
-          <span class="badge">POLARIS GLOSSARY</span>
-          <span class="brand-title">POLARIS（ポラリス）エンジニア向け 用語・技術・固有名詞 検索解説</span>
-        </div>
-        <div class="actions">
-          <span class="static-pill">対応資料: index_engineer.html（全14枚）</span>
-          <a class="cover-back-btn" href="./index.html" title="ホーム（カバーページ）へ戻る"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.5 20v-6h5v6"/></svg><span>ホームへ戻る</span></a>
-        </div>
-      </div>
+  <div class="page-bg" aria-hidden="true"></div>
+  <div class="starfield" aria-hidden="true"></div>
 
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-icon" id="polarisBrandIcon" src="./asset/web/icon.png" alt="POLARIS" decoding="async">
+        <a class="brand-name" href="./index.html">POLARIS</a>
+        <span class="brand-tag">🔎 用語検索｜エンジニア向け</span>
+      </div>
+      <nav class="top-nav" aria-label="ページ移動">
+        <span class="assume-pill" title="掲載の技術・製品・手法は、2026年12月時点の公開情報をもとにした候補（仮定）です。採用を決めたものではなく、実現時の調査・試行錯誤により変更・再設計する前提です。">⚠ 技術・製品は現時点の候補（仮定）</span>
+        <a class="nav-pill" href="./index.html" title="ホーム（カバーページ）へ戻る"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.5 20v-6h5v6"/></svg>ホーム</a>
+        <a class="nav-pill nav-pill-main" href="./index_engineer.html" target="polarisDeck" rel="noopener">エンジニア向けスライド ↗</a>
+      </nav>
+    </header>
+
+    <section class="hero" aria-label="用語検索について">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">✦ POLARIS GLOSSARY</span>
+          <h1 class="hero-title">わからない言葉を、<br><span class="grad-text">その場で調べる。</span></h1>
+          <p class="hero-lead">エンジニア向けスライドに出てくる<strong>専門用語・技術名・サンプル例</strong>について、意味・<strong>POLARISでの役割</strong>・<strong>登場スライド</strong>をまとめた解説ページです。スライドと並べて読めます。</p>
+          <div class="stats">
+            <span class="stat"><b id="statTerms">62</b>語</span>
+            <span class="stat"><b id="statCats">7</b>カテゴリ</span>
+            <span class="stat">対応：エンジニア向け <b>全14枚</b></span>
+          </div>
+        </div>
+        <div class="hero-art-space" aria-hidden="true"></div>
+      </div>
+      <div class="howto">
+        <div class="howto-title">✦ 使い方</div>
+        <ol>
+          <li><span class="step-no">1</span><span><b>キーワードを入力</b>：英語・日本語・略称のどれでも探せます（<kbd>/</kbd> キーで検索欄へ、<kbd>Esc</kbd> でクリア）。</span></li>
+          <li><span class="step-no">2</span><span><b>カテゴリ・スライドで絞り込み</b>：スライドを見ながら、そのページの用語だけを一覧できます。</span></li>
+          <li><span class="step-no">3</span><span><b>登場スライドの番号をクリック</b>：該当スライドを別タブで開きます。</span></li>
+        </ol>
+      </div>
+      <div class="assume-box"><span class="pill pill-warn">前提</span><span>掲載の技術・製品・手法は、本提案の実現の見通しを説明するための<strong>2026年12月時点の候補（仮定）</strong>です。採用を決めたものではなく、実現時の調査・試行錯誤により変更・再設計する前提です。<strong>「本提案の設計」「構想」</strong>のバッジは、公開技術ではなく本提案が独自に描いたものを示します。</span></div>
+    </section>
+
+    <section class="search-panel" aria-label="検索と絞り込み">
       <div class="search-row">
         <div class="search-wrap">
-          <input class="search-input" id="searchInput" type="text" placeholder="わからない言葉を入力して即時検索（例: MCP, GEPA, OPA, ASI06, Titans, ハーネス, 冪等性...） [/キーで移動]" autocomplete="off">
+          <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+          <input class="search-input" id="searchInput" type="text" placeholder="わからない言葉を入力（例: MCP, GEPA, OPA, ASI06, Titans, ハーネス, 冪等性…）" aria-label="用語を検索" autocomplete="off">
           <button class="search-clear" id="btnClear" type="button">× クリア</button>
         </div>
-        <select class="slide-select" id="slideFilter" aria-label="出現スライドで絞り込み">
+        <select class="slide-select" id="slideFilter" aria-label="登場スライドで絞り込み">
           <option value="all">全スライド対象</option>
           <option value="1">Slide 1（タイトル）</option>
           <option value="2">Slide 2（4つの壁）</option>
           <option value="3">Slide 3（1. 概要）</option>
-          <option value="4">Slide 4（4層構造）</option>
-          <option value="5">Slide 5（理想の流れ）</option>
-          <option value="6">Slide 6（複数役割＆3段階）</option>
-          <option value="7">Slide 7（AIと人間）</option>
-          <option value="8">Slide 8（動作シミュレーション）</option>
-          <option value="9">Slide 9（体感デモ）</option>
+          <option value="4">Slide 4（体感デモ）</option>
+          <option value="5">Slide 5（4層構造）</option>
+          <option value="6">Slide 6（理想の流れ）</option>
+          <option value="7">Slide 7（複数役割＆3段階）</option>
+          <option value="8">Slide 8（AIと人間）</option>
+          <option value="9">Slide 9（動作シミュレーション）</option>
           <option value="10">Slide 10（効果・工夫）</option>
           <option value="11">Slide 11（主な難題と4つの土台）</option>
           <option value="12">Slide 12（最新×将来技術）</option>
@@ -448,18 +446,19 @@
       </div>
 
       <div class="filter-row" id="catRow">
-        <button class="cat-btn is-active" data-cat="all" type="button">すべて</button>
-        <button class="cat-btn" data-cat="proto" type="button">共有・接続プロトコル</button>
-        <button class="cat-btn" data-cat="memory" type="button">記憶・グラフDB</button>
-        <button class="cat-btn" data-cat="evolve" type="button">自律進化・最適化</button>
-        <button class="cat-btn" data-cat="gov" type="button">観測・防御・実装用語</button>
-        <button class="cat-btn" data-cat="risk" type="button">主な難題・脅威</button>
-        <button class="cat-btn" data-cat="future" type="button">次世代・将来技術</button>
-        <button class="cat-btn" data-cat="project" type="button">本提案・サンプル例</button>
+        <span class="row-label">カテゴリ</span>
+        <button class="cat-btn is-active" data-cat="all" type="button"><span class="cat-dot"></span>すべて</button>
+        <button class="cat-btn cat-proto" data-cat="proto" type="button"><span class="cat-dot"></span>共有・接続プロトコル</button>
+        <button class="cat-btn cat-memory" data-cat="memory" type="button"><span class="cat-dot"></span>記憶・グラフDB</button>
+        <button class="cat-btn cat-evolve" data-cat="evolve" type="button"><span class="cat-dot"></span>自律進化・最適化</button>
+        <button class="cat-btn cat-gov" data-cat="gov" type="button"><span class="cat-dot"></span>観測・防御・実装用語</button>
+        <button class="cat-btn cat-risk" data-cat="risk" type="button"><span class="cat-dot"></span>主な難題・脅威</button>
+        <button class="cat-btn cat-future" data-cat="future" type="button"><span class="cat-dot"></span>次世代・将来技術</button>
+        <button class="cat-btn cat-project" data-cat="project" type="button"><span class="cat-dot"></span>本提案・サンプル例</button>
       </div>
 
       <div class="quick-row">
-        <span>よく調べる語：</span>
+        <span class="row-label">よく調べる語</span>
         <button class="q-chip" data-q="POLARIS" type="button">POLARIS</button>
         <button class="q-chip" data-q="MCP" type="button">MCP</button>
         <button class="q-chip" data-q="AAIF" type="button">AAIF</button>
@@ -473,16 +472,21 @@
         <button class="q-chip" data-q="Neuro-Symbolic" type="button">Neuro-Symbolic</button>
         <button class="q-chip" data-q="サンプル例" type="button">サンプル例</button>
       </div>
-    </div>
-  </header>
+    </section>
 
-  <main class="main-wrap">
-    <div class="term-grid" id="termGrid"></div>
-    <div class="empty-state" id="emptyState">
-      <p style="font-size:15px;font-weight:800;margin-bottom:6px;">該当する用語が見つかりませんでした</p>
-      <p style="font-size:13px;">別の表記（英語・日本語・略称）で試すか、スライド絞り込み・カテゴリを「すべて」に戻してください。</p>
-    </div>
-  </main>
+    <main class="main-wrap">
+      <div class="term-grid" id="termGrid"></div>
+      <div class="empty-state" id="emptyState">
+        <p class="empty-title">該当する用語が見つかりませんでした</p>
+        <p class="empty-desc">別の表記（英語・日本語・略称）で試すか、スライド絞り込み・カテゴリを「すべて」に戻してください。</p>
+      </div>
+    </main>
+
+    <footer class="foot">
+      <span>想定先：テクノブレイブ株式会社（TechnoBrave）｜登場事例はすべて架空サンプル（非公開情報・個人情報ゼロ）</span>
+      <span>POLARIS v3.1 — 公開技術を組み合わせた提案設計（技術は現時点の候補・効果はPoCで検証）</span>
+    </footer>
+  </div>
 
   <script>
     (function () {
@@ -501,7 +505,7 @@
       var terms = [
         /* --- 1. 共有・接続プロトコル --- */
         {
-          id: "aaif", cat: "proto", slides: [1, 3, 4, 12, 13],
+          id: "aaif", cat: "proto", slides: [1, 3, 5, 12, 13],
           term: "AAIF（Agentic AI Foundation）",
           alias: "Linux Foundation エージェンティックAI財団 オープン標準スタック",
           summary: "AIエージェントの標準規格を中立的に管理する業界団体（Linux Foundation配下）",
@@ -509,7 +513,7 @@
           role: "POLARIS が VS Code / Cursor / Antigravity / Claude Code 等どのツールでも同じ品質標準で動く土台。"
         },
         {
-          id: "mcp", cat: "proto", slides: [1, 3, 4, 5, 8, 9, 12, 13],
+          id: "mcp", cat: "proto", slides: [1, 3, 4, 5, 6, 9, 12, 13],
           term: "MCP / Stateless MCP（Model Context Protocol）",
           alias: "モデルコンテキストプロトコル 2026仕様 サーバレス 接続",
           summary: "AIが外部ツールやデータベースに安全に接続するための「USB-C」のような標準規格",
@@ -517,7 +521,7 @@
           role: "L2ゲートウェイとして、開発者のIDEやAIから「生きた組織記憶（L3）」へツール非依存で接続する標準口。"
         },
         {
-          id: "agent-plugins", cat: "proto", slides: [1, 3, 4, 5, 9, 10, 12],
+          id: "agent-plugins", cat: "proto", slides: [1, 3, 4, 5, 6, 10, 12],
           term: "Agent Plugins 1.0（plugin.json / mcp.json）",
           alias: "エージェントプラグイン パッケージ バンドル 複製 配布 便利道具 4点セット 1クリック導入",
           summary: "AIのスキル・MCP接続・設定を1つのインストール単位にまとめたパッケージ規格",
@@ -525,7 +529,7 @@
           role: "L1「標準の種」の実装形式。Skills＋MCPは標準形式で、OPA Policy・EvalはPOLARIS独自の拡張として同じパッケージに同梱し、ワンクリック即複製する「AIお仕事スターターキット」。1クリック導入の4点セット（便利道具＋自動ブレーキ＋ハルシネーション抑制＋自分好みの設定）をまとめて届ける器で、Skills/MCPが「便利道具」にあたる。"
         },
         {
-          id: "agent-skills", cat: "proto", slides: [1, 3, 4, 5, 8, 9, 12, 13],
+          id: "agent-skills", cat: "proto", slides: [1, 3, 4, 5, 6, 9, 12, 13],
           term: "Agent Skills（SKILL.md）",
           alias: "スキル エージェントスキル 手順書 モジュール 段階的開示 Progressive Disclosure",
           summary: "特定の業務手順やノウハウをAI向けに再利用可能パッケージ化した手順書",
@@ -533,7 +537,7 @@
           role: "抽象的な社内規約を具体的な行動へ落とす「手順記憶」。夜間Swarmによって日々ブラッシュアップされる。"
         },
         {
-          id: "agents-md", cat: "proto", slides: [2, 3, 4, 5, 12],
+          id: "agents-md", cat: "proto", slides: [2, 3, 5, 6, 12],
           term: "AGENTS.md",
           alias: "エージェントマークダウン リポジトリ規約 最小憲法",
           summary: "プロジェクト直下に置き、AIに現場の基本ルールやビルド手順を伝える軽量ファイル",
@@ -541,7 +545,7 @@
           role: "L1に配置する「最小憲法」。長大な規約を全部書かず、詳細はL3組織記憶から動的召還する入口として使う。"
         },
         {
-          id: "a2a", cat: "proto", slides: [1, 3, 4, 12],
+          id: "a2a", cat: "proto", slides: [1, 3, 5, 12],
           term: "A2A（Agent2Agent Protocol）",
           alias: "エージェント間通信 Agent Card 協調 委譲",
           summary: "異なるAIエージェント同士がお互いを発見し、仕事や文脈を受け渡す通信規格",
@@ -549,7 +553,7 @@
           role: "Swarm内のロール間連携や、将来的な「部門・案件を跨ぐエージェント連邦同期」の通信基盤。"
         },
         {
-          id: "registry", cat: "proto", slides: [4, 5, 6, 11, 12],
+          id: "registry", cat: "proto", slides: [5, 6, 7, 11, 12],
           term: "Enterprise Agent Registry（社内Registry）",
           alias: "レジストリ 社内リポジトリ 共有ツール ストア 配布管理 Shadow MCP 野良MCP",
           summary: "社内で承認済みのPlugin・Skill・MCPサーバーを一元管理・安全配布する「社内リポジトリ／共有基盤」",
@@ -557,7 +561,7 @@
           role: "全プロジェクトが購読する公式配布元。承認された進化ルールがここから全社へ安全に届く。"
         },
         {
-          id: "agentgateway", cat: "proto", slides: [4],
+          id: "agentgateway", cat: "proto", slides: [5],
           term: "agentgateway / MCPゲートウェイ（AgentCore Gateway 等）",
           alias: "エージェントゲートウェイ MCP Gateway A2A プロキシ ツール単位認可 CEL Cedar OPA Model Armor",
           summary: "AIエージェントとツール・他エージェントの間に立ち、通信の認可・監視・ポリシー適用を一元化する中継基盤",
@@ -567,7 +571,7 @@
 
         /* --- 2. 記憶・グラフDB --- */
         {
-          id: "bitemporal", cat: "memory", slides: [1, 3, 4, 6, 9, 10, 11, 12],
+          id: "bitemporal", cat: "memory", slides: [1, 3, 4, 5, 7, 10, 11, 12],
           term: "Bi-Temporal Knowledge Graph（バイテンポラル時系列知識グラフ）",
           alias: "時系列グラフDB 有効期間 valid_at invalid_at グラフデータベース",
           summary: "「いつからいつまで有効だったか」という時間軸を厳密に管理できる知識グラフ",
@@ -575,7 +579,7 @@
           role: "L3構造記憶の中核。廃止ルールをAIが誤って引用する「廃止ルールの亡霊」を、検索経路から構造的に排除する。"
         },
         {
-          id: "graphiti", cat: "memory", slides: [1, 4, 12, 13],
+          id: "graphiti", cat: "memory", slides: [1, 5, 12, 13],
           term: "Zep / Graphiti",
           alias: "ゼップ グラフィティ 時系列メモリ エージェント記憶",
           summary: "AIエージェント向けにバイテンポラル時系列知識グラフを実現する代表的なOSS/基盤",
@@ -583,7 +587,7 @@
           role: "POLARIS のL3時系列構造記憶を実現するための2026年時点の有力なリファレンス実装技術。"
         },
         {
-          id: "supersedes", cat: "memory", slides: [4, 6, 9, 10],
+          id: "supersedes", cat: "memory", slides: [4, 5, 7, 10],
           term: "SUPERSEDES（上書き・廃止関係）",
           alias: "スーパーシード 上書き 廃止ルール 引退",
           summary: "【本提案の設計】「新しいルールや設計決定が、古いルールを正式に置き換えた」ことを示すグラフ上の矢印",
@@ -591,7 +595,7 @@
           role: "「日付つきの社内頭脳」が古いやり方を自動で片づけるための決定的な仕組み。"
         },
         {
-          id: "vector-rag", cat: "memory", slides: [2, 4, 8],
+          id: "vector-rag", cat: "memory", slides: [2, 5, 9],
           term: "Vector RAG / 経験記憶（Episodic Memory）",
           alias: "ベクトル検索 類似検索 RAG 過去障害 ポストモーテム",
           summary: "文章の意味の近さで過去の事例や障害教訓を探し出す記憶方式",
@@ -599,7 +603,7 @@
           role: "L3の経験記憶。「今回の実装で踏みそうな過去の罠（例：二重課金未遂）」を先回り警告するために活用。"
         },
         {
-          id: "skill-library", cat: "memory", slides: [4, 12],
+          id: "skill-library", cat: "memory", slides: [5, 12],
           term: "Skill Library（手順記憶 / Procedural Memory）",
           alias: "スキルライブラリ 非パラメトリック 手順記憶",
           summary: "成功した作業手順や検証済みスキルをAIの外部資産として蓄積・再利用する仕組み",
@@ -607,7 +611,7 @@
           role: "L3の3層目。ルール（構造）と失敗談（経験）を、現場ですぐ使える実践手順へと落とし込む層。"
         },
         {
-          id: "mem0-cognee", cat: "memory", slides: [4, 12],
+          id: "mem0-cognee", cat: "memory", slides: [5, 12],
           term: "Mem0 / Cognee",
           alias: "メムゼロ コグニー ハイブリッド記憶 パイプライン",
           summary: "AIエージェントの長期記憶やドキュメントからのグラフ構築を自動化する最新フレームワーク群",
@@ -615,7 +619,7 @@
           role: "日中の軽量メモ抽出（Mem0型）や、既存社内資料の初期取り込み（Cognee型）の参考技術。"
         },
         {
-          id: "adr", cat: "memory", slides: [2, 4, 5, 7, 8, 11],
+          id: "adr", cat: "memory", slides: [2, 5, 6, 8, 9, 11],
           term: "ADR（Architecture Decision Record）",
           alias: "設計判断記録 アーキテクチャ決定記録 意思決定",
           summary: "「なぜこの技術・設計を選んだのか」という背景と決定を記録する軽量ドキュメント",
@@ -623,7 +627,7 @@
           role: "L3に格納される重要な一次情報。新しいADRが承認されると旧ADRをSUPERSEDESで自動廃止する。"
         },
         {
-          id: "coala", cat: "memory", slides: [4],
+          id: "coala", cat: "memory", slides: [5],
           term: "CoALA（Cognitive Architectures for Language Agents）",
           alias: "コアラ 認知アーキテクチャ エピソード記憶 意味記憶 手続き記憶 作業記憶 Episodic Semantic Procedural",
           summary: "言語エージェントの記憶と意思決定を、認知科学に倣って整理した設計フレームワーク（研究）",
@@ -633,7 +637,7 @@
 
         /* --- 3. 自律進化・最適化 --- */
         {
-          id: "sleep-time", cat: "evolve", slides: [1, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13],
+          id: "sleep-time", cat: "evolve", slides: [1, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13],
           term: "Sleep-Time Compute（睡眠時計算） / Letta",
           alias: "スリープタイムコンピュート レッタ MemGPT 記憶固定 夜間処理",
           summary: "ユーザーが操作していない夜間・アイドル時間に、AIが裏側で記憶を整理・熟成させる技術",
@@ -641,7 +645,7 @@
           role: "POLARIS のL4自律進化の中核。Letta型の考え方を夜間バッチへ拡張し、「昼は速く支援・夜はじっくり進化」を両立させる。"
         },
         {
-          id: "waking-sleep", cat: "evolve", slides: [1, 4, 5, 6, 8, 10, 13],
+          id: "waking-sleep", cat: "evolve", slides: [1, 5, 6, 7, 9, 10, 13],
           term: "Waking × Sleep-Time（覚醒時 × 睡眠時の二層ループ）",
           alias: "二層ループ 覚醒時 睡眠時 デュアルループ",
           summary: "【本提案の設計】日中のリアルタイム実行（覚醒時）と、夜間の深い学習・整理（睡眠時）を分離する構造",
@@ -649,7 +653,7 @@
           role: "本提案の理想構造の背骨。日中の作業を止めずに、組織知性を毎日アップデートすることを狙う。"
         },
         {
-          id: "swarm", cat: "evolve", slides: [1, 4, 5, 6, 8, 9, 12, 13],
+          id: "swarm", cat: "evolve", slides: [1, 4, 5, 6, 7, 9, 12, 13],
           term: "複数役割の責務分離AIチーム（Swarm）",
           alias: "スウォーム 責務分離 複数役割 5役割 5ロール 収集・検疫役 時系列整理役 改訂・編纂役 独立監査役 承認・配信役 Harvester Verifier",
           summary: "【本提案の設計】1体のAIに全部任せず、権限を分けた複数の専門AIがリレー形式で標準を安全に育てる仕組み",
@@ -657,7 +661,7 @@
           role: "最重要は「改訂する役」と「編集権限ゼロで採点する役」の分離。自己評価バイアスとAI暴走を構造的に抑える設計。"
         },
         {
-          id: "gepa", cat: "evolve", slides: [1, 3, 4, 5, 6, 7, 8, 10, 12, 13],
+          id: "gepa", cat: "evolve", slides: [1, 3, 5, 6, 7, 8, 9, 10, 12, 13],
           term: "GEPA（Genetic-Pareto / Reflective Prompt Evolution）",
           alias: "ジェパ ゲパ 自然言語リフレクション 最適化 ICLR 2026",
           summary: "失敗原因を自然言語で振り返り（内省）、手順やプロンプトを自動進化させる最新最適化手法",
@@ -665,7 +669,7 @@
           role: "Role 3（Skill Synthesizer）が障害トレースやPR指摘から最小差分のSkill改訂案を生むアルゴリズム根拠。"
         },
         {
-          id: "dspy", cat: "evolve", slides: [4, 12],
+          id: "dspy", cat: "evolve", slides: [5, 12],
           term: "DSPy",
           alias: "ディーエスパイ プロンプト最適化 プログラミング フレームワーク",
           summary: "プロンプトを手書き職人芸ではなく、データと評価指標から自動最適化するフレームワーク",
@@ -673,7 +677,7 @@
           role: "Skillやルール文面を「人の勘」ではなく検証データに基づいて再現性高く進化させる実装技術。"
         },
         {
-          id: "ace", cat: "evolve", slides: [4, 12],
+          id: "ace", cat: "evolve", slides: [5, 12],
           term: "ACE（Agentic Context Engineering）",
           alias: "コンテキストエンジニアリング 進化するプレイブック 文脈崩壊 context collapse 文脈設計",
           summary: "AIへ渡す指示・チートシートを固定せず、実行結果から差分で育て続ける「進化するプレイブック」の手法",
@@ -681,7 +685,7 @@
           role: "L4の夜間処理で、チートシート・手順ヒントを全文再生成ではなく差分で更新し、蓄積したノウハウを失わずに育てる設計根拠。"
         },
         {
-          id: "eval", cat: "evolve", slides: [1, 3, 4, 6, 7, 8, 9, 10, 11],
+          id: "eval", cat: "evolve", slides: [1, 3, 4, 5, 7, 8, 9, 10, 11],
           term: "ゴールデンEval（回帰検証テスト）",
           alias: "エバル 評価テスト 回帰テスト ドリフト防止",
           summary: "ルールやSkillを更新したとき、過去の重要基準が壊れていないかを自動採点するテスト集",
@@ -699,7 +703,7 @@
           role: "日中の現場でAIがどこでつまずいたかを自動検知し、夜間Swarmへ渡す「標準センサー網」。"
         },
         {
-          id: "langfuse", cat: "gov", slides: [4, 5],
+          id: "langfuse", cat: "gov", slides: [5, 6],
           term: "Langfuse / ユーザーフィードバック（1クリック摩擦報告の基盤）",
           alias: "ラングフューズ LLMオブザーバビリティ トレース スコア 評価データセット サムズアップ 摩擦報告 フィードバック",
           summary: "LLMアプリの実行トレースを記録し、利用者の👍/👎などの評価をトレースに紐づけて改善に回すOSSの観測基盤",
@@ -707,7 +711,7 @@
           role: "本提案の「1クリック摩擦報告」は、この仕組みを土台に、現場の違和感をトレース付きで夜間チームへ渡すUI・運用の設計（提案）。"
         },
         {
-          id: "opa", cat: "gov", slides: [1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13],
+          id: "opa", cat: "gov", slides: [1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13],
           term: "Policy-as-Code（PaC） / OPA（Open Policy Agent）",
           alias: "ポリシーアズコード オーピーエー 決定的防御 自動ブレーキ 4点セット",
           summary: "「規約を守ってね」とAIに頼むのではなく、コードで書いたルールで違反操作を機械的にブロックする仕組み",
@@ -723,7 +727,7 @@
           role: "「進化のスピード」と「絶対に壊してはならない安全」を両立するガバナンスの要。"
         },
         {
-          id: "hotl", cat: "gov", slides: [7],
+          id: "hotl", cat: "gov", slides: [8],
           term: "Human-on-the-Loop（HOTL） / HITL",
           alias: "ヒューマンオンザループ ヒューマンインザループ 人間中心統制",
           summary: "人間が全作業を手動でやるのではなく、監視・方針決定・重要承認の要所を握る協働モデル",
@@ -731,7 +735,7 @@
           role: "人間を「マニュアル保守作業員」から「価値観を定めるキュレーター・設計者」へ転換する基本姿勢。"
         },
         {
-          id: "provenance", cat: "gov", slides: [4, 6, 8, 11, 12],
+          id: "provenance", cat: "gov", slides: [5, 7, 9, 11, 12],
           term: "Provenance（来歴検証） / 書き込み検疫",
           alias: "プロベナンス 来歴 出所 検疫 Write Quarantine",
           summary: "【本提案の運用設計】その情報が「誰の・どの正式プロセス由来か」を確かめ、怪しいデータの記憶混入を防ぐ関所",
@@ -739,7 +743,7 @@
           role: "OWASP ASI06（メモリ汚染）と自己参照劣化（AI生成ルールの再参照ループ）を入口で抑える重要防御。値ごとに出所タグを付けて検査する CaMeL の考え方を、記憶への書き込み経路に応用する。"
         },
         {
-          id: "camel", cat: "gov", slides: [4, 11, 12],
+          id: "camel", cat: "gov", slides: [5, 11, 12],
           term: "CaMeL（来歴・権限タグによるプロンプトインジェクション対策）",
           alias: "キャメル Defeating Prompt Injections by Design Google DeepMind 能力タグ capabilities データフロー 特権LLM 隔離LLM",
           summary: "データ一つひとつに「どこから来たか・誰が使ってよいか」のタグを付け、ツール実行前にポリシーで検査する設計（研究）",
@@ -747,7 +751,7 @@
           role: "本提案の「記憶の書き込み検疫・来歴タグ」の根拠。記憶へ書き込む情報に出所タグを付け、未検証の外部テキストが正式ルールに昇格しないよう検査する設計に応用する。"
         },
         {
-          id: "grounding-gate", cat: "gov", slides: [1, 3, 4, 5, 8, 9, 10, 12, 13, 14],
+          id: "grounding-gate", cat: "gov", slides: [1, 3, 4, 5, 6, 9, 10, 12, 13, 14],
           term: "Grounding & Fact-Check Gate（根拠チェック層）",
           alias: "グラウンディング ファクトチェック 事実確認 根拠チェック ハルシネーション検知 ハルシネーション抑制 信頼ソース 引用必須 出典 4点セット 1クリック導入 Temporal Grounding",
           summary: "【本提案の設計】AIが調べる先を信頼できる情報元に絞り、回答に出典を必須とし、根拠と合わない回答を検知するL2の層",
@@ -755,7 +759,7 @@
           role: "1クリック導入の4点セット（便利道具＋自動ブレーキ＋ハルシネーション抑制＋自分好みの設定）のうち「ハルシネーション抑制」を担う仕組み。Policy-as-Code（自動ブレーキ）が判定できない「自由文の回答内容」を受け持ち、日付つき記憶（Bi-Temporal）と組み合わせた Temporal Grounding で「正しい情報元の古い版」を引く誤りまで抑えることを目指す（抑制＝低減・検知の期待効果）。"
         },
         {
-          id: "trusted-source-registry", cat: "gov", slides: [3, 4, 6, 9, 10, 13],
+          id: "trusted-source-registry", cat: "gov", slides: [3, 4, 5, 7, 10, 13],
           term: "Trusted Source Registry（信頼ソース台帳）",
           alias: "信頼ソース 信頼できる情報元 ホワイトリスト 許可リスト allowlist allowed_domains 一次情報 公的機関 社内正本",
           summary: "【本提案の設計】業務ごとに「AIが参照してよい情報元」を登録・配布し、調べる先を固定・絞り込むための台帳",
@@ -763,7 +767,7 @@
           role: "1クリック導入の4点セットの一部として標準パッケージに同梱して配り、「ハルシネーション抑制」（根拠チェック層）の入口として効かせる。個人設定では参照先を広げられない。業界別ルールパック配信では、業界ごとの信頼ソース台帳を同梱する案につながる。"
         },
         {
-          id: "contextual-grounding-check", cat: "gov", slides: [4, 12],
+          id: "contextual-grounding-check", cat: "gov", slides: [5, 12],
           term: "Contextual Grounding Check（Amazon Bedrock Guardrails）",
           alias: "コンテキストグラウンディングチェック 根拠度 関連度 relevance grounding スコア 閾値 ApplyGuardrail ハルシネーション検知",
           summary: "参照元と質問に対して、回答が根拠に支えられているか・質問に答えているかをスコア化し、閾値未満を止めるAWSの機能",
@@ -771,7 +775,7 @@
           role: "根拠チェック層の③出口検査の根拠技術。日本語業務での精度はPoCで確認する。"
         },
         {
-          id: "groundedness-detection", cat: "gov", slides: [4, 12],
+          id: "groundedness-detection", cat: "gov", slides: [5, 12],
           term: "Groundedness Detection（Azure AI Content Safety） / Check Grounding API（Google Cloud）",
           alias: "グラウンデッドネス検出 根拠のない文 Correction 修正 チェックグラウンディング Vertex AI Search grounding",
           summary: "回答のうち参照文書に裏づけのない文を検出する機能群（Azure は修正機能つき、Google は根拠度判定API）",
@@ -787,7 +791,7 @@
           role: "法令チェックAI（活用事例①）の信頼ソース台帳の代表例。特定時点の条文取得は、日付つき記憶（valid_at）と対応づけて「改正前の旧条文」の誤参照を抑える用途に使える。"
         },
         {
-          id: "pii-sanitize", cat: "gov", slides: [6, 7, 8, 9, 11],
+          id: "pii-sanitize", cat: "gov", slides: [4, 7, 8, 9, 11],
           term: "PII サニタイズ ＆ 構造パターン抽象化",
           alias: "個人情報 機密除去 マスキング 抽象化",
           summary: "個人情報や顧客固有名詞を入口で自動消去し、汎用的な設計パターンだけを残す処理",
@@ -803,33 +807,33 @@
           role: "POLARIS が機能するための4つ目の必須リソース。失敗を「全社AIに免疫を与える宝」と捉える。"
         },
         {
-          id: "idempotency-dlq", cat: "gov", slides: [8],
+          id: "idempotency-dlq", cat: "gov", slides: [9],
           term: "冪等性キー / 指数バックオフ＋ジッター / DLQ / サーキットブレーカー",
           alias: "べきとうせい リトライ嵐 二重課金 デッドレターキュー 半開プローブ",
-          summary: "Slide 8（アプリ開発・決済リトライ）に登場する、障害に強い決済システム設計の基本用語",
+          summary: "Slide 9（アプリ開発・決済リトライ）に登場する、障害に強い決済システム設計の基本用語",
           desc: "・冪等性キー：同じ請求を何度再送しても二重課金させない一意ID。\n・指数バックオフ＋ジッター：再送間隔を2秒→4秒→8秒と広げ、ランダム揺らぎでアクセス集中を防ぐ手法。\n・DLQ（Dead Letter Queue）：上限回数失敗した処理を一時退避する箱。\n・サーキットブレーカー：障害先の呼び出しを一時遮断し、復旧時に少しずつ再開（半開プローブ／ランプアップ）する保護装置。",
-          role: "Slide 8 ライブデモで、AIが過去障害（二重課金未遂・復旧スパイク）を踏まえて自動提案する実務知見の例。"
+          role: "Slide 9 ライブデモで、AIが過去障害（二重課金未遂・復旧スパイク）を踏まえて自動提案する実務知見の例。"
         },
         {
-          id: "sales-optout-margin", cat: "gov", slides: [8],
+          id: "sales-optout-margin", cat: "gov", slides: [9],
           term: "AI学習オプトアウト条項 / 粗利率下限OPA検証（営業・見積ガバナンス）",
           alias: "オプトアウト 提案書 単価表 見積 粗利 利益率 保守範囲 営業",
-          summary: "Slide 8（営業提案・見積）に登場する、提案品質と利益・契約リスクを守る基準用語",
+          summary: "Slide 9（営業提案・見積）に登場する、提案品質と利益・契約リスクを守る基準用語",
           desc: "・AI学習オプトアウト条項：顧客から預かる業務データを生成AIのモデル学習に使わせないことを明記する契約・提案条項。\n・粗利率下限OPA検証：旧単価表の誤引用や利益率下限割れの見積ドラフトを、プロンプト任せでなくPolicy-as-Code（OPA）で自動検知・阻止する仕組み。",
-          role: "Slide 8 動作シミュレーションで、営業提案の現場の摩擦報告（頻出質問3件）から翌朝全員のAI環境へ自動反映される実務知見の例。"
+          role: "Slide 9 動作シミュレーションで、営業提案の現場の摩擦報告（頻出質問3件）から翌朝全員のAI環境へ自動反映される実務知見の例。"
         },
         {
-          id: "accounting-invoice-fx", cat: "gov", slides: [8],
+          id: "accounting-invoice-fx", cat: "gov", slides: [9],
           term: "リバースチャージ / 適格請求書（インボイス）番号 / 確定レート明細",
           alias: "経理 経費精算 海外SaaS 外貨 交際費 差し戻し",
-          summary: "Slide 8（経理・経費精算）に登場する、差し戻しや税務ミスを防ぐ実務用語",
+          summary: "Slide 9（経理・経費精算）に登場する、差し戻しや税務ミスを防ぐ実務用語",
           desc: "・リバースチャージ方式：国外事業者が行う「事業者向け電気通信利用役務の提供」（広告配信等）について、受け手の国内事業者が消費税を申告・納税する方式（課税売上割合95%以上や簡易課税の事業者は当分の間対象外）。一般的な海外SaaSは「消費者向け」に区分されることも多く、区分の判定が必要。\n・適格請求書（インボイス）番号：仕入税額控除に必須となる登録番号の検証項目。\n・確定レート明細：ドル建て等の外貨SaaS精算で日本円換算根拠を証明するクレジットカード確定明細。",
-          role: "Slide 8 動作シミュレーションで、経理の差し戻し4件から翌朝には全社員・新メンバーのAI環境へ自動共有される実務知見の例。"
+          role: "Slide 9 動作シミュレーションで、経理の差し戻し4件から翌朝には全社員・新メンバーのAI環境へ自動共有される実務知見の例。"
         },
 
         /* --- 5. 主な難題・セキュリティ脅威 --- */
         {
-          id: "owasp-asi06", cat: "risk", slides: [1, 4, 11, 12],
+          id: "owasp-asi06", cat: "risk", slides: [1, 5, 11, 12],
           term: "OWASP ASI06（Memory & Context Poisoning / メモリ汚染）",
           alias: "オワスプ メモリポイズニング 永続乗っ取り プロンプトインジェクション",
           summary: "AIの長期記憶に悪意ある指示が紛れ込み、セッションを跨いで永続的に乗っ取られる重大脅威",
@@ -845,7 +849,7 @@
           role: "Slide 11の難題②（膨大なAI計算リソースの壁）。理想論に終わらせないための現実的なコスト・リソース設計の要。"
         },
         {
-          id: "over-refusal", cat: "risk", slides: [6, 7, 8, 9, 11],
+          id: "over-refusal", cat: "risk", slides: [4, 7, 8, 9, 11],
           term: "Self-Poisoning ＆ Over-Refusal（自己汚染と過剰拒否）",
           alias: "オーバーリフューザル 過敏 拒否 誤検知 自己汚染",
           summary: "自律進化AIが誤検知を学習し、厳しすぎる禁止ルールを自作して正当な業務まで止めてしまう現象",
@@ -882,7 +886,7 @@
           alias: "ラバースタンピング 思考停止承認 通知疲れ ガバナンス形骸化",
           summary: "承認依頼が多すぎて人間が中身を読まずに全部OKを押してしまい、安全柵が意味を失う問題",
           desc: "「人間が承認するから安全」と言っても、毎日何十件もPRが飛んでくれば誰も読めなくなる。承認者の負担設計そのものがセキュリティ要件になる。",
-          role: "主な難題の代表例（人間・運用の壁）。購読フィルタ＋週次バッチ集約＋ひと目で読める1画面要約で人間の集中力を守る（本提案の運用設計）。根拠：複数の更新を1件のPRにまとめる Dependabot のグループ化更新、人がエージェントを過信・依存するリスクを扱う OWASP ASI09（Human-Agent Trust Exploitation）。"
+          role: "主な難題の代表例（人間・運用の壁）。購読フィルタ＋週次バッチ集約＋要点を1画面にまとめた要約で人間の集中力を守る（本提案の運用設計）。根拠：複数の更新を1件のPRにまとめる Dependabot のグループ化更新、人がエージェントを過信・依存するリスクを扱う OWASP ASI09（Human-Agent Trust Exploitation）。"
         },
         {
           id: "reward-hacking", cat: "risk", slides: [11],
@@ -901,7 +905,7 @@
           role: "立ち上げ土台②として、全量投入を避け「絶対防ぎたい失敗事例・重要ルール・主要Skill」の少数精鋭から始める理由。"
         },
         {
-          id: "hallucination", cat: "risk", slides: [2, 3, 4, 9, 10, 11, 14],
+          id: "hallucination", cat: "risk", slides: [2, 3, 4, 5, 10, 11, 14],
           term: "ハルシネーション（Hallucination） / 忠実性エラー",
           alias: "幻覚 思い込み回答 もっともらしい誤答 でっち上げ 誤引用 Faithfulness グラウンディング Grounding ファクトチェック 事実確認",
           summary: "生成AIが根拠のない内容を、もっともらしく自信ありげに答えてしまう現象",
@@ -911,7 +915,7 @@
 
         /* --- 6. 次世代・将来技術 --- */
         {
-          id: "titans-ttt", cat: "future", slides: [1, 3, 4, 11, 12, 13],
+          id: "titans-ttt", cat: "future", slides: [1, 3, 5, 11, 12, 13],
           term: "Google Titans / Test-Time Training（TTT） / Nested Learning",
           alias: "タイタンズ テストタイムトレーニング 驚き度 Surprise Metric ニューラル長期記憶",
           summary: "推論しながらリアルタイムに長期記憶を更新できる、Google Research発の次世代AIモデル研究",
@@ -919,7 +923,7 @@
           role: "将来のL3記憶エンジン候補。検索チューニングの壁を超え、組織の歴史を丸ごと連続保持できる未来を拓く。"
         },
         {
-          id: "neuro-symbolic", cat: "future", slides: [1, 4, 11, 12, 13],
+          id: "neuro-symbolic", cat: "future", slides: [1, 5, 11, 12, 13],
           term: "Neuro-Symbolic AI（神経記号統合・形式検証）",
           alias: "ニューロシンボリック 形式証明 記号論理 数学的検証",
           summary: "AIの柔軟な発想（ニューラル）と、数学・論理の厳密な証明（シンボリック）を合体させる技術",
@@ -927,7 +931,7 @@
           role: "自律進化の「安定化の錨（アンカー）」。形式化できる制約から段階的に適用し、確率的チェックのすり抜けを減らす技術。"
         },
         {
-          id: "dgm", cat: "future", slides: [4, 12],
+          id: "dgm", cat: "future", slides: [5, 12],
           term: "Darwin Gödel Machine（DGM：ダーウィン・ゲーデル・マシン）",
           alias: "ダーウィンゲーデルマシン 再帰的自己改善 RSI 進化的探索",
           summary: "ダーウィンの進化論と自己書き換え理論を融合し、AI自身がコードや戦略を進化させる最先端研究",
@@ -935,7 +939,7 @@
           role: "将来的に「ルール文面」だけでなく「記憶構造や検証器そのもの」が安全制約下で進化する未来像の指針。"
         },
         {
-          id: "tee-federated", cat: "future", slides: [4, 11, 12],
+          id: "tee-federated", cat: "future", slides: [5, 11, 12],
           term: "Confidential Computing（TEE：機密計算） × 連邦型エージェント同期",
           alias: "機密計算 差分プライバシー Federated Sync ゼロ漏洩共有",
           summary: "【構想】ハードウェアで隔離された領域内だけでデータを処理し、機密を外に出さずに組織・案件間で知恵だけを同期する構想",
@@ -943,7 +947,7 @@
           role: "主な難題（企業導入・秘密保持の壁：機密境界 vs 横展開）を大きく緩和する将来ブレイクスルー候補。"
         },
         {
-          id: "self-healing-fabric", cat: "future", slides: [4, 11, 12],
+          id: "self-healing-fabric", cat: "future", slides: [5, 11, 12],
           term: "Self-Healing Knowledge Fabric（自己修復ナレッジファブリック）",
           alias: "自己修復 Auto-Retirement 自動引退 新陳代謝",
           summary: "【構想】知識同士の矛盾を自律的に直し、役目を終えた古いルールを自動引退させる次世代知識層",
@@ -961,7 +965,7 @@
 
         /* --- 7. 本提案・サンプル例 --- */
         {
-          id: "polaris", cat: "project", slides: [1, 2, 3, 9, 13, 14],
+          id: "polaris", cat: "project", slides: [1, 2, 3, 4, 13, 14],
           term: "POLARIS（ポラリス）",
           alias: "Progressive Operational Living AI Rule & Intelligence Standard 北極星 進化し続けるAI 標準を保つAI",
           summary: "本提案の製品名・愛称。進化し続け、日々の実務でブレない品質標準を示す「北極星」を意味する略称",
@@ -969,7 +973,7 @@
           role: "TechnoBrave AI GRAND PRIX 2026 選定ブラッシュアップ版（v3.1）の中核コンセプト名。"
         },
         {
-          id: "sample-scenarios", cat: "project", slides: [1, 5, 8, 12, 13],
+          id: "sample-scenarios", cat: "project", slides: [1, 6, 9, 12, 13],
           term: "【サンプル例】4つの業務シーン（営業提案・経理・日常相談・アプリ開発）",
           alias: "サンプル 架空シナリオ 営業提案 経理 経費精算 日常相談 アプリ開発 テクノブレイブ",
           summary: "実在案件ではなく、POLARISを営業・経理・日常相談・開発の普段のAI環境で使ったイメージを伝える架空サンプル例",
@@ -1001,7 +1005,7 @@
           role: "Slide 13のサービス案②（業界パック定期配信）およびサービス案③（SI導入伴走・運用代行）の中核付加機能。"
         },
         {
-          id: "harness-personalization", cat: "proto", slides: [2, 3, 4, 5, 9, 10, 14],
+          id: "harness-personalization", cat: "proto", slides: [2, 3, 4, 5, 6, 10, 14],
           term: "AIハーネス（手綱制御） ＆ 個人設定プロファイル（パーソナライゼーション層）",
           alias: "ハーネス 手綱 パーソナライゼーション ローカル設定 Config Layering 呼び方 話し方 返答形式 自分好みの設定 4点セット 1クリック導入",
           summary: "【本提案の設計】AIのブレを決定的安全柵（手綱）で抑えつつ、呼び方・話し方・返答形式などの個人好みを安全に重ねる階層設定",
@@ -1019,12 +1023,33 @@
       var catBtns = document.querySelectorAll(".cat-btn");
       var qChips = document.querySelectorAll(".q-chip");
       var POLARIS_ICON_URI = "./asset/web/icon.png";
+      var DECK_URL = "./index_engineer.html";
       var fav = document.getElementById("polarisFavicon");
       var brandImg = document.getElementById("polarisBrandIcon");
       if (typeof POLARIS_ICON_URI === "string" && POLARIS_ICON_URI) {
         if (fav) fav.setAttribute("href", POLARIS_ICON_URI);
         if (brandImg) brandImg.setAttribute("src", POLARIS_ICON_URI);
       }
+
+      var slideNames = {};
+      for (var so = 0; so < slideFilter.options.length; so++) {
+        slideNames[slideFilter.options[so].value] = slideFilter.options[so].text;
+      }
+      var statTerms = document.getElementById("statTerms");
+      var statCats = document.getElementById("statCats");
+      if (statTerms) statTerms.textContent = terms.length;
+      if (statCats) statCats.textContent = Object.keys(catLabels).length;
+
+      /* 【本提案の設計】【構想】【サンプル例】などの前置きをバッジに分ける */
+      var KIND_RE = /^【([^】]+)】\s*/;
+      function kindOf(text) {
+        var m = String(text).match(KIND_RE);
+        if (!m) return null;
+        var label = m[1];
+        var cls = label.indexOf("構想") >= 0 ? "kind-vision" : (label.indexOf("サンプル") >= 0 ? "kind-sample" : "kind-design");
+        return { label: label, cls: cls };
+      }
+      function stripKind(text) { return String(text).replace(KIND_RE, ""); }
 
       var activeCat = "all";
 
@@ -1081,17 +1106,31 @@
         var html = "";
         for (var m = 0; m < matched.length; m++) {
           var item = matched[m];
-          var slideText = "Slide " + item.slides.join(", ");
-          html += '<article class="term-card cat-' + item.cat + '">';
+          var kinds = [];
+          var kSum = kindOf(item.summary), kTerm = kindOf(item.term);
+          if (kSum) kinds.push(kSum);
+          if (kTerm && (!kSum || kTerm.label !== kSum.label)) kinds.push(kTerm);
+          var delay = Math.min(m, 10) * 0.025;
+          html += '<article class="term-card cat-' + item.cat + '" style="animation-delay:' + delay + 's">';
           html += '  <div class="card-meta">';
-          html += '    <span class="cat-pill">' + escHtml(catLabels[item.cat] || item.cat) + '</span>';
-          html += '    <span class="slide-pill">' + escHtml(slideText) + '</span>';
+          html += '    <span class="cat-pill"><span class="cat-dot"></span>' + escHtml(catLabels[item.cat] || item.cat) + '</span>';
+          for (var kk = 0; kk < kinds.length; kk++) {
+            html += '    <span class="kind-pill ' + kinds[kk].cls + '">' + escHtml(kinds[kk].label) + '</span>';
+          }
           html += '  </div>';
-          html += '  <h2 class="term-title">' + highlight(item.term, q) + '</h2>';
+          html += '  <h2 class="term-title">' + highlight(stripKind(item.term), q) + '</h2>';
           html += '  <div class="term-sub">関連語・別名：' + highlight(item.alias, q) + '</div>';
-          html += '  <div class="one-liner">ひとことで：' + highlight(item.summary, q) + '</div>';
+          html += '  <div class="one-liner"><span class="ol-label">ひとことで</span><span>' + highlight(stripKind(item.summary), q) + '</span></div>';
           html += '  <p class="term-desc">' + highlight(item.desc, q) + '</p>';
-          html += '  <div class="term-role"><strong>本提案での役割：</strong>' + highlight(item.role, q) + '</div>';
+          html += '  <div class="term-role"><span class="role-label">✦ POLARISでの役割</span><span>' + highlight(item.role, q) + '</span></div>';
+          html += '  <div class="slide-row"><span class="row-label">登場スライド</span>';
+          for (var si = 0; si < item.slides.length; si++) {
+            var n = item.slides[si];
+            var nn = (n < 10 ? "0" : "") + n;
+            var focus = (sVal !== "all" && parseInt(sVal, 10) === n) ? " is-focus" : "";
+            html += '<a class="slide-chip' + focus + '" href="' + DECK_URL + '#s' + n + '" target="polarisDeck" rel="noopener" title="' + escHtml((slideNames[String(n)] || ("Slide " + n)) + " を開く") + '">' + nn + '</a>';
+          }
+          html += '  </div>';
           html += '</article>';
         }
         termGrid.innerHTML = html;
